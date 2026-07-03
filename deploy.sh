@@ -5,12 +5,12 @@
 
 set -e
 
-# ── CONFIGURE THESE (from hPanel → Advanced → SSH Access) ─────────────────────
-SSH_HOST="${QURANWISE_SSH_HOST:-your-server.hostinger.com}"
-SSH_USER="${QURANWISE_SSH_USER:-your-username}"
+# ── SERVER CREDENTIALS ────────────────────────────────────────────────────────
+SSH_HOST="${QURANWISE_SSH_HOST:-185.232.14.29}"
+SSH_USER="${QURANWISE_SSH_USER:-u102340773}"
 SSH_PORT="${QURANWISE_SSH_PORT:-65002}"
 REMOTE_PATH="${QURANWISE_REMOTE_PATH:-~/domains/quranwise.in/public_html}"
-SSH_KEY="${HOME}/.ssh/quranwise_deploy"   # create with: ssh-keygen -t ed25519 -f ~/.ssh/quranwise_deploy
+SSH_KEY="${HOME}/.ssh/quranwise_deploy"
 # ──────────────────────────────────────────────────────────────────────────────
 
 VERSION="${1:-$(git describe --tags --abbrev=0 2>/dev/null || echo 'dev')}"
