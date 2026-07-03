@@ -122,108 +122,93 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
 <a href="chat.html" class="fab"><svg width="22" height="22" fill="none" stroke="#1A0F00" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
 
 <script>
-const CATEGORIES = [
-  {id:'morning',ar:'أذكار الصباح',en:'Morning Adhkar',desc:'Start your day with remembrance of Allah',count:12},
-  {id:'evening',ar:'أذكار المساء',en:'Evening Adhkar',desc:'Evening remembrance and protection',count:10},
-  {id:'salah',ar:'أدعية الصلاة',en:'Prayer Duas',desc:'Supplications during and after Salah',count:15},
-  {id:'sleep',ar:'أدعية النوم',en:'Before Sleep',desc:'Bedtime duas and protection',count:8},
-  {id:'food',ar:'أدعية الطعام',en:'Food & Eating',desc:'Before and after meals',count:6},
-  {id:'travel',ar:'أدعية السفر',en:'Travel',desc:'Duas for journeys and return',count:9},
-  {id:'stress',ar:'دعاء الكرب',en:'Anxiety & Stress',desc:'Relief from worry and hardship',count:11},
-  {id:'quran',ar:'أدعية القرآن',en:'Quranic Duas',desc:'Supplications directly from the Quran',count:20},
-  {id:'protection',ar:'أدعية الحماية',en:'Protection',desc:'Ruqyah and seeking Allah\'s protection',count:14},
-  {id:'forgiveness',ar:'دعاء الاستغفار',en:'Forgiveness',desc:'Seeking Allah\'s forgiveness and mercy',count:8},
-  {id:'family',ar:'دعاء الأسرة',en:'Family & Children',desc:'Duas for family, spouses, and children',count:10},
-  {id:'health',ar:'دعاء الشفاء',en:'Health & Healing',desc:'Duas for the sick and recovery',count:7},
-  {id:'rain',ar:'دعاء الاستسقاء',en:'Rain & Weather',desc:'Duas related to rain and storms',count:5},
-  {id:'masjid',ar:'أدعية المسجد',en:'Entering Masjid',desc:'Duas for entering and leaving the mosque',count:4},
-  {id:'misc',ar:'أدعية متنوعة',en:'General Duas',desc:'Various duas for everyday needs',count:18},
-];
-
-const DUAS = {
-  morning:[
-    {no:1,nameEn:'Dua Upon Waking',nameAr:'دعاء الاستيقاظ',arabic:'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ',translit:'Alhamdu lillāhi lladhī aḥyānā baʿda mā amātanā wa-ilayhi n-nushūr',translation:'Praise be to Allah Who gave us life after He caused us to die, and to Him is the resurrection.',source:'Sahih al-Bukhari 6312',occasion:'Recite immediately upon waking from sleep'},
-    {no:2,nameEn:'Morning Tasbih',nameAr:'تسبيح الصباح',arabic:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ وَرِضَا نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ',translit:'Subḥāna llāhi wa-biḥamdihī ʿadada khalqihī wa-riḍā nafsihī wa-zinata ʿarshihī wa-midāda kalimātih',translation:'Glory and praise be to Allah, as many times as the number of His creatures, in accordance with His Good Pleasure, equal to the weight of His Throne and equal to the ink that may be used in recording the words for His Praise.',source:'Sahih Muslim 2726',occasion:'Recite 3 times in the morning'},
-    {no:3,nameEn:'Morning Remembrance',nameAr:'ذكر الصباح',arabic:'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ',translit:'Aṣbaḥnā wa-aṣbaḥa l-mulku lillāhi wa-l-ḥamdu lillāhi, lā ilāha illa llāhu waḥdahu lā sharīka lah',translation:'We have reached the morning, and at this very time, all sovereignty belongs to Allah. All praise is due to Allah. None has the right to be worshipped except Allah, alone, without any partner.',source:'Sahih Muslim 2723',occasion:'Recite every morning'},
-  ],
-  stress:[
-    {no:1,nameEn:"Dua of Prophet Yunus",nameAr:'دعاء يونس عليه السلام',arabic:'لَا إِلَهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ',translit:'Lā ilāha illā anta subḥānaka innī kuntu mina ẓ-ẓālimīn',translation:'There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.',source:'Quran 21:87',occasion:'In times of extreme distress and calamity — Prophet Yunus recited this from the belly of the whale'},
-    {no:2,nameEn:'Dua for Anxiety',nameAr:'دعاء الهم والحزن',arabic:'اللَّهُمَّ إِنِّي عَبْدُكَ ابْنُ عَبْدِكَ ابْنُ أَمَتِكَ نَاصِيَتِي بِيَدِكَ مَاضٍ فِيَّ حُكْمُكَ عَدْلٌ فِيَّ قَضَاؤُكَ أَسْأَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ',translit:'Allāhumma innī ʿabduka bnu ʿabdika bnu amatika, nāṣiyatī bi-yadika, māḍin fiyya ḥukmuka, ʿadlun fiyya qaḍāʾuka...',translation:'O Allah, I am Your slave, the son of Your slave, the son of Your female slave. My forelock is in Your hand. Your command over me is forever executed and Your decree over me is just...',source:'Musnad Ahmad 3712',occasion:'When feeling sad, stressed, or anxious'},
-  ],
-  quran:[
-    {no:1,nameEn:'Dua of Ibrahim (AS)',nameAr:'دعاء إبراهيم عليه السلام',arabic:'رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ',translit:'Rabbanā taqabbal minnā innaka anta s-samīʿu l-ʿalīm',translation:'Our Lord, accept [this] from us. Indeed You are the All-Hearing, the All-Knowing.',source:'Quran 2:127',occasion:'When completing a good deed or act of worship'},
-    {no:2,nameEn:'Dua for Guidance',nameAr:'دعاء الهداية',arabic:'رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً إِنَّكَ أَنتَ الْوَهَّابُ',translit:'Rabbanā lā tuzigh qulūbanā baʿda idh hadaytanā wa-hab lanā min ladunka raḥmah, innaka anta l-wahhāb',translation:'Our Lord, let not our hearts deviate after You have guided us and grant us from Yourself mercy. Indeed, You are the Bestower.',source:'Quran 3:8',occasion:'Recite to remain steadfast on the straight path'},
-  ]
-};
-
-let currentCat = 'morning';
+const API = '/api';
+let categories = [];
+let currentCat = '';
+let currentDuas = [];
 let openDuas = new Set();
 
 function renderCategories() {
-  document.getElementById('catList').innerHTML = CATEGORIES.map(c => `
-    <div class="cat-item ${c.id===currentCat?'active':''}" onclick="selectCat('${c.id}')">
+  document.getElementById('catList').innerHTML = categories.map(c => `
+    <div class="cat-item ${c.category===currentCat?'active':''}" onclick="selectCat('${c.category}')">
       <div class="cat-item-names">
-        <span class="cat-item-ar">${c.ar}</span>
-        <span class="cat-item-en">${c.en}</span>
+        <span class="cat-item-ar">${c.category_name_ar||c.category_name}</span>
+        <span class="cat-item-en">${c.category_name}</span>
       </div>
-      <span class="cat-count">${c.count}</span>
     </div>`).join('');
 }
 
-function selectCat(id) {
+async function selectCat(id) {
   currentCat = id;
   openDuas.clear();
   renderCategories();
+  const res  = await fetch(`${API}/duas.php?action=list&category=${encodeURIComponent(id)}`);
+  const data = await res.json();
+  currentDuas = data.duas || [];
   renderDuas();
 }
 
 function renderDuas() {
-  const cat = CATEGORIES.find(c => c.id === currentCat);
-  document.getElementById('catHeader').innerHTML = `<div class="cat-header-ar">${cat.ar}</div><div class="cat-header-en">${cat.en}</div><div class="cat-header-desc">${cat.desc} · ${cat.count} duas</div>`;
-  const duas = DUAS[currentCat] || DUAS['morning'];
-  document.getElementById('duasList').innerHTML = duas.map(d => `
+  const cat = categories.find(c => c.category === currentCat);
+  document.getElementById('catHeader').innerHTML = cat
+    ? `<div class="cat-header-en">${cat.category_name}</div><div class="cat-header-desc">${currentDuas.length} duas</div>`
+    : '';
+  document.getElementById('duasList').innerHTML = currentDuas.map((d, i) => `
     <div class="dua-card">
-      <div class="dua-card-header" onclick="toggleDua(${d.no})">
-        <div class="dua-no">${d.no}</div>
+      <div class="dua-card-header" onclick="toggleDua('${d.id}')">
+        <div class="dua-no">${i+1}</div>
         <div class="dua-title-wrap">
-          <div class="dua-name-en">${d.nameEn}</div>
-          <div class="dua-name-ar">${d.nameAr}</div>
+          <div class="dua-name-en">${d.sub_category||d.category_name}</div>
+          <div class="dua-name-ar">${d.arabic.substring(0,40)}…</div>
         </div>
-        <span class="dua-expand-btn ${openDuas.has(d.no)?'open':''}">⌄</span>
+        <span class="dua-expand-btn ${openDuas.has(d.id)?'open':''}">⌄</span>
       </div>
-      <div class="dua-body ${openDuas.has(d.no)?'open':''}">
+      <div class="dua-body ${openDuas.has(d.id)?'open':''}">
         <div class="dua-arabic">${d.arabic}</div>
-        <div class="dua-translit">${d.translit}</div>
-        <div class="dua-translation">"${d.translation}"</div>
-        <div><span class="dua-source">📜 ${d.source}</span></div>
-        <div class="dua-occasion">🕐 When to recite: ${d.occasion}</div>
+        <div class="dua-translit">${d.transliteration}</div>
+        <div class="dua-translation">"${d.english}"</div>
+        ${d.source ? `<div><span class="dua-source">📜 ${d.source}${d.source_ref?' '+d.source_ref:''}</span></div>` : ''}
+        ${d.occasion ? `<div class="dua-occasion">🕐 When to recite: ${d.occasion}</div>` : ''}
         <div class="dua-actions">
-          <button class="dua-btn" onclick="copyDua(${d.no})">📋 Copy</button>
+          <button class="dua-btn" onclick="copyDua('${d.id}')">📋 Copy</button>
           <button class="dua-btn">🔖 Save</button>
-          <button class="dua-btn">🔊 Audio</button>
-          <button class="dua-btn" onclick="location.href='chat.html?q=Explain+${encodeURIComponent(d.nameEn)}'">✨ Ask NoorAI</button>
+          <button class="dua-btn" onclick="location.href='chat.html?q=Explain+${encodeURIComponent(d.sub_category||'this dua')}+'">✨ Ask NoorAI</button>
         </div>
       </div>
     </div>`).join('');
 }
 
-function toggleDua(no) {
-  if (openDuas.has(no)) openDuas.delete(no);
-  else openDuas.add(no);
+function toggleDua(id) {
+  if (openDuas.has(id)) openDuas.delete(id);
+  else { openDuas.clear(); openDuas.add(id); }
   renderDuas();
 }
 
-function copyDua(no) {
-  const d = (DUAS[currentCat]||DUAS['morning']).find(x=>x.no===no);
-  if (d) navigator.clipboard?.writeText(`${d.arabic}\n${d.translit}\n"${d.translation}"\n— ${d.source}`);
+function copyDua(id) {
+  const d = currentDuas.find(x => x.id === id);
+  if (d) navigator.clipboard?.writeText(`${d.arabic}\n${d.transliteration}\n"${d.english}"\n— ${d.source||''}`);
 }
 
-function searchDuas(q) { /* backend search */ }
+async function searchDuas(q) {
+  if (!q || q.length < 2) { if (currentCat) selectCat(currentCat); return; }
+  const res  = await fetch(`${API}/search.php?q=${encodeURIComponent(q)}`);
+  const data = await res.json();
+  currentDuas = (data.results?.duas || []).map(r => ({...r, id: r.ref, sub_category: r.title}));
+  renderDuas();
+}
 
-renderCategories();
-renderDuas();
-// Auto-open first dua
-setTimeout(()=>{ openDuas.add(1); renderDuas(); }, 100);
+async function init() {
+  const res  = await fetch(`${API}/duas.php?action=categories`);
+  const data = await res.json();
+  categories = data.categories || [];
+  if (categories.length) {
+    await selectCat(categories[0].category);
+  }
+}
+
+init().catch(() => {
+  document.getElementById('duasList').innerHTML = '<p style="color:#8B7A58;padding:40px;text-align:center;">Database not yet connected — please import data first.</p>';
+});
 </script>
 </body>
 </html>

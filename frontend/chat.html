@@ -1006,6 +1006,11 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 });
 
+// ── API ───────────────────────────────────────────
+const API = '/api';
+let conversationHistory = [];
+let isSending = false;
+
 // ── Chat ──────────────────────────────────────────
 const CRISIS_WORDS = ['suicide','kill myself','end my life','want to die','dont want to live',
   'is suicide sunnah','what happens if i kill','self harm','hurt myself'];
@@ -1015,36 +1020,83 @@ function checkCrisis(msg) {
   return CRISIS_WORDS.some(w => lower.includes(w));
 }
 
-function sendMessage() {
+async function sendMessage() {
+  if (isSending) return;
   const input = document.getElementById('chatInput');
   const msg = input.value.trim();
   if (!msg) return;
 
-  // Show crisis banner if needed
+  isSending = true;
+
   if (checkCrisis(msg)) {
     document.getElementById('crisisBanner').classList.add('visible');
   }
 
-  // Hide welcome, show conversation
   document.getElementById('welcomeState').style.display = 'none';
   document.getElementById('conversationArea').style.display = 'block';
 
-  // Add user message
   addUserMessage(msg);
   input.value = '';
   input.style.height = 'auto';
   document.getElementById('sendBtn').disabled = true;
 
-  // Show typing
   document.getElementById('typingRow').style.display = 'flex';
   scrollBottom();
 
-  // Simulate response (will be replaced by real API)
-  setTimeout(() => {
+  try {
+    const res = await fetch(`${API}/chat.php`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: msg, history: conversationHistory })
+    });
+    const data = await res.json();
     document.getElementById('typingRow').style.display = 'none';
-    // In production: call /api/chat/stream (SSE)
-    scrollBottom();
-  }, 2000);
+
+    if (data.reply) {
+      conversationHistory.push({ role: 'user', content: msg });
+      conversationHistory.push({ role: 'assistant', content: data.reply });
+      addAIMessage(data.reply);
+    } else {
+      addAIMessage('عذرًا — I encountered an issue. Please try again.');
+    }
+  } catch (e) {
+    document.getElementById('typingRow').style.display = 'none';
+    addAIMessage('عذرًا — Could not reach NoorAI. Please check your connection.');
+  }
+
+  isSending = false;
+  scrollBottom();
+}
+
+function addAIMessage(text) {
+  const area = document.getElementById('conversationArea');
+  const row = document.createElement('div');
+  row.className = 'message-row';
+  // Convert markdown-ish newlines to paragraphs
+  const formatted = text.split('\n\n').map(p => `<p>${escapeHtml(p).replace(/\n/g,'<br>')}</p>`).join('');
+  row.innerHTML = `
+    <div class="msg-ai">
+      <div class="ai-avatar">ن</div>
+      <div class="ai-content">
+        <div class="ai-name">NoorAI — نور</div>
+        <div class="ai-bubble">${formatted}</div>
+        <div class="ai-actions">
+          <button class="ai-action-btn" onclick="copyMsg(this)">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy
+          </button>
+        </div>
+      </div>
+    </div>`;
+  area.insertBefore(row, document.getElementById('typingRow').closest('.message-row'));
+  scrollBottom();
+}
+
+function copyMsg(btn) {
+  const text = btn.closest('.ai-content').querySelector('.ai-bubble').innerText;
+  navigator.clipboard.writeText(text);
+  btn.textContent = 'Copied!';
+  setTimeout(() => btn.innerHTML = `<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy`, 2000);
 }
 
 function addUserMessage(msg) {

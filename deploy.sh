@@ -19,10 +19,20 @@ TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 echo "==> Deploying QuranWise.in ${VERSION} @ ${TIMESTAMP}"
 echo "    Target: ${SSH_USER}@${SSH_HOST}:${REMOTE_PATH}"
 
+SSH_CMD="ssh -i ${SSH_KEY} -p ${SSH_PORT} -o StrictHostKeyChecking=no"
+
 # Sync frontend files
 rsync -avz --delete \
-  -e "ssh -i ${SSH_KEY} -p ${SSH_PORT} -o StrictHostKeyChecking=no" \
+  -e "${SSH_CMD}" \
   frontend/ \
   "${SSH_USER}@${SSH_HOST}:${REMOTE_PATH}/"
 
+# Sync PHP API (exclude config.php to protect credentials)
+rsync -avz \
+  --exclude='config.php' \
+  -e "${SSH_CMD}" \
+  backend/api/ \
+  "${SSH_USER}@${SSH_HOST}:${REMOTE_PATH}/api/"
+
 echo "==> Deploy complete: ${VERSION}"
+echo "    NOTE: If first deploy, upload backend/api/config.php manually with DB credentials."
