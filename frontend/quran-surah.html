@@ -82,6 +82,46 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
 .progress-bar{flex:1;margin:0 20px;height:3px;background:rgba(212,168,83,0.1);border-radius:2px;overflow:hidden;}
 .progress-fill{height:100%;background:linear-gradient(90deg,#9B6E3A,#F5D06A);border-radius:2px;}
 ::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:rgba(212,168,83,0.2);border-radius:4px;}
+
+/* Mobile sidebar overlay toggle */
+.sidebar-toggle{display:none;position:fixed;bottom:90px;right:16px;z-index:101;width:42px;height:42px;background:rgba(20,12,4,0.9);border:1px solid rgba(212,168,83,0.3);border-radius:50%;align-items:center;justify-content:center;cursor:pointer;font-size:16px;color:#D4A853;}
+
+@media(max-width:768px){
+  nav{padding:0 14px;height:52px;}
+  .nav-logo-sub{display:none;}
+  .nav-center{display:none;}
+  .nav-right{gap:6px;}
+  .nav-btn{padding:5px 10px;font-size:11px;}
+  .page{padding-top:52px;flex-direction:column;}
+  .surah-sidebar{
+    display:none;
+    position:fixed;inset:0;z-index:200;
+    width:100%;height:100vh;
+    overflow-y:auto;
+    padding-top:52px;
+    background:rgba(8,4,0,0.97);
+  }
+  .surah-sidebar.open{display:block;}
+  .sidebar-toggle{display:flex;}
+  .surah-main{padding:20px 16px 80px;max-width:100%;}
+  .surah-header{padding:24px 16px;margin-bottom:24px;}
+  .surah-header-ar{font-size:34px;}
+  .surah-header-en{font-size:16px;}
+  .bismillah{font-size:22px;padding:14px;}
+  .controls-bar{gap:6px;padding:10px 12px;}
+  .ctrl-label{display:none;}
+  .trans-select{display:none;}
+  .ctrl-sep{display:none;}
+  .ayah-arabic-wrap{padding:18px 16px 14px;}
+  .ayah-arabic{font-size:22px;}
+  .ayah-body{padding:0 16px 14px;}
+  .ayah-actions{padding:10px 16px;gap:4px;flex-wrap:wrap;}
+  .ayah-action-btn{font-size:10.5px;padding:4px 8px;}
+  .surah-nav-footer{flex-direction:column;gap:12px;padding-top:20px;}
+  .progress-bar{width:100%;margin:0;}
+  .surah-nav-btn{width:100%;justify-content:center;}
+  .fab{bottom:16px;right:16px;width:46px;height:46px;}
+}
 </style>
 </head>
 <body>
@@ -113,6 +153,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
 </div>
 
 <a href="chat.html" class="fab"><svg width="22" height="22" fill="none" stroke="#1A0F00" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
+<div class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">☰</div>
 
 <script>
 const API = '/api';
@@ -206,6 +247,13 @@ function copyAyah(no) {
 function askNoor(no) { location.href = `chat.html?q=Explain+Quran+${surahNo}:${no}`; }
 function toggleAudio() { document.getElementById('audioBtn').textContent = '⏸ Pause'; }
 function toggleJump() { const no = prompt('Jump to Ayah number:'); if (no) document.getElementById(`ayah-${no}`)?.scrollIntoView({behavior:'smooth',block:'center'}); }
+function toggleSidebar() {
+  const s = document.querySelector('.surah-sidebar');
+  const t = document.getElementById('sidebarToggle');
+  const open = s.classList.toggle('open');
+  t.textContent = open ? '✕' : '☰';
+  document.body.style.overflow = open ? 'hidden' : '';
+}
 
 async function init() {
   const [surahsRes, surahRes] = await Promise.all([

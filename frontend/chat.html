@@ -699,6 +699,87 @@ body {
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: rgba(212,168,83,0.2); border-radius: 4px; }
+
+/* ── Mobile sidebar toggle button ─────────────── */
+.mobile-sidebar-btn {
+  display: none;
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 300;
+  width: 36px;
+  height: 36px;
+  background: rgba(20,12,4,0.9);
+  border: 1px solid rgba(212,168,83,0.3);
+  border-radius: 9px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 15px;
+  color: #D4A853;
+}
+
+@media(max-width:768px){
+  .mobile-sidebar-btn { display: flex; }
+
+  /* Sidebar becomes a full-screen overlay */
+  .sidebar {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    width: 100%;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+  .sidebar.open { transform: translateX(0); }
+
+  /* Close button inside sidebar on mobile */
+  .sidebar-close {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 14px 16px 0;
+  }
+  .sidebar-close-btn {
+    background: none;
+    border: none;
+    color: #8B7A58;
+    font-size: 22px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .chat-main { width: 100%; }
+
+  .chat-topbar { padding: 10px 14px; }
+  .chat-topbar-title { font-size: 13px; }
+  .topbar-actions { gap: 6px; }
+  .topbar-btn { padding: 5px 10px; font-size: 11px; }
+
+  .message-row { padding: 6px 12px; }
+  .msg-user-bubble { max-width: 88%; font-size: 13px; }
+  .ai-bubble { font-size: 13px; padding: 12px 14px; }
+  .ai-avatar { width: 28px; height: 28px; min-width: 28px; font-size: 13px; }
+
+  .welcome-state { padding: 24px 16px; }
+  .welcome-arabic { font-size: 22px; }
+  .welcome-heading { font-size: 17px; }
+  .welcome-sub { font-size: 13px; margin-bottom: 24px; }
+  .suggestions-grid { grid-template-columns: 1fr; gap: 8px; }
+
+  .input-area { padding: 8px 12px 14px; }
+  .quick-chips { gap: 6px; }
+  .quick-chip { font-size: 11.5px; padding: 5px 10px; }
+  .input-box { padding: 8px 10px 8px 14px; }
+  .chat-input { font-size: 14px; }
+  .send-btn { width: 34px; height: 34px; min-width: 34px; border-radius: 8px; }
+
+  .age-modal { padding: 28px 20px; }
+  .modal-arabic-title { font-size: 22px; }
+  .age-options { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .age-option { padding: 14px 10px; }
+  .age-option-emoji { font-size: 22px; }
+}
 </style>
 </head>
 <body>
@@ -748,11 +829,17 @@ body {
   </div>
 </div>
 
+<!-- Mobile sidebar toggle -->
+<button class="mobile-sidebar-btn" id="mobileSidebarBtn" onclick="openSidebar()">☰</button>
+
 <!-- Main Layout -->
 <div class="chat-layout">
 
   <!-- Sidebar -->
-  <aside class="sidebar">
+  <aside class="sidebar" id="chatSidebar">
+    <div class="sidebar-close">
+      <button class="sidebar-close-btn" onclick="closeSidebar()">✕</button>
+    </div>
     <div class="sidebar-logo">
       <a href="index.html">
         <div class="logo-icon">☽</div>
@@ -1150,6 +1237,17 @@ function newChat() {
 function scrollBottom() {
   const area = document.getElementById('messagesArea');
   area.scrollTop = area.scrollHeight;
+}
+
+function openSidebar() {
+  document.getElementById('chatSidebar').classList.add('open');
+  document.getElementById('mobileSidebarBtn').style.display = 'none';
+  document.body.style.overflow = 'hidden';
+}
+function closeSidebar() {
+  document.getElementById('chatSidebar').classList.remove('open');
+  document.getElementById('mobileSidebarBtn').style.display = '';
+  document.body.style.overflow = '';
 }
 </script>
 </body>
