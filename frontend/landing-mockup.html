@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuranWise.in — Landing Page Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
+
+.qw-bg{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;background:url('assets/backgrounds/bg_lanterns_crescent_full.jpg') no-repeat center top;background-size:cover}
+.qw-bg::after{content:'';position:absolute;inset:0;background:rgba(8,12,28,0.2)}
+
+.qw-content{position:relative;z-index:2}
+
+.qw-hdr{display:flex;justify-content:space-between;align-items:center;padding:16px 40px;border-bottom:0.5px solid rgba(255,255,255,0.1)}
+.qw-logo{font-family:'Aref Ruqaa',serif;font-size:28px;color:#FFF;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,0.4)}
+.qw-logo span{font-size:18px;color:rgba(255,255,255,0.7);font-weight:400}
+.qw-nav{display:flex;gap:24px;align-items:center}
+.qw-nav a{color:rgba(255,255,255,0.85);text-decoration:none;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,0.4)}
+.qw-nav a:hover{color:#F5D06A}
+.qw-snd{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#FFF;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px}
+.qw-cta{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.3);padding:8px 22px;border-radius:24px;color:#FFF;font-size:14px;text-decoration:none;text-shadow:0 1px 2px rgba(0,0,0,0.3)}
+
+.qw-hero{display:flex;align-items:center;padding:60px 40px 80px;gap:40px;max-width:1200px;margin:0 auto}
+.qw-hero-text{flex:1;min-width:0}
+.qw-bism{font-family:'Amiri',serif;font-size:34px;color:#F5D06A;direction:rtl;margin-bottom:20px;text-shadow:0 2px 10px rgba(0,0,0,0.4);text-align:left}
+.qw-hero-text h1{font-family:'Playfair Display',serif;font-size:42px;font-weight:500;color:#FFF;line-height:1.3;margin-bottom:14px;text-shadow:0 2px 10px rgba(0,0,0,0.4)}
+.qw-hero-text h1 em{color:#F5D06A;font-style:normal}
+.qw-hero-text>p{font-size:16px;color:rgba(255,255,255,0.9);max-width:480px;margin:0 0 28px;line-height:1.8;text-shadow:0 1px 4px rgba(0,0,0,0.4)}
+.qw-ask-wrap{max-width:480px;position:relative}
+.qw-ask-input{width:100%;padding:16px 56px 16px 48px;background:rgba(255,255,255,0.92);border:none;border-radius:30px;color:#2A1F0E;font-size:15px;font-family:'Plus Jakarta Sans',sans-serif;outline:none}
+.qw-ask-input::placeholder{color:#8B7A58}
+.qw-ask-ic{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:#9B6E3A;font-size:20px}
+.qw-ask-go{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:#3D2B14;color:#F5E6C8;border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center}
+.qw-hints{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.qw-hint{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.9);padding:7px 16px;border-radius:20px;font-size:13px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;text-shadow:0 1px 2px rgba(0,0,0,0.3)}
+.qw-hint:hover{background:rgba(255,255,255,0.22)}
+.qw-hero-img{width:320px;flex-shrink:0}
+.qw-hero-img img{width:100%;height:auto;border-radius:20px}
+
+.qw-body{background:rgba(251,246,238,0.95);padding-top:1px;padding-bottom:40px}
+
+.qw-noor{max-width:720px;margin:-40px auto 0;position:relative;z-index:6;background:#FFF;border:1px solid #E0D4C0;border-radius:20px;padding:24px 32px;box-shadow:0 4px 20px rgba(0,0,0,0.06)}
+.qw-noor-tag{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:#9B6E3A;margin-bottom:10px;display:flex;align-items:center;gap:6px;font-weight:500}
+.qw-noor .ar{font-family:'Amiri',serif;font-size:26px;color:#5C3D1E;direction:rtl;text-align:right;line-height:1.8;margin-bottom:8px}
+.qw-noor h3{font-size:16px;color:#2A1F0E;font-weight:400;line-height:1.7;margin-bottom:6px}
+.qw-noor .ref{font-size:13px;color:#8B7A58;margin-bottom:12px}
+.qw-noor-acts{display:flex;gap:8px}
+.qw-noor-btn{background:#FAF5EC;border:1px solid #E0D4C0;color:#6B4D2A;padding:7px 16px;border-radius:14px;font-size:13px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;gap:5px}
+
+.qw-div{display:flex;align-items:center;gap:12px;padding:36px 50px 12px}
+.qw-div .line{flex:1;height:0.5px;background:#DDD0BC}
+.qw-div .orn{display:flex;gap:4px}
+.qw-div .orn span{width:6px;height:6px;border:1px solid #C4956A;transform:rotate(45deg)}
+.qw-div .orn span:nth-child(2){width:8px;height:8px;background:rgba(196,149,106,0.15)}
+
+.qw-sh{display:flex;align-items:center;justify-content:space-between;padding:6px 40px 14px;max-width:1200px;margin:0 auto}
+.qw-sh-left h2{font-family:'Playfair Display',serif;font-size:24px;color:#2A1F0E;font-weight:500;margin-bottom:2px;display:flex;align-items:baseline;gap:10px}
+.qw-sh-left h2 .sec-ar{font-family:'Amiri',serif;font-size:20px;color:#9B6E3A;direction:rtl}
+.qw-sh-left p{font-size:14px;color:#8B7A58}
+.qw-va{display:flex;align-items:center;gap:5px;color:#9B6E3A;font-size:14px;text-decoration:none;font-weight:500;cursor:pointer;background:none;border:1px solid #E0D4C0;padding:8px 18px;border-radius:20px;font-family:'Plus Jakarta Sans',sans-serif;flex-shrink:0}
+.qw-va:hover{background:#FAF5EC;border-color:#9B6E3A}
+.qw-va i{font-size:16px}
+
+.qw-tabs{display:flex;gap:6px;padding:0 40px 14px;align-items:center;max-width:1200px;margin:0 auto}
+.qw-tab{padding:8px 18px;border-radius:20px;font-size:13px;cursor:pointer;border:1px solid #DDD0BC;color:#6B5A3A;background:#FFF;font-family:'Plus Jakarta Sans',sans-serif}
+.qw-tab.on{background:#3D2B14;border-color:#3D2B14;color:#F5E6C8}
+.qw-tabr{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:13px;color:#6B5A3A;background:#FFF;border:1px solid #DDD0BC;border-radius:18px;padding:7px 16px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+.qw-tabr i{font-size:15px;color:#9B6E3A}
+
+.qw-sg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 40px 24px;max-width:1200px;margin:0 auto}
+.qw-su{background:#FFF;border:1px solid #E0D4C0;border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all 0.15s}
+.qw-su:hover{border-color:#9B6E3A}
+.qw-sn{width:40px;height:40px;border:1px solid #9B6E3A;display:flex;align-items:center;justify-content:center;font-size:14px;color:#6B4D2A;transform:rotate(45deg);flex-shrink:0;background:rgba(155,110,58,0.04)}
+.qw-sn span{transform:rotate(-45deg)}
+.qw-si{flex:1;min-width:0}
+.qw-si h5{font-size:15px;color:#2A1F0E;font-weight:500;display:flex;align-items:center;gap:6px}
+.qw-sm{font-size:12px;color:#8B7A58;display:flex;gap:10px;margin-top:3px}
+.qw-sa{font-family:'Amiri',serif;font-size:20px;color:#6B4D2A;flex-shrink:0}
+.qw-b{font-size:10px;padding:2px 8px;border-radius:8px;font-weight:500}
+.qw-b.mk{background:#E8F5EC;color:#2D7A42;border:1px solid #B8E0C4}
+.qw-b.md{background:#E8F0FA;color:#2D5A8A;border:1px solid #B8D0E8}
+
+.qw-dg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 40px 24px;max-width:1200px;margin:0 auto}
+.qw-dc{background:#FFF;border:1px solid #E0D4C0;border-radius:14px;padding:18px 14px;text-align:center;cursor:pointer;transition:all 0.15s}
+.qw-dc:hover{border-color:#9B6E3A}
+.qw-dc i{font-size:26px;color:#9B6E3A;display:block;margin-bottom:6px}
+.qw-dc .dc-ar{font-family:'Amiri',serif;font-size:15px;color:#9B6E3A;direction:rtl;margin-bottom:4px}
+.qw-dc h5{font-size:13px;color:#2A1F0E;font-weight:500;margin-bottom:2px}
+.qw-dc p{font-size:11px;color:#8B7A58;line-height:1.4}
+
+.qw-jg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 40px 24px;max-width:1200px;margin:0 auto}
+.qw-era{background:#FFF;border:1px solid #E0D4C0;border-radius:14px;padding:20px;cursor:pointer;transition:all 0.15s}
+.qw-era:hover{border-color:#9B6E3A}
+.qw-era-n{font-size:11px;color:#9B6E3A;background:rgba(155,110,58,0.06);display:inline-block;padding:3px 10px;border-radius:10px;margin-bottom:5px;font-weight:500}
+.qw-era .era-ar{font-family:'Amiri',serif;font-size:18px;color:#6B4D2A;direction:rtl;margin-bottom:3px}
+.qw-era h5{font-family:'Playfair Display',serif;font-size:15px;color:#2A1F0E;font-weight:500;margin-bottom:4px}
+.qw-era p{font-size:12px;color:#8B7A58;line-height:1.5}
+
+.qw-fab{position:fixed;bottom:30px;right:30px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.qw-fab-label{background:#3D2B14;color:#F5E6C8;font-size:14px;padding:8px 18px;border-radius:14px;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+.qw-fab-btn{width:60px;height:60px;border-radius:50%;background:#3D2B14;color:#F5D06A;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 16px rgba(0,0,0,0.2)}
+</style>
+</head>
+<body>
+
+<div class="qw-bg"></div>
+<div class="qw-content">
+
+<header class="qw-hdr">
+<div class="qw-logo">QuranWise<span>.in</span></div>
+<nav class="qw-nav"><a href="#">Quran</a><a href="#">Duas</a><a href="#">Journey</a><a href="#">Learn</a><a href="#">Calendar</a><a href="#">Tools</a>
+<button class="qw-snd"><i class="ti ti-volume"></i></button>
+<a href="#" class="qw-cta">Sign in</a></nav>
+</header>
+
+<section class="qw-hero">
+<div class="qw-hero-text">
+<div class="qw-bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+<h1>Islam, <em>understood</em>.<br>Not just translated.</h1>
+<p>Ask any question about your deen and get clear, simple answers from the Quran and Sahih Hadith — with the wisdom of why it matters in your life today.</p>
+<div class="qw-ask-wrap">
+<i class="ti ti-sparkles qw-ask-ic"></i>
+<input class="qw-ask-input" type="text" placeholder="Ask anything about Islam...">
+<button class="qw-ask-go"><i class="ti ti-arrow-up"></i></button>
+</div>
+<div class="qw-hints">
+<button class="qw-hint">Why do we fast in Ramadan?</button>
+<button class="qw-hint">Dua for anxiety</button>
+<button class="qw-hint">Can I take a home loan?</button>
+<button class="qw-hint">What happens after death?</button>
+</div>
+</div>
+<div class="qw-hero-img">
+<img src="assets/backgrounds/preview_hero_quran_glow2.jpg" alt="Open Quran with golden light and crescent moon">
+</div>
+</section>
+
+<div class="qw-body">
+<section class="qw-noor">
+<div class="qw-noor-tag"><i class="ti ti-star" style="font-size:15px"></i> Noor of the day — نور اليوم</div>
+<div class="ar">ٱدْعُونِىٓ أَسْتَجِبْ لَكُمْ</div>
+<h3>"Call upon Me, I will respond to you." Allah doesn't say maybe. He says I WILL respond. Every dua you've ever made was heard. Every single one.</h3>
+<div class="ref">Surah Ghafir 40:60</div>
+<div class="qw-noor-acts">
+<button class="qw-noor-btn"><i class="ti ti-message-circle" style="font-size:15px"></i> Tell me more</button>
+<button class="qw-noor-btn"><i class="ti ti-share" style="font-size:15px"></i> Share as card</button>
+<button class="qw-noor-btn"><i class="ti ti-bookmark" style="font-size:15px"></i> Save</button>
+</div>
+</section>
+
+<div class="qw-div"><div class="line"></div><div class="orn"><span></span><span></span><span></span></div><div class="line"></div></div>
+
+<div class="qw-sh">
+<div class="qw-sh-left"><h2>The holy Quran <span class="sec-ar">القرآن الكريم</span></h2><p>Read with understanding — every ayah explained</p></div>
+<button class="qw-va">View all 114 Surahs <i class="ti ti-arrow-right"></i></button>
+</div>
+<div class="qw-tabs">
+<button class="qw-tab on">By Surah</button><button class="qw-tab">By Juz</button><button class="qw-tab">By Hizb</button><button class="qw-tab">By topic</button><button class="qw-tab">Sajdah</button>
+<button class="qw-tabr"><i class="ti ti-search"></i> Search</button></div>
+<div class="qw-sg">
+<div class="qw-su"><div class="qw-sn"><span>1</span></div><div class="qw-si"><h5>Al-Fatiha <span class="qw-b mk">Makkah</span></h5><div class="qw-sm"><span>The opening</span><span>7 ayahs</span><span>Juz 1</span></div></div><div class="qw-sa">الفاتحة</div></div>
+<div class="qw-su"><div class="qw-sn"><span>2</span></div><div class="qw-si"><h5>Al-Baqarah <span class="qw-b md">Madinah</span></h5><div class="qw-sm"><span>The cow</span><span>286 ayahs</span><span>Juz 1-3</span></div></div><div class="qw-sa">البقرة</div></div>
+<div class="qw-su"><div class="qw-sn"><span>36</span></div><div class="qw-si"><h5>Yaseen <span class="qw-b mk">Makkah</span></h5><div class="qw-sm"><span>Heart of Quran</span><span>83 ayahs</span><span>Juz 22-23</span></div></div><div class="qw-sa">يس</div></div>
+<div class="qw-su"><div class="qw-sn"><span>55</span></div><div class="qw-si"><h5>Ar-Rahman <span class="qw-b md">Madinah</span></h5><div class="qw-sm"><span>The merciful</span><span>78 ayahs</span><span>Juz 27</span></div></div><div class="qw-sa">الرحمن</div></div>
+</div>
+
+<div class="qw-div"><div class="line"></div><div class="orn"><span></span><span></span><span></span></div><div class="line"></div></div>
+
+<div class="qw-sh">
+<div class="qw-sh-left"><h2>Duas for every moment <span class="sec-ar">الدعاء</span></h2><p>The weapon of the believer — سلاح المؤمن</p></div>
+<button class="qw-va">View all 200+ duas <i class="ti ti-arrow-right"></i></button>
+</div>
+<div class="qw-dg">
+<div class="qw-dc"><i class="ti ti-sunrise"></i><div class="dc-ar">أذكار الصباح</div><h5>Morning adhkar</h5><p>Start with light</p></div>
+<div class="qw-dc"><i class="ti ti-moon-stars"></i><div class="dc-ar">أذكار المساء</div><h5>Evening adhkar</h5><p>End with peace</p></div>
+<div class="qw-dc"><i class="ti ti-bowl"></i><div class="dc-ar">دعاء الطعام</div><h5>Eating</h5><p>Before and after</p></div>
+<div class="qw-dc"><i class="ti ti-plane"></i><div class="dc-ar">دعاء السفر</div><h5>Travel</h5><p>Safe journey</p></div>
+<div class="qw-dc"><i class="ti ti-heart-handshake"></i><div class="dc-ar">دعاء الكرب</div><h5>Anxiety</h5><p>Find peace</p></div>
+<div class="qw-dc"><i class="ti ti-bed"></i><div class="dc-ar">دعاء النوم</div><h5>Sleep</h5><p>Night protection</p></div>
+<div class="qw-dc"><i class="ti ti-home"></i><div class="dc-ar">دعاء البيت</div><h5>Home</h5><p>Enter and leave</p></div>
+<div class="qw-dc"><i class="ti ti-building-mosque"></i><div class="dc-ar">دعاء المسجد</div><h5>Masjid</h5><p>Enter and leave</p></div>
+</div>
+
+<div class="qw-div"><div class="line"></div><div class="orn"><span></span><span></span><span></span></div><div class="line"></div></div>
+
+<div class="qw-sh">
+<div class="qw-sh-left"><h2>The journey of Islam <span class="sec-ar">رحلة الإسلام</span></h2><p>From creation to the present — the greatest story ever told</p></div>
+<button class="qw-va">Explore full journey <i class="ti ti-arrow-right"></i></button>
+</div>
+<div class="qw-jg">
+<div class="qw-era"><div class="qw-era-n">Era 1</div><div class="era-ar">الخلق</div><h5>Al-Khalq — The creation</h5><p>The universe, angels, jinn, and the story of Adam (AS)</p></div>
+<div class="qw-era"><div class="qw-era-n">Era 2</div><div class="era-ar">الأنبياء</div><h5>Al-Anbiya — The prophets</h5><p>From Nuh to Isa (AS) — one message across millennia</p></div>
+<div class="qw-era"><div class="qw-era-n">Era 3</div><div class="era-ar">السيرة النبوية</div><h5>As-Seerah — Prophet Muhammad ﷺ</h5><p>The life that changed the world forever</p></div>
+</div>
+
+<div class="qw-div"><div class="line"></div><div class="orn"><span></span><span></span><span></span></div><div class="line"></div></div>
+
+<div class="qw-sh">
+<div class="qw-sh-left"><h2>Learn your deen <span class="sec-ar">تعلّم دينك</span></h2><p>Foundations of Islam explained simply — أصول الإسلام</p></div>
+<button class="qw-va">View all topics <i class="ti ti-arrow-right"></i></button>
+</div>
+<div class="qw-dg">
+<div class="qw-dc"><i class="ti ti-star"></i><div class="dc-ar">أركان الإسلام</div><h5>5 Pillars of Islam</h5><p>The foundation</p></div>
+<div class="qw-dc"><i class="ti ti-heart"></i><div class="dc-ar">أركان الإيمان</div><h5>6 Articles of Iman</h5><p>What we believe</p></div>
+<div class="qw-dc"><i class="ti ti-diamond"></i><div class="dc-ar">أسماء الله الحسنى</div><h5>99 Names of Allah</h5><p>Al-Asma ul-Husna</p></div>
+<div class="qw-dc"><i class="ti ti-book"></i><div class="dc-ar">كيفية الصلاة</div><h5>Salah guide</h5><p>How to pray</p></div>
+</div>
+</div>
+
+<div class="qw-fab">
+<div class="qw-fab-label">Ask QuranWise</div>
+<button class="qw-fab-btn"><i class="ti ti-sparkles"></i></button>
+</div>
+
+</div>
+
+</body>
+</html>

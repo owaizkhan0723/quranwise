@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuranWise — السيرة النبوية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#9B6E3A;--gold-bright:#F5D06A;--gold-soft:#D4A853;--cream:#FBF6EE;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#0D0906;min-height:100vh;}
+.qw-bg{position:fixed;inset:0;z-index:0;background:url('assets/backgrounds/bg_lanterns_crescent_full.jpg') no-repeat center top/cover;}
+.qw-bg::after{content:'';position:absolute;inset:0;background:rgba(8,12,28,0.48);}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,6,2,0.75);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,168,83,0.15);}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-icon{width:32px;height:32px;background:linear-gradient(135deg,#9B6E3A,#F5D06A);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.nav-logo-text{font-family:'Aref Ruqaa',serif;font-size:17px;color:#F5D06A;line-height:1;}
+.nav-logo-sub{font-size:9px;color:#B8A882;letter-spacing:.5px;text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:4px;}
+.nav-link{padding:7px 14px;border-radius:20px;font-size:13px;color:#C4B48A;text-decoration:none;transition:all .2s;font-weight:500;}
+.nav-link:hover,.nav-link.active{background:rgba(212,168,83,0.12);color:#F5D06A;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.nav-points{display:flex;align-items:center;gap:5px;padding:6px 12px;background:rgba(212,168,83,0.1);border:1px solid rgba(212,168,83,0.2);border-radius:20px;font-size:12px;color:#D4A853;font-weight:600;}
+.fab{position:fixed;bottom:28px;right:28px;z-index:100;width:52px;height:52px;background:linear-gradient(135deg,#9B6E3A,#D4A853);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(155,110,58,0.4);transition:transform .2s;}
+.fab:hover{transform:scale(1.08);}
+.page{position:relative;z-index:1;padding-top:64px;min-height:100vh;}
+.page-header{padding:40px 40px 28px;text-align:center;}
+.page-header-ar{font-family:'Amiri',serif;font-size:36px;color:#F5D06A;line-height:1.4;margin-bottom:4px;}
+.page-header-en{font-family:'Playfair Display',serif;font-size:20px;color:#E8D9BC;margin-bottom:8px;}
+.page-header-desc{font-size:13px;color:#8B7A58;max-width:500px;margin:0 auto;}
+
+/* Era tabs */
+.era-tabs{display:flex;gap:0;padding:0 40px 32px;overflow-x:auto;scrollbar-width:none;max-width:1200px;margin:0 auto;}
+.era-tab{flex-shrink:0;padding:10px 20px;border-radius:0;font-size:12.5px;font-weight:600;color:#8B7A58;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;font-family:'Plus Jakarta Sans',sans-serif;background:transparent;border-top:none;border-left:none;border-right:none;}
+.era-tab:hover{color:#D4A853;border-bottom-color:rgba(212,168,83,0.3);}
+.era-tab.active{color:#F5D06A;border-bottom-color:#D4A853;}
+
+/* Era section */
+.era-section{display:none;padding:0 40px 80px;max-width:1200px;margin:0 auto;}
+.era-section.active{display:block;}
+.era-intro{padding:24px 28px;background:rgba(20,12,4,0.6);border:1px solid rgba(212,168,83,0.2);border-radius:16px;margin-bottom:32px;backdrop-filter:blur(8px);}
+.era-intro-title-ar{font-family:'Amiri',serif;font-size:28px;color:#F5D06A;margin-bottom:4px;}
+.era-intro-title-en{font-family:'Playfair Display',serif;font-size:17px;color:#E8D9BC;font-weight:600;margin-bottom:4px;}
+.era-intro-period{font-size:12px;color:#8B7A58;margin-bottom:8px;}
+.era-intro-desc{font-size:13.5px;color:#C4B48A;line-height:1.7;}
+
+/* Timeline */
+.timeline{position:relative;padding-left:40px;}
+.timeline::before{content:'';position:absolute;left:14px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,#D4A853 0%,rgba(212,168,83,0.1) 100%);}
+.timeline-item{position:relative;margin-bottom:28px;}
+.timeline-item::before{content:'';position:absolute;left:-33px;top:18px;width:10px;height:10px;background:#D4A853;border-radius:50%;border:2px solid #0D0906;box-shadow:0 0 0 3px rgba(212,168,83,0.2);}
+.timeline-card{background:rgba(20,12,4,0.65);border:1px solid rgba(212,168,83,0.12);border-radius:14px;padding:18px 20px;transition:border-color .2s;backdrop-filter:blur(6px);}
+.timeline-card:hover{border-color:rgba(212,168,83,0.3);}
+.timeline-year{font-size:11px;color:#8B7A58;font-weight:600;letter-spacing:.5px;margin-bottom:4px;}
+.timeline-event{font-size:15px;font-weight:600;color:#E8D9BC;margin-bottom:4px;}
+.timeline-event-ar{font-family:'Amiri',serif;font-size:14px;color:#D4A853;margin-bottom:6px;}
+.timeline-desc{font-size:13px;color:#8B7A58;line-height:1.6;}
+.timeline-quran{margin-top:10px;padding:8px 12px;background:rgba(212,168,83,0.06);border-right:2px solid rgba(212,168,83,0.3);font-family:'Amiri',serif;font-size:13px;color:#D4A853;direction:rtl;text-align:right;border-radius:6px;}
+
+/* People grid */
+.section-title{font-family:'Amiri',serif;font-size:22px;color:#F5D06A;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid rgba(212,168,83,0.12);}
+.people-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-bottom:36px;}
+.person-card{background:rgba(20,12,4,0.65);border:1px solid rgba(212,168,83,0.12);border-radius:14px;padding:18px;cursor:pointer;text-decoration:none;transition:all .2s;display:block;backdrop-filter:blur(6px);}
+.person-card:hover{background:rgba(155,110,58,0.15);border-color:rgba(212,168,83,0.35);transform:translateY(-2px);}
+.person-avatar{width:52px;height:52px;background:linear-gradient(135deg,rgba(155,110,58,0.3),rgba(212,168,83,0.15));border:2px solid rgba(212,168,83,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Amiri',serif;font-size:22px;color:#F5D06A;margin-bottom:12px;}
+.person-ar{font-family:'Amiri',serif;font-size:17px;color:#F5D06A;margin-bottom:2px;}
+.person-en{font-size:13px;font-weight:600;color:#E8D9BC;margin-bottom:4px;}
+.person-role{font-size:11px;color:#8B7A58;margin-bottom:8px;}
+.person-desc{font-size:12px;color:#6B5A3A;line-height:1.5;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:rgba(212,168,83,0.2);border-radius:4px;}
+</style>
+</head>
+<body>
+<div class="qw-bg"></div>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">☽</div>
+    <div><div class="nav-logo-text">QuranWise</div><div class="nav-logo-sub">نور المعرفة</div></div>
+  </a>
+  <div class="nav-links">
+    <a href="quran.html" class="nav-link">📖 القرآن</a>
+    <a href="duas.html" class="nav-link">🤲 الأدعية</a>
+    <a href="journey.html" class="nav-link active">🕌 السيرة</a>
+    <a href="learn.html" class="nav-link">✨ تعلّم</a>
+    <a href="calendar.html" class="nav-link">🌙 التقويم</a>
+  </div>
+  <div class="nav-right"><div class="nav-points">⭐ 240 نور</div></div>
+</nav>
+
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-ar">السيرة النبوية والتاريخ الإسلامي</div>
+    <h1 class="page-header-en">Islamic History & Seerah</h1>
+    <p class="page-header-desc">Journey through 1400 years of Islamic civilization — Prophets, Sahabah, and key events</p>
+  </div>
+
+  <div class="era-tabs" id="eraTabs"></div>
+
+  <div id="eraContent"></div>
+</div>
+
+<a href="chat.html" class="fab"><svg width="22" height="22" fill="none" stroke="#1A0F00" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
+
+<script>
+const ERAS = [
+  {
+    id:'prophets',ar:'الأنبياء',en:'The Prophets',period:'From Adam (AS) to Isa (AS)',
+    desc:'Allah sent 124,000 Prophets to guide humanity. The Quran mentions 25 of them by name. Each was chosen to deliver the message of Tawhid — the oneness of Allah.',
+    timeline:[
+      {year:'Beginning of Time',event:'Prophet Adam (AS)',ar:'آدم عليه السلام',desc:'The first human and Prophet. Created from clay, taught all the names, made vicegerent on Earth.',quran:'وَإِذْ قَالَ رَبُّكَ لِلْمَلَائِكَةِ إِنِّي جَاعِلٌ فِي الْأَرْضِ خَلِيفَةً'},
+      {year:'~3000 BCE',event:'Prophet Ibrahim (AS)',ar:'إبراهيم عليه السلام',desc:'Father of Prophets, built the Kaaba, first to be called Muslim, survived the fire by Allah\'s command.',quran:'إِنَّ إِبْرَاهِيمَ كَانَ أُمَّةً قَانِتًا لِّلَّهِ حَنِيفًا'},
+      {year:'~1900 BCE',event:'Prophet Musa (AS)',ar:'موسى عليه السلام',desc:'Spoke directly to Allah, received the Torah, led Bani Israel out of Egypt, parted the Red Sea.',quran:'وَكَلَّمَ اللَّهُ مُوسَىٰ تَكْلِيمًا'},
+      {year:'~6 BCE',event:"Prophet Isa (AS)",ar:'عيسى عليه السلام',desc:'Born of a virgin, performed miracles, raised the dead, will return before Qiyamah. Not the son of God.',quran:'إِنَّمَا الْمَسِيحُ عِيسَى ابْنُ مَرْيَمَ رَسُولُ اللَّهِ'},
+    ],
+    people:[
+      {init:'ن',ar:'نوح عليه السلام',en:'Prophet Nuh (AS)',role:'Messenger of Allah',desc:'Preached for 950 years. Built the Ark. Flood as divine punishment.'},
+      {init:'إ',ar:'إبراهيم عليه السلام',en:'Prophet Ibrahim (AS)',role:'Khalilullah — Friend of Allah',desc:'Builder of the Kaaba. Father of Ismail and Ishaq.'},
+      {init:'م',ar:'موسى عليه السلام',en:'Prophet Musa (AS)',role:'Kalimullah — Who spoke to Allah',desc:'Received Torah. Led Bani Israel from Egypt.'},
+      {init:'ع',ar:'عيسى عليه السلام',en:'Prophet Isa (AS)',role:'Ruhullah — Spirit of Allah',desc:'Born of virgin Maryam. Will return before Qiyamah.'},
+      {init:'ي',ar:'يوسف عليه السلام',en:'Prophet Yusuf (AS)',role:'Most beautiful story in Quran',desc:'Thrown in well by brothers, became minister of Egypt.'},
+      {init:'د',ar:'داود عليه السلام',en:'Prophet Dawud (AS)',role:'King and Prophet',desc:'Received the Zabur. Killed Goliath. Father of Sulayman.'},
+    ]
+  },
+  {
+    id:'seerah',ar:'السيرة النبوية',en:"Prophet Muhammad ﷺ",period:'570 CE — 632 CE',
+    desc:"The life of our beloved Prophet Muhammad ﷺ — from his birth in Makkah, to the revelation, Hijra, and the establishment of the Islamic state in Madinah.",
+    timeline:[
+      {year:'570 CE — Year of the Elephant',event:'Birth of the Prophet ﷺ',ar:'مولد النبي ﷺ',desc:"Muhammad ﷺ born in Makkah. The Year of the Elephant — Allah destroyed Abraha's army that came to demolish the Kaaba.",quran:'أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ'},
+      {year:'610 CE — 40 years old',event:'First Revelation — Iqra',ar:'نزول الوحي الأول',desc:"Angel Jibreel (AS) appeared in Cave Hira. First words: 'Read in the name of your Lord who created.' The beginning of the final revelation.",quran:'اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ'},
+      {year:'615 CE',event:'First Hijra to Abyssinia',ar:'الهجرة إلى الحبشة',desc:'Muslims persecuted in Makkah. Prophet ﷺ sent followers to Abyssinia under just Christian king Negus (Najashi).',quran:null},
+      {year:'619 CE — Year of Sorrow',event:'Deaths of Khadijah (RA) & Abu Talib',ar:'عام الحزن',desc:'Prophet ﷺ lost his greatest supporters. His wife of 25 years and his uncle protector passed away in the same year.',quran:null},
+      {year:'620 CE',event:'Isra and Miraj — Night Journey',ar:'الإسراء والمعراج',desc:'Miraculous night journey from Makkah to Jerusalem, then ascent through the seven heavens. 5 daily prayers ordained.',quran:'سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا'},
+      {year:'622 CE — Year 1 AH',event:'Hijra to Madinah',ar:'الهجرة إلى المدينة',desc:"Migration to Madinah. Start of Islamic calendar. Prophet ﷺ establishes first Islamic state.",quran:null},
+      {year:'624 CE — 2 AH',event:'Battle of Badr',ar:'غزوة بدر',desc:'First major battle. 313 Muslims vs 1000 Quraysh. Divine angels assisted. Pivotal victory for early Islam.',quran:'وَلَقَدْ نَصَرَكُمُ اللَّهُ بِبَدْرٍ وَأَنتُمْ أَذِلَّةٌ'},
+      {year:'628 CE — 6 AH',event:'Treaty of Hudaybiyyah',ar:'صلح الحديبية',desc:'Peace treaty with Quraysh. Apparent compromise, but led to massive expansion of Islam in 2 years.',quran:'إِنَّا فَتَحْنَا لَكَ فَتْحًا مُّبِينًا'},
+      {year:'630 CE — 8 AH',event:'Conquest of Makkah',ar:'فتح مكة',desc:'Makkah opened without bloodshed. Prophet ﷺ forgave his enemies. Idols of Kaaba destroyed. 10,000 strong army.',quran:null},
+      {year:'632 CE — 10 AH',event:'Farewell Pilgrimage & Passing',ar:'حجة الوداع',desc:"Final Hajj. Last revelation: 'This day I have perfected for you your religion.' Prophet ﷺ passed away aged 63.",quran:'الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ'},
+    ],
+    people:[
+      {init:'خ',ar:'خديجة رضي الله عنها',en:'Khadijah bint Khuwaylid (RA)',role:'First Wife of Prophet ﷺ',desc:'First Muslim. Supported the Prophet ﷺ with wealth and love.'},
+      {init:'أ',ar:'أبو بكر الصديق رضي الله عنه',en:"Abu Bakr As-Siddiq (RA)",role:'First Caliph',desc:"Best friend of Prophet ﷺ. Accompanied him on Hijra."},
+      {init:'ع',ar:'عمر بن الخطاب رضي الله عنه',en:'Umar ibn al-Khattab (RA)',role:'Second Caliph — Al-Farooq',desc:'Conqueror of Persia and Byzantine. Expanded Islamic state.'},
+      {init:'ع',ar:'علي بن أبي طالب رضي الله عنه',en:"Ali ibn Abi Talib (RA)",role:"Fourth Caliph — Lion of Allah",desc:'Cousin and son-in-law of the Prophet ﷺ.'},
+      {init:'ع',ar:'عائشة رضي الله عنها',en:"Aisha bint Abi Bakr (RA)",role:"Mother of Believers",desc:'Narrated thousands of hadith. Scholar of Islam.'},
+      {init:'ب',ar:'بلال بن رباح رضي الله عنه',en:'Bilal ibn Rabah (RA)',role:'First Muadhdhin of Islam',desc:'Former slave, freed by Abu Bakr. Beautiful voice for Adhan.'},
+    ]
+  },
+  {
+    id:'caliphs',ar:'الخلفاء الراشدون',en:'Rightly Guided Caliphs',period:'632 CE — 661 CE (11–40 AH)',
+    desc:'The four caliphs who followed the Sunnah most closely. Under them, Islam spread from Arabia across Persia, Byzantine, and North Africa.',
+    timeline:[
+      {year:'632–634 CE',event:'Abu Bakr As-Siddiq (RA)',ar:'أبو بكر الصديق',desc:'United Arabia, compiled the Quran into a single book, suppressed apostasy wars (Ridda).',quran:null},
+      {year:'634–644 CE',event:'Umar ibn al-Khattab (RA)',ar:'عمر بن الخطاب',desc:'Conquered Persia, Jerusalem, Egypt. Established Islamic governance, courts, and welfare state.',quran:null},
+      {year:'644–656 CE',event:'Uthman ibn Affan (RA)',ar:'عثمان بن عفان',desc:'Standardized the Quran mushaf. Expanded Islamic empire to North Africa, Iran, and Central Asia.',quran:null},
+      {year:'656–661 CE',event:'Ali ibn Abi Talib (RA)',ar:'علي بن أبي طالب',desc:'Known for justice and scholarship. Period marked by internal political strife (Fitnah).',quran:null},
+    ],
+    people:[
+      {init:'أ',ar:'أبو بكر',en:'Abu Bakr As-Siddiq',role:'1st Caliph (632–634 CE)',desc:'Best companion of the Prophet. First adult male Muslim.'},
+      {init:'ع',ar:'عمر',en:'Umar ibn al-Khattab',role:'2nd Caliph (634–644 CE)',desc:'Greatest conqueror. Established Bayt al-Mal welfare fund.'},
+      {init:'ع',ar:'عثمان',en:'Uthman ibn Affan',role:'3rd Caliph (644–656 CE)',desc:'Son-in-law of Prophet ﷺ twice over. Standardized Quran.'},
+      {init:'ع',ar:'علي',en:'Ali ibn Abi Talib',role:'4th Caliph (656–661 CE)',desc:'Gate of knowledge. First Muslim boy. Bravest of Sahabah.'},
+    ]
+  },
+  {
+    id:'umayyad',ar:'الدولة الأموية',en:'Umayyad Caliphate',period:'661 CE — 750 CE (41–132 AH)',
+    desc:'The first hereditary Islamic dynasty. Under Umayyads, the Islamic empire expanded to Spain, India, Central Asia, covering 11 million sq km.',
+    timeline:[
+      {year:'661 CE',event:'Muawiyah I becomes Caliph',ar:'معاوية بن أبي سفيان',desc:'Islamic capital moved to Damascus. Established hereditary succession.',quran:null},
+      {year:'680 CE — 10 Muharram',event:'Battle of Karbala',ar:'معركة كربلاء',desc:'Husayn ibn Ali (RA), grandson of Prophet ﷺ, martyred. Deeply significant in Islamic history.',quran:null},
+      {year:'711 CE',event:'Conquest of Spain (Al-Andalus)',ar:'فتح الأندلس',desc:'Tariq ibn Ziyad led 7,000 troops into Spain. Began 800 years of Islamic civilization in Iberia.',quran:null},
+      {year:'715 CE',event:'Umayyad Mosque Damascus',ar:'المسجد الأموي',desc:'One of the largest mosques of the ancient world. Built on site of Byzantine church.',quran:null},
+    ],
+    people:[
+      {init:'م',ar:'معاوية',en:'Muawiyah ibn Abi Sufyan',role:'Founder, 1st Umayyad Caliph',desc:'Skilled statesman. Sahabi of Prophet ﷺ.'},
+      {init:'ع',ar:'عمر بن عبد العزيز',en:'Umar ibn Abd al-Aziz',role:'Umar II — The Just Caliph',desc:'Called 5th Rightly Guided Caliph. Eliminated poverty in his reign.'},
+      {init:'ط',ar:'طارق بن زياد',en:'Tariq ibn Ziyad',role:'Conqueror of Spain',desc:'Led conquest of Iberia. Gibraltar named after him (Jabal al-Tariq).'},
+    ]
+  },
+  {
+    id:'abbasid',ar:'الدولة العباسية',en:'Abbasid Caliphate',period:'750 CE — 1258 CE (132–656 AH)',
+    desc:'The Golden Age of Islam. Baghdad became center of world knowledge. Advances in mathematics, medicine, astronomy, and philosophy flourished.',
+    timeline:[
+      {year:'762 CE',event:'Baghdad Founded',ar:'تأسيس بغداد',desc:"Caliph Al-Mansur built the 'City of Peace' (Madinat al-Salam). Became world's largest city.",quran:null},
+      {year:'786–809 CE',event:'Reign of Harun al-Rashid',ar:'هارون الرشيد',desc:'Height of Abbasid power. One Thousand and One Nights set in his court.',quran:null},
+      {year:'830 CE',event:'House of Wisdom (Bayt al-Hikmah)',ar:'بيت الحكمة',desc:'Major intellectual center in Baghdad. Translated Greek, Persian, Indian texts. Al-Khwarizmi invented algebra here.',quran:null},
+      {year:'1258 CE',event:'Mongol Sack of Baghdad',ar:'سقوط بغداد',desc:"Hulagu Khan's Mongol army destroyed Baghdad. Libraries burned. Islamic golden age ended.",quran:null},
+    ],
+    people:[
+      {init:'ه',ar:'هارون الرشيد',en:'Harun al-Rashid',role:'Abbasid Caliph (786–809 CE)',desc:'Most famous Abbasid Caliph. Patron of arts and learning.'},
+      {init:'خ',ar:'الخوارزمي',en:'Al-Khwarizmi',role:'Father of Algebra',desc:'Invented algebra. Word "algorithm" comes from his name.'},
+      {init:'إ',ar:'ابن سينا',en:'Ibn Sina (Avicenna)',role:'Father of Medicine',desc:'Canon of Medicine used in Europe for 600 years.'},
+      {init:'إ',ar:'ابن رشد',en:'Ibn Rushd (Averroes)',role:'Philosopher & Physician',desc:'Commentaries on Aristotle influenced medieval Europe.'},
+    ]
+  },
+  {
+    id:'ottoman',ar:'الدولة العثمانية',en:'Ottoman Caliphate',period:'1299 CE — 1924 CE (699–1342 AH)',
+    desc:'The longest-lasting Islamic empire. The Ottomans served as protectors of the holy cities and guardians of Islamic civilization for over 600 years.',
+    timeline:[
+      {year:'1453 CE',event:'Conquest of Constantinople',ar:'فتح القسطنطينية',desc:"Sultan Muhammad II (Al-Fatih) fulfilled Prophet ﷺ's prophecy. Hagia Sophia became a mosque.",quran:null},
+      {year:'1517 CE',event:'Custody of Haramayn',ar:'خدمة الحرمين الشريفين',desc:"Ottomans became guardians of Makkah and Madinah. Sultan took title 'Servant of the Two Holy Mosques'.",quran:null},
+      {year:'1683 CE',event:'Battle of Vienna — Peak Expansion',ar:'حصار فيينا',desc:'Furthest Ottoman expansion into Europe. After this, gradual decline began.',quran:null},
+      {year:'1924 CE',event:'Abolition of the Caliphate',ar:'إلغاء الخلافة',desc:'Mustafa Kemal Ataturk abolished the Ottoman Caliphate. End of 1,300 years of Islamic political leadership.',quran:null},
+    ],
+    people:[
+      {init:'م',ar:'محمد الفاتح',en:'Sultan Muhammad II (Al-Fatih)',role:'Conqueror of Constantinople',desc:'Fulfilled prophetic hadith. Built 300+ mosques, schools, hospitals.'},
+      {init:'س',ar:'سليمان القانوني',en:'Suleiman the Magnificent',role:'Greatest Ottoman Sultan',desc:'Longest reigning sultan. Expanded empire to peak. Patron of arts.'},
+      {init:'ص',ar:'صلاح الدين الأيوبي',en:'Salahuddin al-Ayyubi',role:'Liberator of Jerusalem',desc:'Recaptured Jerusalem from Crusaders in 1187 CE with mercy.'},
+    ]
+  }
+];
+
+let currentEra = 'seerah';
+
+function renderTabs() {
+  document.getElementById('eraTabs').innerHTML = ERAS.map(e => `
+    <button class="era-tab ${e.id===currentEra?'active':''}" onclick="selectEra('${e.id}')">${e.ar}<br><small style="font-weight:400;color:inherit">${e.en}</small></button>`).join('');
+}
+
+function selectEra(id) {
+  currentEra = id;
+  renderTabs();
+  renderEraContent();
+}
+
+function renderEraContent() {
+  const era = ERAS.find(e => e.id === currentEra);
+  document.getElementById('eraContent').innerHTML = `
+    <div class="era-section active" style="padding:0 40px 80px;max-width:1200px;margin:0 auto;">
+      <div class="era-intro">
+        <div class="era-intro-title-ar">${era.ar}</div>
+        <div class="era-intro-title-en">${era.en}</div>
+        <div class="era-intro-period">${era.period}</div>
+        <div class="era-intro-desc">${era.desc}</div>
+      </div>
+      <div class="section-title">أحداث رئيسية — Key Events</div>
+      <div class="timeline">
+        ${era.timeline.map(t => `
+          <div class="timeline-item">
+            <div class="timeline-card">
+              <div class="timeline-year">${t.year}</div>
+              <div class="timeline-event">${t.event}</div>
+              <div class="timeline-event-ar">${t.ar}</div>
+              <div class="timeline-desc">${t.desc}</div>
+              ${t.quran ? `<div class="timeline-quran">${t.quran}</div>` : ''}
+            </div>
+          </div>`).join('')}
+      </div>
+      <div class="section-title" style="margin-top:36px">الشخصيات — Key Personalities</div>
+      <div class="people-grid">
+        ${era.people.map(p => `
+          <a href="journey-detail.html?person=${encodeURIComponent(p.en)}" class="person-card">
+            <div class="person-avatar">${p.init}</div>
+            <div class="person-ar">${p.ar}</div>
+            <div class="person-en">${p.en}</div>
+            <div class="person-role">${p.role}</div>
+            <div class="person-desc">${p.desc}</div>
+          </a>`).join('')}
+      </div>
+    </div>`;
+}
+
+renderTabs();
+renderEraContent();
+</script>
+</body>
+</html>

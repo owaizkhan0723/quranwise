@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuranWise — Surah View</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--brown-dark:#3D2B14;--gold:#9B6E3A;--gold-bright:#F5D06A;--gold-soft:#D4A853;--cream:#FBF6EE;--text-primary:#2A1F0E;--text-sec:#8B7A58;--text-muted:#B8A882;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#0D0906;min-height:100vh;}
+.qw-bg{position:fixed;inset:0;z-index:0;background:url('assets/backgrounds/bg_lanterns_crescent_full.jpg') no-repeat center top/cover;}
+.qw-bg::after{content:'';position:absolute;inset:0;background:rgba(8,12,28,0.45);}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,6,2,0.75);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,168,83,0.15);}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-icon{width:32px;height:32px;background:linear-gradient(135deg,#9B6E3A,#F5D06A);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.nav-logo-text{font-family:'Aref Ruqaa',serif;font-size:17px;color:#F5D06A;line-height:1;}
+.nav-logo-sub{font-size:9px;color:#B8A882;letter-spacing:.5px;text-transform:uppercase;}
+.nav-center{display:flex;align-items:center;gap:6px;}
+.nav-breadcrumb{font-size:13px;color:#8B7A58;}
+.nav-breadcrumb a{color:#C4B48A;text-decoration:none;}
+.nav-breadcrumb a:hover{color:#F5D06A;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.nav-btn{padding:7px 14px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid rgba(212,168,83,0.2);background:rgba(20,12,4,0.5);color:#C4B48A;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;}
+.nav-btn:hover{border-color:rgba(212,168,83,0.4);color:#F5D06A;}
+.nav-btn.active{background:rgba(155,110,58,0.2);color:#F5D06A;}
+.fab{position:fixed;bottom:28px;right:28px;z-index:100;width:52px;height:52px;background:linear-gradient(135deg,#9B6E3A,#D4A853);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(155,110,58,0.4);transition:transform .2s;}
+.fab:hover{transform:scale(1.08);}
+.page{position:relative;z-index:1;padding-top:64px;display:flex;min-height:100vh;}
+
+/* Sidebar navigation */
+.surah-sidebar{width:220px;min-height:calc(100vh - 64px);background:rgba(8,4,0,0.8);border-right:1px solid rgba(212,168,83,0.12);padding:20px 0;overflow-y:auto;position:sticky;top:64px;height:calc(100vh - 64px);}
+.sidebar-title{padding:0 16px 12px;font-family:'Amiri',serif;font-size:14px;color:#D4A853;border-bottom:1px solid rgba(212,168,83,0.1);}
+.sidebar-surah-list{padding:8px 0;}
+.sidebar-surah-item{display:flex;align-items:center;gap:8px;padding:7px 16px;cursor:pointer;transition:background .15s;text-decoration:none;}
+.sidebar-surah-item:hover{background:rgba(212,168,83,0.06);}
+.sidebar-surah-item.active{background:rgba(155,110,58,0.15);border-right:2px solid #D4A853;}
+.ssi-no{width:22px;height:22px;background:rgba(212,168,83,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#D4A853;font-weight:700;flex-shrink:0;}
+.ssi-names{min-width:0;}
+.ssi-ar{font-family:'Amiri',serif;font-size:13px;color:#E8D9BC;display:block;}
+.ssi-en{font-size:10px;color:#6B5A3A;display:block;}
+
+/* Main content */
+.surah-main{flex:1;min-width:0;padding:32px 48px 80px;max-width:800px;margin:0 auto;}
+.surah-header{text-align:center;margin-bottom:40px;padding:36px 24px;background:rgba(20,12,4,0.6);border:1px solid rgba(212,168,83,0.2);border-radius:20px;backdrop-filter:blur(8px);}
+.surah-header-no{font-size:11px;color:#8B7A58;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;}
+.surah-header-ar{font-family:'Amiri',serif;font-size:48px;color:#F5D06A;line-height:1.3;margin-bottom:6px;}
+.surah-header-en{font-family:'Playfair Display',serif;font-size:22px;color:#E8D9BC;font-weight:600;margin-bottom:4px;}
+.surah-header-meaning{font-size:13px;color:#8B7A58;font-style:italic;margin-bottom:16px;}
+.surah-meta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.surah-meta-chip{padding:5px 14px;border-radius:20px;font-size:11px;font-weight:600;border:1px solid rgba(212,168,83,0.2);color:#D4A853;background:rgba(212,168,83,0.08);}
+.bismillah{text-align:center;font-family:'Amiri',serif;font-size:30px;color:#F5D06A;margin-bottom:36px;padding:20px;background:rgba(20,12,4,0.4);border-radius:14px;border:1px solid rgba(212,168,83,0.12);letter-spacing:1px;}
+
+/* Controls bar */
+.controls-bar{display:flex;align-items:center;gap:8px;margin-bottom:28px;padding:12px 16px;background:rgba(20,12,4,0.5);border:1px solid rgba(212,168,83,0.15);border-radius:12px;backdrop-filter:blur(6px);flex-wrap:wrap;}
+.ctrl-label{font-size:12px;color:#8B7A58;margin-right:4px;}
+.ctrl-btn{padding:5px 12px;border-radius:16px;font-size:11.5px;border:1px solid rgba(212,168,83,0.2);background:rgba(20,12,4,0.4);color:#C4B48A;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .15s;}
+.ctrl-btn:hover,.ctrl-btn.on{background:rgba(155,110,58,0.2);border-color:rgba(212,168,83,0.4);color:#F5D06A;}
+.ctrl-sep{width:1px;height:18px;background:rgba(212,168,83,0.12);margin:0 4px;}
+.trans-select{background:rgba(20,12,4,0.6);border:1px solid rgba(212,168,83,0.2);border-radius:12px;color:#C4B48A;font-size:11.5px;padding:5px 10px;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;}
+
+/* Ayah cards */
+.ayah-card{margin-bottom:16px;background:rgba(20,12,4,0.55);border:1px solid rgba(212,168,83,0.12);border-radius:16px;overflow:hidden;transition:border-color .2s;backdrop-filter:blur(6px);}
+.ayah-card:hover{border-color:rgba(212,168,83,0.3);}
+.ayah-arabic-wrap{padding:24px 28px 20px;direction:rtl;}
+.ayah-arabic{font-family:'Amiri',serif;font-size:26px;color:#F0E6CB;line-height:2;text-align:right;}
+.ayah-num-badge{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:rgba(212,168,83,0.15);border:1px solid rgba(212,168,83,0.25);border-radius:50%;font-family:'Amiri',serif;font-size:13px;color:#D4A853;margin-right:8px;vertical-align:middle;}
+.ayah-body{padding:0 28px 20px;}
+.ayah-transliteration{font-size:13px;color:#A89060;font-style:italic;margin-bottom:8px;line-height:1.7;padding:10px 0;border-top:1px solid rgba(212,168,83,0.08);}
+.ayah-translation{font-size:14px;color:#C4B48A;line-height:1.75;}
+.ayah-actions{display:flex;align-items:center;gap:6px;padding:12px 28px;border-top:1px solid rgba(212,168,83,0.08);}
+.ayah-action-btn{display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:10px;font-size:11px;color:#8B7A58;background:transparent;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .15s;}
+.ayah-action-btn:hover{background:rgba(212,168,83,0.08);color:#D4A853;}
+.ayah-action-btn.bookmarked{color:#F5D06A;}
+
+/* Navigation footer */
+.surah-nav-footer{display:flex;justify-content:space-between;align-items:center;margin-top:32px;padding-top:24px;border-top:1px solid rgba(212,168,83,0.1);}
+.surah-nav-btn{display:flex;align-items:center;gap:8px;padding:12px 20px;background:rgba(20,12,4,0.6);border:1px solid rgba(212,168,83,0.2);border-radius:12px;color:#C4B48A;text-decoration:none;font-size:13px;font-weight:500;transition:all .2s;}
+.surah-nav-btn:hover{background:rgba(155,110,58,0.15);border-color:rgba(212,168,83,0.4);color:#F5D06A;}
+.surah-nav-btn-ar{font-family:'Amiri',serif;font-size:15px;color:#D4A853;display:block;}
+.progress-bar{flex:1;margin:0 20px;height:3px;background:rgba(212,168,83,0.1);border-radius:2px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,#9B6E3A,#F5D06A);border-radius:2px;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:rgba(212,168,83,0.2);border-radius:4px;}
+</style>
+</head>
+<body>
+<div class="qw-bg"></div>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">☽</div>
+    <div><div class="nav-logo-text">QuranWise</div><div class="nav-logo-sub">نور المعرفة</div></div>
+  </a>
+  <div class="nav-center">
+    <div class="nav-breadcrumb"><a href="quran.html">القرآن</a> / <span style="color:#F5D06A" id="bc-surah">Al-Fatiha</span></div>
+  </div>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="toggleAudio()" id="audioBtn">🎧 Listen</button>
+    <button class="nav-btn" onclick="toggleJump()">↕ Jump</button>
+    <div class="nav-btn">⭐ 240 نور</div>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="surah-sidebar">
+    <div class="sidebar-title">السور — Surahs</div>
+    <div class="sidebar-surah-list" id="sidebarList"></div>
+  </div>
+
+  <div class="surah-main" id="surahMain">
+    <!-- Loaded by JS -->
+  </div>
+</div>
+
+<a href="chat.html" class="fab"><svg width="22" height="22" fill="none" stroke="#1A0F00" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
+
+<script>
+const SURAHS_MINI = [
+  {no:1,ar:"الفاتحة",en:"Al-Fatiha",ayahs:7,place:"makkah"},
+  {no:2,ar:"البقرة",en:"Al-Baqarah",ayahs:286,place:"madinah"},
+  {no:3,ar:"آل عمران",en:"Ali 'Imran",ayahs:200,place:"madinah"},
+  {no:4,ar:"النساء",en:"An-Nisa",ayahs:176,place:"madinah"},
+  {no:5,ar:"المائدة",en:"Al-Ma'idah",ayahs:120,place:"madinah"},
+  {no:6,ar:"الأنعام",en:"Al-An'am",ayahs:165,place:"makkah"},
+  {no:7,ar:"الأعراف",en:"Al-A'raf",ayahs:206,place:"makkah"},
+];
+
+const SAMPLE_AYAHS = {
+  1: {
+    surahNo:1,ar:"الفاتحة",en:"Al-Fatiha",meaning:"The Opening",ayahCount:7,juz:1,place:"makkah",
+    ayahs:[
+      {no:1,arabic:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",translit:"Bismillāhi r-raḥmāni r-raḥīm",translation:"In the name of Allah, the Entirely Merciful, the Especially Merciful."},
+      {no:2,arabic:"الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",translit:"Alḥamdu lillāhi rabbi l-ʿālamīn",translation:"All praise is due to Allah, Lord of the worlds —"},
+      {no:3,arabic:"الرَّحْمَٰنِ الرَّحِيمِ",translit:"Ar-raḥmāni r-raḥīm",translation:"The Entirely Merciful, the Especially Merciful,"},
+      {no:4,arabic:"مَالِكِ يَوْمِ الدِّينِ",translit:"Māliki yawmi d-dīn",translation:"Sovereign of the Day of Recompense."},
+      {no:5,arabic:"إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",translit:"Iyyāka naʿbudu wa-iyyāka nastaʿīn",translation:"It is You we worship and You we ask for help."},
+      {no:6,arabic:"اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",translit:"Ihdinā ṣ-ṣirāṭa l-mustaqīm",translation:"Guide us to the straight path —"},
+      {no:7,arabic:"صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",translit:"Ṣirāṭa lladhīna anʿamta ʿalayhim ghayri l-maghḍūbi ʿalayhim wa-lā ḍ-ḍāllīn",translation:"The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray."},
+    ]
+  }
+};
+
+const params = new URLSearchParams(location.search);
+const surahNo = parseInt(params.get('surah')) || 1;
+let showTranslit = true, showTrans = true;
+const bookmarks = new Set();
+
+function renderSidebar() {
+  const list = document.getElementById('sidebarList');
+  list.innerHTML = SURAHS_MINI.map(s => `
+    <a href="quran-surah.html?surah=${s.no}" class="sidebar-surah-item ${s.no===surahNo?'active':''}">
+      <div class="ssi-no">${s.no}</div>
+      <div class="ssi-names"><span class="ssi-ar">${s.ar}</span><span class="ssi-en">${s.en}</span></div>
+    </a>`).join('');
+}
+
+function renderSurah() {
+  const data = SAMPLE_AYAHS[surahNo] || SAMPLE_AYAHS[1];
+  document.getElementById('bc-surah').textContent = data.en;
+  document.title = `QuranWise — ${data.en}`;
+  const prevNo = surahNo > 1 ? surahNo - 1 : null;
+  const nextNo = surahNo < 114 ? surahNo + 1 : null;
+  const ayahCards = data.ayahs.map(a => `
+    <div class="ayah-card" id="ayah-${a.no}">
+      <div class="ayah-arabic-wrap">
+        <div class="ayah-arabic">${a.arabic} <span class="ayah-num-badge">${a.no}</span></div>
+      </div>
+      <div class="ayah-body" id="body-${a.no}">
+        <div class="ayah-transliteration" id="translit-${a.no}" ${showTranslit?'':'style="display:none"'}>${a.translit}</div>
+        <div class="ayah-translation" id="trans-${a.no}" ${showTrans?'':'style="display:none"'}>${a.translation}</div>
+      </div>
+      <div class="ayah-actions">
+        <button class="ayah-action-btn" onclick="toggleBookmark(${a.no},this)">🔖 Bookmark</button>
+        <button class="ayah-action-btn" onclick="copyAyah(${a.no})">📋 Copy</button>
+        <button class="ayah-action-btn" onclick="shareAyah(${a.no})">↗ Share</button>
+        <button class="ayah-action-btn" onclick="askNoor(${a.no})">✨ Ask NoorAI</button>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('surahMain').innerHTML = `
+    <div class="surah-header">
+      <div class="surah-header-no">Surah ${data.surahNo} of 114</div>
+      <div class="surah-header-ar">${data.ar}</div>
+      <div class="surah-header-en">${data.en}</div>
+      <div class="surah-header-meaning">${data.meaning}</div>
+      <div class="surah-meta-row">
+        <span class="surah-meta-chip">${data.ayahCount} Ayahs</span>
+        <span class="surah-meta-chip">Juz ${data.juz}</span>
+        <span class="surah-meta-chip">${data.place==='makkah'?'Makkah — مكية':'Madinah — مدنية'}</span>
+      </div>
+    </div>
+    ${data.surahNo !== 9 ? '<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>' : ''}
+    <div class="controls-bar">
+      <span class="ctrl-label">Show:</span>
+      <button class="ctrl-btn on" id="btn-translit" onclick="toggle('translit',this)">Transliteration</button>
+      <button class="ctrl-btn on" id="btn-trans" onclick="toggle('trans',this)">Translation</button>
+      <div class="ctrl-sep"></div>
+      <span class="ctrl-label">Translation:</span>
+      <select class="trans-select">
+        <option>Sahih International</option>
+        <option>Pickthall</option>
+        <option>Yusuf Ali</option>
+        <option>Dr. Mustafa Khattab</option>
+      </select>
+      <div class="ctrl-sep"></div>
+      <span class="ctrl-label">Font:</span>
+      <button class="ctrl-btn" onclick="adjustFont(-2)">A−</button>
+      <button class="ctrl-btn" onclick="adjustFont(2)">A+</button>
+    </div>
+    ${ayahCards}
+    <div class="surah-nav-footer">
+      ${prevNo ? `<a href="quran-surah.html?surah=${prevNo}" class="surah-nav-btn">← Previous<span class="surah-nav-btn-ar">السورة السابقة</span></a>` : '<div></div>'}
+      <div class="progress-bar"><div class="progress-fill" style="width:${(surahNo/114*100).toFixed(1)}%"></div></div>
+      ${nextNo ? `<a href="quran-surah.html?surah=${nextNo}" class="surah-nav-btn">Next →<span class="surah-nav-btn-ar">السورة التالية</span></a>` : '<div></div>'}
+    </div>`;
+}
+
+function toggle(type, btn) {
+  btn.classList.toggle('on');
+  document.querySelectorAll(`[id^="${type}-"]`).forEach(el => el.style.display = btn.classList.contains('on') ? '' : 'none');
+}
+
+function adjustFont(delta) {
+  document.querySelectorAll('.ayah-arabic').forEach(el => {
+    const cur = parseInt(getComputedStyle(el).fontSize) || 26;
+    el.style.fontSize = Math.max(18, Math.min(40, cur + delta)) + 'px';
+  });
+}
+
+function toggleBookmark(no, btn) {
+  if (bookmarks.has(no)) { bookmarks.delete(no); btn.textContent = '🔖 Bookmark'; btn.classList.remove('bookmarked'); }
+  else { bookmarks.add(no); btn.textContent = '✅ Bookmarked'; btn.classList.add('bookmarked'); }
+}
+
+function copyAyah(no) {
+  const a = SAMPLE_AYAHS[surahNo]?.ayahs.find(a => a.no === no);
+  if (a) navigator.clipboard?.writeText(`${a.arabic}\n${a.translation}\n— Quran ${surahNo}:${no}`);
+}
+
+function shareAyah(no) { alert(`Share Ayah ${surahNo}:${no} — feature coming with backend`); }
+function askNoor(no) { location.href = `chat.html?q=Explain+Quran+${surahNo}:${no}`; }
+function toggleAudio() { document.getElementById('audioBtn').textContent = '⏸ Pause'; }
+function toggleJump() { const no = prompt('Jump to Ayah number:'); if (no) document.getElementById(`ayah-${no}`)?.scrollIntoView({behavior:'smooth',block:'center'}); }
+
+renderSidebar();
+renderSurah();
+</script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuranWise — ملفي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#9B6E3A;--gold-bright:#F5D06A;--gold-soft:#D4A853;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#0D0906;min-height:100vh;}
+.qw-bg{position:fixed;inset:0;z-index:0;background:url('assets/backgrounds/bg_lanterns_crescent_full.jpg') no-repeat center top/cover;}
+.qw-bg::after{content:'';position:absolute;inset:0;background:rgba(8,12,28,0.45);}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,6,2,0.75);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,168,83,0.15);}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-icon{width:32px;height:32px;background:linear-gradient(135deg,#9B6E3A,#F5D06A);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.nav-logo-text{font-family:'Aref Ruqaa',serif;font-size:17px;color:#F5D06A;line-height:1;}
+.nav-logo-sub{font-size:9px;color:#B8A882;letter-spacing:.5px;text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:4px;}
+.nav-link{padding:7px 14px;border-radius:20px;font-size:13px;color:#C4B48A;text-decoration:none;transition:all .2s;font-weight:500;}
+.nav-link:hover{background:rgba(212,168,83,0.12);color:#F5D06A;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.nav-btn{padding:7px 14px;border-radius:20px;font-size:12px;border:1px solid rgba(212,168,83,0.2);background:rgba(20,12,4,0.5);color:#C4B48A;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;}
+.nav-btn:hover{background:rgba(155,110,58,0.15);color:#F5D06A;}
+.fab{position:fixed;bottom:28px;right:28px;z-index:100;width:52px;height:52px;background:linear-gradient(135deg,#9B6E3A,#D4A853);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(155,110,58,0.4);transition:transform .2s;}
+.fab:hover{transform:scale(1.08);}
+.page{position:relative;z-index:1;padding-top:64px;min-height:100vh;}
+
+/* Profile hero */
+.profile-hero{padding:36px 40px 28px;max-width:1000px;margin:0 auto;display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;}
+.profile-avatar{width:80px;height:80px;background:linear-gradient(135deg,#9B6E3A,#D4A853);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Amiri',serif;font-size:36px;color:#0D0906;flex-shrink:0;position:relative;}
+.profile-level-badge{position:absolute;bottom:-4px;right:-4px;background:#F5D06A;color:#1A0F00;font-size:10px;font-weight:700;padding:2px 6px;border-radius:10px;}
+.profile-info{flex:1;}
+.profile-name{font-family:'Playfair Display',serif;font-size:24px;color:#F5D06A;font-weight:700;margin-bottom:2px;}
+.profile-subtitle{font-family:'Amiri',serif;font-size:15px;color:#D4A853;margin-bottom:8px;}
+.profile-member{font-size:12px;color:#8B7A58;margin-bottom:12px;}
+.profile-chips{display:flex;gap:8px;flex-wrap:wrap;}
+.profile-chip{font-size:11.5px;padding:4px 12px;border-radius:16px;background:rgba(20,12,4,0.6);border:1px solid rgba(212,168,83,0.15);color:#A89060;}
+
+/* Stats row */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:0 40px 28px;max-width:1000px;margin:0 auto;}
+.stat-card{padding:18px 16px;background:rgba(20,12,4,0.65);border:1px solid rgba(212,168,83,0.15);border-radius:14px;text-align:center;backdrop-filter:blur(6px);}
+.stat-number{font-family:'Playfair Display',serif;font-size:28px;color:#F5D06A;font-weight:700;margin-bottom:2px;}
+.stat-ar{font-family:'Amiri',serif;font-size:13px;color:#D4A853;margin-bottom:2px;}
+.stat-label{font-size:11px;color:#8B7A58;}
+
+/* Noor Points progress */
+.points-section{padding:0 40px 28px;max-width:1000px;margin:0 auto;}
+.section-card{background:rgba(20,12,4,0.65);border:1px solid rgba(212,168,83,0.15);border-radius:16px;padding:22px 24px;backdrop-filter:blur(6px);margin-bottom:18px;}
+.section-title{font-family:'Amiri',serif;font-size:18px;color:#F5D06A;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;}
+.section-title-ar{}
+.level-progress{margin-bottom:16px;}
+.level-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
+.level-name{font-size:14px;font-weight:600;color:#E8D9BC;}
+.level-points{font-size:12px;color:#8B7A58;}
+.progress-bar{height:8px;background:rgba(212,168,83,0.1);border-radius:4px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,#9B6E3A,#F5D06A);border-radius:4px;}
+.level-next{font-size:11px;color:#8B7A58;margin-top:6px;}
+.level-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;}
+.level-item{padding:12px;border-radius:10px;border:1px solid rgba(212,168,83,0.08);display:flex;align-items:center;gap:10px;}
+.level-item.achieved{border-color:rgba(212,168,83,0.25);background:rgba(212,168,83,0.06);}
+.level-icon{font-size:22px;}
+.level-info{}
+.level-item-name{font-size:13px;color:#E8D9BC;font-weight:600;}
+.level-item-req{font-size:11px;color:#6B5A3A;}
+
+/* Badges */
+.badges-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;}
+.badge-card{padding:16px 12px;background:rgba(20,12,4,0.6);border:1px solid rgba(212,168,83,0.12);border-radius:12px;text-align:center;backdrop-filter:blur(6px);transition:all .2s;}
+.badge-card.earned{border-color:rgba(212,168,83,0.3);background:rgba(155,110,58,0.1);}
+.badge-card:hover{transform:translateY(-2px);border-color:rgba(212,168,83,0.35);}
+.badge-icon{font-size:32px;margin-bottom:8px;filter:grayscale(1);opacity:.4;}
+.badge-card.earned .badge-icon{filter:none;opacity:1;}
+.badge-name{font-size:12px;font-weight:600;color:#C4B48A;margin-bottom:2px;}
+.badge-card.earned .badge-name{color:#F5D06A;}
+.badge-desc{font-size:10.5px;color:#6B5A3A;}
+
+/* Tabs */
+.profile-tabs{display:flex;gap:8px;padding:0 40px 20px;max-width:1000px;margin:0 auto;}
+.profile-tab{padding:8px 20px;border-radius:20px;font-size:12.5px;font-weight:600;cursor:pointer;border:1px solid rgba(212,168,83,0.15);background:rgba(20,12,4,0.5);color:#8B7A58;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;}
+.profile-tab.active{background:rgba(155,110,58,0.2);border-color:rgba(212,168,83,0.35);color:#F5D06A;}
+
+/* Bookmarks */
+.bookmark-list{display:flex;flex-direction:column;gap:10px;}
+.bookmark-item{display:flex;align-items:center;gap:14px;padding:14px 18px;background:rgba(20,12,4,0.6);border:1px solid rgba(212,168,83,0.1);border-radius:12px;text-decoration:none;transition:border-color .2s;backdrop-filter:blur(6px);}
+.bookmark-item:hover{border-color:rgba(212,168,83,0.3);}
+.bookmark-icon{font-size:20px;}
+.bookmark-info{flex:1;}
+.bookmark-title{font-size:13.5px;font-weight:600;color:#E8D9BC;margin-bottom:2px;}
+.bookmark-sub{font-size:11.5px;color:#8B7A58;}
+.bookmark-ar{font-family:'Amiri',serif;font-size:15px;color:#D4A853;}
+
+/* Settings */
+.setting-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(212,168,83,0.06);}
+.setting-row:last-child{border-bottom:none;}
+.setting-label{font-size:14px;color:#E8D9BC;font-weight:500;}
+.setting-sub{font-size:11.5px;color:#8B7A58;margin-top:2px;}
+.setting-control select,.setting-control input{background:rgba(20,12,4,0.6);border:1px solid rgba(212,168,83,0.2);border-radius:8px;color:#C4B48A;font-size:12.5px;padding:6px 12px;font-family:'Plus Jakarta Sans',sans-serif;}
+.toggle-switch{width:44px;height:24px;background:rgba(212,168,83,0.15);border-radius:12px;position:relative;cursor:pointer;border:1px solid rgba(212,168,83,0.2);transition:background .2s;}
+.toggle-switch.on{background:rgba(155,110,58,0.5);border-color:rgba(212,168,83,0.4);}
+.toggle-switch::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;background:#8B7A58;border-radius:50%;transition:all .2s;}
+.toggle-switch.on::after{left:23px;background:#F5D06A;}
+
+/* Content tab */
+.tab-panel{display:none;padding:0 40px 80px;max-width:1000px;margin:0 auto;}
+.tab-panel.active{display:block;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:rgba(212,168,83,0.2);border-radius:4px;}
+</style>
+</head>
+<body>
+<div class="qw-bg"></div>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">☽</div>
+    <div><div class="nav-logo-text">QuranWise</div><div class="nav-logo-sub">نور المعرفة</div></div>
+  </a>
+  <div class="nav-links">
+    <a href="quran.html" class="nav-link">📖 القرآن</a>
+    <a href="duas.html" class="nav-link">🤲 الأدعية</a>
+    <a href="journey.html" class="nav-link">🕌 السيرة</a>
+    <a href="learn.html" class="nav-link">✨ تعلّم</a>
+    <a href="calendar.html" class="nav-link">🌙 التقويم</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-btn">🔑 Login to Sync</button>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="profile-hero">
+    <div class="profile-avatar">م<div class="profile-level-badge">Lv 3</div></div>
+    <div class="profile-info">
+      <div class="profile-name">Guest Learner</div>
+      <div class="profile-subtitle">طالب العلم — Seeker of Knowledge</div>
+      <div class="profile-member">Guest account · Sync by creating an account</div>
+      <div class="profile-chips">
+        <span class="profile-chip">🧒 Adult Mode</span>
+        <span class="profile-chip">🌐 English</span>
+        <span class="profile-chip">📍 India</span>
+        <span class="profile-chip">⭐ Noor Seeker</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-number">240</div><div class="stat-ar">نور</div><div class="stat-label">Noor Points</div></div>
+    <div class="stat-card"><div class="stat-number">7</div><div class="stat-ar">أيام متتالية</div><div class="stat-label">Day Streak</div></div>
+    <div class="stat-card"><div class="stat-number">23</div><div class="stat-ar">أسئلة</div><div class="stat-label">Questions Asked</div></div>
+    <div class="stat-card"><div class="stat-number">12</div><div class="stat-ar">محفوظات</div><div class="stat-label">Bookmarks</div></div>
+    <div class="stat-card"><div class="stat-number">4</div><div class="stat-ar">شارات</div><div class="stat-label">Badges Earned</div></div>
+    <div class="stat-card"><div class="stat-number">45</div><div class="stat-ar">آيات</div><div class="stat-label">Ayahs Read</div></div>
+  </div>
+
+  <div class="profile-tabs">
+    <button class="profile-tab active" onclick="showTab('progress',this)">⭐ Noor Progress</button>
+    <button class="profile-tab" onclick="showTab('badges',this)">🏅 Badges</button>
+    <button class="profile-tab" onclick="showTab('bookmarks',this)">🔖 Bookmarks</button>
+    <button class="profile-tab" onclick="showTab('settings',this)">⚙️ Settings</button>
+  </div>
+
+  <div class="tab-panel active" id="tp-progress">
+    <div class="section-card">
+      <div class="section-title"><span class="section-title-ar">مستوى النور — Noor Level</span></div>
+      <div class="level-progress">
+        <div class="level-row">
+          <div class="level-name">⭐ Noor Seeker (Level 3)</div>
+          <div class="level-points">240 / 500 points</div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:48%"></div></div>
+        <div class="level-next">260 more points needed to reach Level 4 — Noor Guardian</div>
+      </div>
+      <div class="level-grid">
+        <div class="level-item achieved"><div class="level-icon">🌱</div><div class="level-info"><div class="level-item-name">Noor Beginner</div><div class="level-item-req">0 pts — ✅ Achieved</div></div></div>
+        <div class="level-item achieved"><div class="level-icon">🕯️</div><div class="level-info"><div class="level-item-name">Noor Learner</div><div class="level-item-req">50 pts — ✅ Achieved</div></div></div>
+        <div class="level-item achieved"><div class="level-icon">⭐</div><div class="level-info"><div class="level-item-name">Noor Seeker</div><div class="level-item-req">100 pts — ✅ Achieved</div></div></div>
+        <div class="level-item"><div class="level-icon">🌟</div><div class="level-info"><div class="level-item-name">Noor Guardian</div><div class="level-item-req">500 pts — 260 to go</div></div></div>
+        <div class="level-item"><div class="level-icon">🏮</div><div class="level-info"><div class="level-item-name">Noor Scholar</div><div class="level-item-req">1,000 pts</div></div></div>
+        <div class="level-item"><div class="level-icon">✨</div><div class="level-info"><div class="level-item-name">Noor of the Stars</div><div class="level-item-req">5,000 pts</div></div></div>
+        <div class="level-item"><div class="level-icon">🕌</div><div class="level-info"><div class="level-item-name">Noor Master</div><div class="level-item-req">10,000 pts</div></div></div>
+        <div class="level-item"><div class="level-icon">☽</div><div class="level-info"><div class="level-item-name">Noor of Allah</div><div class="level-item-req">50,000 pts</div></div></div>
+      </div>
+    </div>
+    <div class="section-card">
+      <div class="section-title">كيف تكسب النور — How to Earn Noor Points</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;">
+        <div style="padding:10px 14px;background:rgba(212,168,83,0.05);border-radius:10px;border:1px solid rgba(212,168,83,0.1);">💬 Ask NoorAI — <span style="color:#F5D06A;">+5 pts</span></div>
+        <div style="padding:10px 14px;background:rgba(212,168,83,0.05);border-radius:10px;border:1px solid rgba(212,168,83,0.1);">📖 Read a Surah — <span style="color:#F5D06A;">+10 pts</span></div>
+        <div style="padding:10px 14px;background:rgba(212,168,83,0.05);border-radius:10px;border:1px solid rgba(212,168,83,0.1);">🤲 Learn a Dua — <span style="color:#F5D06A;">+8 pts</span></div>
+        <div style="padding:10px 14px;background:rgba(212,168,83,0.05);border-radius:10px;border:1px solid rgba(212,168,83,0.1);">🔥 Daily Streak — <span style="color:#F5D06A;">+15 pts</span></div>
+        <div style="padding:10px 14px;background:rgba(212,168,83,0.05);border-radius:10px;border:1px solid rgba(212,168,83,0.1);">📚 Complete Journey — <span style="color:#F5D06A;">+25 pts</span></div>
+        <div style="padding:10px 14px;background:rgba(212,168,83,0.05);border-radius:10px;border:1px solid rgba(212,168,83,0.1);">🏅 Earn a Badge — <span style="color:#F5D06A;">+50 pts</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tp-badges">
+    <div class="section-card">
+      <div class="section-title">شاراتي — My Badges</div>
+      <div class="badges-grid">
+        <div class="badge-card earned"><div class="badge-icon">🌱</div><div class="badge-name">First Step</div><div class="badge-desc">Asked first question</div></div>
+        <div class="badge-card earned"><div class="badge-icon">📖</div><div class="badge-name">Quran Reader</div><div class="badge-desc">Read 10 ayahs</div></div>
+        <div class="badge-card earned"><div class="badge-icon">🔥</div><div class="badge-name">7-Day Streak</div><div class="badge-desc">7 days in a row</div></div>
+        <div class="badge-card earned"><div class="badge-icon">🤲</div><div class="badge-name">Dua Learner</div><div class="badge-desc">Learned 5 duas</div></div>
+        <div class="badge-card"><div class="badge-icon">☽</div><div class="badge-name">Ramadan Ready</div><div class="badge-desc">Used during Ramadan</div></div>
+        <div class="badge-card"><div class="badge-icon">📜</div><div class="badge-name">Hadith Scholar</div><div class="badge-desc">Read 50 hadiths</div></div>
+        <div class="badge-card"><div class="badge-icon">🕌</div><div class="badge-name">Prophet's Path</div><div class="badge-desc">Completed Seerah journey</div></div>
+        <div class="badge-card"><div class="badge-icon">✨</div><div class="badge-name">99 Names</div><div class="badge-desc">Explored all 99 Names</div></div>
+        <div class="badge-card"><div class="badge-icon">🌍</div><div class="badge-name">Global Ummah</div><div class="badge-desc">Asked in 3+ languages</div></div>
+        <div class="badge-card"><div class="badge-icon">🏆</div><div class="badge-name">Noor Champion</div><div class="badge-desc">Reached 1,000 points</div></div>
+        <div class="badge-card"><div class="badge-icon">💎</div><div class="badge-name">Diamond Seeker</div><div class="badge-desc">30-day streak</div></div>
+        <div class="badge-card"><div class="badge-icon">🕋</div><div class="badge-name">Hajj Knowledge</div><div class="badge-desc">Completed Hajj module</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tp-bookmarks">
+    <div class="section-card">
+      <div class="section-title">المحفوظات — Saved Items</div>
+      <div class="bookmark-list">
+        <a href="quran-surah.html?surah=1#ayah-1" class="bookmark-item">
+          <span class="bookmark-icon">📖</span>
+          <div class="bookmark-info"><div class="bookmark-title">Al-Fatiha — Ayah 5</div><div class="bookmark-sub">Quran 1:5 · Saved 2 days ago</div></div>
+          <div class="bookmark-ar">إِيَّاكَ نَعْبُدُ</div>
+        </a>
+        <a href="duas.html" class="bookmark-item">
+          <span class="bookmark-icon">🤲</span>
+          <div class="bookmark-info"><div class="bookmark-title">Dua for Anxiety — Morning Adhkar</div><div class="bookmark-sub">Duas · Saved 3 days ago</div></div>
+          <div class="bookmark-ar">اللَّهُمَّ إِنِّي عَبْدُكَ</div>
+        </a>
+        <a href="quran-surah.html?surah=36" class="bookmark-item">
+          <span class="bookmark-icon">📖</span>
+          <div class="bookmark-info"><div class="bookmark-title">Surah Ya-Sin — Ayah 83</div><div class="bookmark-sub">Quran 36:83 · Saved 5 days ago</div></div>
+          <div class="bookmark-ar">فَسُبْحَانَ الَّذِي بِيَدِهِ</div>
+        </a>
+        <a href="duas.html" class="bookmark-item">
+          <span class="bookmark-icon">🤲</span>
+          <div class="bookmark-info"><div class="bookmark-title">Morning Tasbih</div><div class="bookmark-sub">Duas · Saved 1 week ago</div></div>
+          <div class="bookmark-ar">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
+        </a>
+        <a href="quran-surah.html?surah=2" class="bookmark-item">
+          <span class="bookmark-icon">📖</span>
+          <div class="bookmark-info"><div class="bookmark-title">Ayat al-Kursi — Al-Baqarah 255</div><div class="bookmark-sub">Quran 2:255 · Saved 1 week ago</div></div>
+          <div class="bookmark-ar">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tp-settings">
+    <div class="section-card">
+      <div class="section-title">إعدادات — Settings</div>
+      <div class="setting-row">
+        <div><div class="setting-label">Age Mode</div><div class="setting-sub">Adjusts AI response complexity and tone</div></div>
+        <div class="setting-control"><select><option>Young Explorer (8–12)</option><option>Teen Seeker (13–17)</option><option selected>Adult Learner (18+)</option><option>Scholar Mode</option></select></div>
+      </div>
+      <div class="setting-row">
+        <div><div class="setting-label">Interface Language</div><div class="setting-sub">Language for menus and descriptions</div></div>
+        <div class="setting-control"><select><option>English</option><option>اردو</option><option>हिंदी</option><option>العربية</option><option>বাংলা</option><option>தமிழ்</option></select></div>
+      </div>
+      <div class="setting-row">
+        <div><div class="setting-label">NoorAI Response Language</div><div class="setting-sub">Language for AI answers</div></div>
+        <div class="setting-control"><select><option>English</option><option>اردو</option><option>हिंदी</option><option>العربية</option><option>Auto-detect</option></select></div>
+      </div>
+      <div class="setting-row">
+        <div><div class="setting-label">Country / Location</div><div class="setting-sub">For prayer times and Ramadan timetable</div></div>
+        <div class="setting-control"><select><option>India</option><option>UAE</option><option>Saudi Arabia</option><option>UK</option><option>USA</option></select></div>
+      </div>
+      <div class="setting-row">
+        <div><div class="setting-label">Noor of the Day</div><div class="setting-sub">Show daily Islamic learning on homepage</div></div>
+        <div class="setting-control"><div class="toggle-switch on" onclick="this.classList.toggle('on')"></div></div>
+      </div>
+      <div class="setting-row">
+        <div><div class="setting-label">Show Transliteration</div><div class="setting-sub">Show romanized Arabic pronunciation</div></div>
+        <div class="setting-control"><div class="toggle-switch on" onclick="this.classList.toggle('on')"></div></div>
+      </div>
+      <div class="setting-row">
+        <div><div class="setting-label">Arabic Script Size</div><div class="setting-sub">Font size for Quran and duas</div></div>
+        <div class="setting-control"><select><option>Small</option><option selected>Medium</option><option>Large</option><option>Extra Large</option></select></div>
+      </div>
+    </div>
+    <div class="section-card">
+      <div class="section-title">الحساب — Account</div>
+      <div style="margin-bottom:14px;padding:16px;background:rgba(155,110,58,0.08);border:1px solid rgba(212,168,83,0.15);border-radius:12px;">
+        <div style="font-size:13.5px;color:#E8D9BC;font-weight:600;margin-bottom:4px;">You are using a Guest Account</div>
+        <div style="font-size:12px;color:#8B7A58;line-height:1.6;">Your progress, bookmarks, and Noor Points are saved in your browser. Create an account to sync across devices and never lose your progress.</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button style="padding:10px 20px;border-radius:10px;background:linear-gradient(135deg,rgba(155,110,58,0.3),rgba(212,168,83,0.15));border:1px solid rgba(212,168,83,0.3);color:#F5D06A;font-size:13px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">Create Account</button>
+        <button style="padding:10px 20px;border-radius:10px;background:rgba(20,12,4,0.5);border:1px solid rgba(212,168,83,0.15);color:#C4B48A;font-size:13px;font-weight:500;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">Sign In</button>
+        <button style="padding:10px 20px;border-radius:10px;background:rgba(20,12,4,0.5);border:1px solid rgba(212,168,83,0.15);color:#8B7A58;font-size:13px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">Export My Data</button>
+      </div>
+    </div>
+    <div style="margin-top:8px;text-align:center;font-size:11.5px;color:#5A4A2A;">QuranWise.in · v1.0 · Built with ❤️ for the Ummah</div>
+  </div>
+</div>
+
+<a href="chat.html" class="fab"><svg width="22" height="22" fill="none" stroke="#1A0F00" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.profile-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tp-'+id).classList.add('active');
+}
+// Load from localStorage
+const pts = localStorage.getItem('qw_points') || 240;
+const streak = localStorage.getItem('qw_streak') || 7;
+</script>
+</body>
+</html>

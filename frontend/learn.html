@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuranWise — تعلّم الإسلام</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#9B6E3A;--gold-bright:#F5D06A;--gold-soft:#D4A853;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#0D0906;min-height:100vh;}
+.qw-bg{position:fixed;inset:0;z-index:0;background:url('assets/backgrounds/bg_lanterns_crescent_full.jpg') no-repeat center top/cover;}
+.qw-bg::after{content:'';position:absolute;inset:0;background:rgba(8,12,28,0.45);}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,6,2,0.75);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,168,83,0.15);}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-icon{width:32px;height:32px;background:linear-gradient(135deg,#9B6E3A,#F5D06A);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.nav-logo-text{font-family:'Aref Ruqaa',serif;font-size:17px;color:#F5D06A;line-height:1;}
+.nav-logo-sub{font-size:9px;color:#B8A882;letter-spacing:.5px;text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:4px;}
+.nav-link{padding:7px 14px;border-radius:20px;font-size:13px;color:#C4B48A;text-decoration:none;transition:all .2s;font-weight:500;}
+.nav-link:hover,.nav-link.active{background:rgba(212,168,83,0.12);color:#F5D06A;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.nav-points{display:flex;align-items:center;gap:5px;padding:6px 12px;background:rgba(212,168,83,0.1);border:1px solid rgba(212,168,83,0.2);border-radius:20px;font-size:12px;color:#D4A853;font-weight:600;}
+.fab{position:fixed;bottom:28px;right:28px;z-index:100;width:52px;height:52px;background:linear-gradient(135deg,#9B6E3A,#D4A853);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(155,110,58,0.4);transition:transform .2s;}
+.fab:hover{transform:scale(1.08);}
+.page{position:relative;z-index:1;padding-top:64px;min-height:100vh;}
+.page-header{padding:36px 40px 24px;text-align:center;}
+.page-header-ar{font-family:'Amiri',serif;font-size:36px;color:#F5D06A;margin-bottom:4px;}
+.page-header-en{font-family:'Playfair Display',serif;font-size:20px;color:#E8D9BC;margin-bottom:6px;}
+.page-header-desc{font-size:13px;color:#8B7A58;max-width:500px;margin:0 auto;}
+
+/* Tabs */
+.topic-tabs{display:flex;gap:8px;padding:0 40px 28px;overflow-x:auto;scrollbar-width:none;max-width:1100px;margin:0 auto;}
+.topic-tab{flex-shrink:0;padding:10px 20px;border-radius:24px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid rgba(212,168,83,0.2);background:rgba(20,12,4,0.5);color:#8B7A58;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;}
+.topic-tab.active{background:rgba(155,110,58,0.2);border-color:rgba(212,168,83,0.4);color:#F5D06A;}
+.topic-tab:hover:not(.active){border-color:rgba(212,168,83,0.3);color:#D4A853;}
+
+/* Content area */
+.topic-content{display:none;padding:0 40px 80px;max-width:1100px;margin:0 auto;}
+.topic-content.active{display:block;}
+
+/* Pillars */
+.pillars-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+.pillar-card{background:rgba(20,12,4,0.65);border:1px solid rgba(212,168,83,0.15);border-radius:16px;padding:24px;backdrop-filter:blur(6px);position:relative;overflow:hidden;transition:border-color .2s;}
+.pillar-card:hover{border-color:rgba(212,168,83,0.35);}
+.pillar-no{position:absolute;top:16px;right:20px;font-family:'Amiri',serif;font-size:42px;color:rgba(212,168,83,0.08);font-weight:700;line-height:1;}
+.pillar-icon{font-size:32px;margin-bottom:12px;}
+.pillar-ar{font-family:'Amiri',serif;font-size:20px;color:#F5D06A;margin-bottom:4px;}
+.pillar-en{font-family:'Playfair Display',serif;font-size:16px;color:#E8D9BC;font-weight:700;margin-bottom:8px;}
+.pillar-desc{font-size:13px;color:#8B7A58;line-height:1.7;margin-bottom:12px;}
+.pillar-quran{padding:10px 12px;background:rgba(212,168,83,0.05);border-right:2px solid rgba(212,168,83,0.25);font-family:'Amiri',serif;font-size:13px;color:#D4A853;direction:rtl;text-align:right;border-radius:6px;margin-bottom:10px;}
+.pillar-ask{padding:7px 16px;border-radius:10px;font-size:12px;border:1px solid rgba(212,168,83,0.2);background:rgba(20,12,4,0.4);color:#C4B48A;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .15s;display:inline-block;}
+.pillar-ask:hover{background:rgba(155,110,58,0.2);color:#F5D06A;}
+
+/* Iman */
+.iman-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
+.iman-card{background:rgba(20,12,4,0.65);border:1px solid rgba(212,168,83,0.15);border-radius:14px;padding:20px;backdrop-filter:blur(6px);transition:border-color .2s;}
+.iman-card:hover{border-color:rgba(212,168,83,0.35);}
+.iman-no{width:28px;height:28px;background:rgba(212,168,83,0.12);border:1px solid rgba(212,168,83,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:#D4A853;font-weight:700;margin-bottom:10px;}
+.iman-ar{font-family:'Amiri',serif;font-size:18px;color:#F5D06A;margin-bottom:4px;}
+.iman-en{font-size:14px;font-weight:600;color:#E8D9BC;margin-bottom:6px;}
+.iman-desc{font-size:12.5px;color:#8B7A58;line-height:1.6;}
+.iman-quran{margin-top:8px;font-family:'Amiri',serif;font-size:12px;color:#D4A853;font-style:normal;}
+
+/* 99 Names */
+.names-search{display:flex;align-items:center;gap:10px;background:rgba(20,12,4,0.75);border:1px solid rgba(212,168,83,0.25);border-radius:14px;padding:10px 16px;margin-bottom:20px;backdrop-filter:blur(8px);}
+.names-search input{flex:1;background:none;border:none;outline:none;color:#E8D9BC;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;}
+.names-search input::placeholder{color:#5A4A2A;}
+.names-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;}
+.name-card{background:rgba(20,12,4,0.65);border:1px solid rgba(212,168,83,0.12);border-radius:12px;padding:14px;text-align:center;backdrop-filter:blur(6px);transition:all .2s;cursor:pointer;}
+.name-card:hover{background:rgba(155,110,58,0.15);border-color:rgba(212,168,83,0.35);transform:translateY(-1px);}
+.name-no{font-size:10px;color:#5A4A2A;margin-bottom:4px;}
+.name-ar{font-family:'Amiri',serif;font-size:20px;color:#F5D06A;margin-bottom:3px;}
+.name-en{font-size:12px;font-weight:600;color:#E8D9BC;margin-bottom:3px;}
+.name-meaning{font-size:11px;color:#8B7A58;font-style:italic;}
+
+/* Salah */
+.salah-steps{display:flex;flex-direction:column;gap:12px;}
+.salah-step{background:rgba(20,12,4,0.65);border:1px solid rgba(212,168,83,0.12);border-radius:14px;padding:18px 20px;backdrop-filter:blur(6px);display:flex;gap:16px;align-items:flex-start;}
+.step-no-circle{width:36px;height:36px;min-width:36px;background:rgba(212,168,83,0.1);border:1px solid rgba(212,168,83,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Amiri',serif;font-size:16px;color:#D4A853;font-weight:700;}
+.step-body{}
+.step-name-ar{font-family:'Amiri',serif;font-size:17px;color:#F5D06A;margin-bottom:2px;}
+.step-name-en{font-size:14px;font-weight:600;color:#E8D9BC;margin-bottom:4px;}
+.step-desc{font-size:12.5px;color:#8B7A58;line-height:1.6;margin-bottom:6px;}
+.step-words{font-family:'Amiri',serif;font-size:15px;color:#D4A853;padding:8px 12px;background:rgba(212,168,83,0.05);border-radius:8px;direction:rtl;text-align:right;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:rgba(212,168,83,0.2);border-radius:4px;}
+</style>
+</head>
+<body>
+<div class="qw-bg"></div>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">☽</div>
+    <div><div class="nav-logo-text">QuranWise</div><div class="nav-logo-sub">نور المعرفة</div></div>
+  </a>
+  <div class="nav-links">
+    <a href="quran.html" class="nav-link">📖 القرآن</a>
+    <a href="duas.html" class="nav-link">🤲 الأدعية</a>
+    <a href="journey.html" class="nav-link">🕌 السيرة</a>
+    <a href="learn.html" class="nav-link active">✨ تعلّم</a>
+    <a href="calendar.html" class="nav-link">🌙 التقويم</a>
+  </div>
+  <div class="nav-right"><div class="nav-points">⭐ 240 نور</div></div>
+</nav>
+
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-ar">تعلّم الإسلام</div>
+    <h1 class="page-header-en">Learn Islam</h1>
+    <p class="page-header-desc">Pillars of Islam · 6 Articles of Iman · 99 Names of Allah · How to Pray</p>
+  </div>
+
+  <div class="topic-tabs">
+    <button class="topic-tab active" onclick="showTab('pillars',this)">🕌 5 Pillars — أركان الإسلام</button>
+    <button class="topic-tab" onclick="showTab('iman',this)">💎 6 Iman — أركان الإيمان</button>
+    <button class="topic-tab" onclick="showTab('names',this)">✨ 99 Names — أسماء الله</button>
+    <button class="topic-tab" onclick="showTab('salah',this)">🙏 How to Pray — كيفية الصلاة</button>
+  </div>
+
+  <div class="topic-content active" id="tab-pillars">
+    <div class="pillars-grid">
+      <div class="pillar-card"><div class="pillar-no">١</div><div class="pillar-icon">☝️</div><div class="pillar-ar">الشهادة</div><div class="pillar-en">Shahada — Declaration of Faith</div><div class="pillar-desc">The testimony that there is no god worthy of worship except Allah, and that Muhammad ﷺ is His Messenger. This is the entry point into Islam.</div><div class="pillar-quran">لَا إِلَهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ</div><button class="pillar-ask" onclick="location.href='chat.html?q=Explain+the+Shahada'">✨ Ask NoorAI</button></div>
+      <div class="pillar-card"><div class="pillar-no">٢</div><div class="pillar-icon">🙏</div><div class="pillar-ar">الصلاة</div><div class="pillar-en">Salah — Prayer</div><div class="pillar-desc">Five daily prayers — Fajr, Dhuhr, Asr, Maghrib, Isha — performed facing the Qibla. Ordained during Isra and Miraj. The connection between servant and Lord.</div><div class="pillar-quran">وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ</div><button class="pillar-ask" onclick="location.href='learn.html#salah'">🙏 How to Pray</button></div>
+      <div class="pillar-card"><div class="pillar-no">٣</div><div class="pillar-icon">💰</div><div class="pillar-ar">الزكاة</div><div class="pillar-en">Zakat — Obligatory Charity</div><div class="pillar-desc">2.5% of accumulated wealth above nisab given annually to the poor. Purifies wealth and builds brotherhood. One of the most emphasized acts in the Quran.</div><div class="pillar-quran">خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ</div><button class="pillar-ask" onclick="location.href='chat.html?q=How+is+Zakat+calculated'">✨ Ask NoorAI</button></div>
+      <div class="pillar-card"><div class="pillar-no">٤</div><div class="pillar-icon">🌙</div><div class="pillar-ar">الصوم</div><div class="pillar-en">Sawm — Fasting (Ramadan)</div><div class="pillar-desc">Fasting from dawn to sunset throughout the month of Ramadan. Abstaining from food, drink, and intimate relations. Builds taqwa (God-consciousness) and gratitude.</div><div class="pillar-quran">يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ</div><button class="pillar-ask" onclick="location.href='chat.html?q=What+are+the+rules+of+fasting'">✨ Ask NoorAI</button></div>
+      <div class="pillar-card"><div class="pillar-no">٥</div><div class="pillar-icon">🕋</div><div class="pillar-ar">الحج</div><div class="pillar-en">Hajj — Pilgrimage</div><div class="pillar-desc">Annual pilgrimage to Makkah, obligatory once in a lifetime for those who are physically and financially able. The world's largest annual gathering of Muslims.</div><div class="pillar-quran">وَلِلَّهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ إِلَيْهِ سَبِيلًا</div><button class="pillar-ask" onclick="location.href='chat.html?q=What+are+the+rituals+of+Hajj'">✨ Ask NoorAI</button></div>
+    </div>
+  </div>
+
+  <div class="topic-content" id="tab-iman">
+    <div class="iman-grid">
+      <div class="iman-card"><div class="iman-no">1</div><div class="iman-ar">الإيمان بالله</div><div class="iman-en">Belief in Allah</div><div class="iman-desc">Belief in the existence and oneness of Allah (Tawhid). He has no partners, children, or equals. He is the Creator and Sustainer of all.</div><div class="iman-quran">قُلْ هُوَ اللَّهُ أَحَدٌ — Quran 112:1</div></div>
+      <div class="iman-card"><div class="iman-no">2</div><div class="iman-ar">الإيمان بالملائكة</div><div class="iman-en">Belief in Angels</div><div class="iman-desc">Angels are created from light. They are obedient servants of Allah. Jibreel (Gabriel), Mikail, Israfil, and Munkar & Nakir are among the named angels.</div><div class="iman-quran">لَّا يَعْصُونَ اللَّهَ مَا أَمَرَهُمْ — Quran 66:6</div></div>
+      <div class="iman-card"><div class="iman-no">3</div><div class="iman-ar">الإيمان بالكتب</div><div class="iman-en">Belief in Divine Books</div><div class="iman-desc">Allah revealed scriptures to Prophets — Torah to Musa, Zabur to Dawud, Injeel to Isa, and the final Quran to Muhammad ﷺ. Only the Quran is preserved unchanged.</div><div class="iman-quran">إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ — Quran 15:9</div></div>
+      <div class="iman-card"><div class="iman-no">4</div><div class="iman-ar">الإيمان بالرسل</div><div class="iman-en">Belief in the Prophets</div><div class="iman-desc">Allah sent Prophets and Messengers to every nation. All delivered the same core message: worship Allah alone. Muhammad ﷺ is the last and final Prophet.</div><div class="iman-quran">وَمَا مُحَمَّدٌ إِلَّا رَسُولٌ — Quran 3:144</div></div>
+      <div class="iman-card"><div class="iman-no">5</div><div class="iman-ar">الإيمان باليوم الآخر</div><div class="iman-en">Belief in the Last Day</div><div class="iman-desc">Belief in death, resurrection (Qiyamah), judgement, and the final abodes of Jannah (Paradise) and Jahannam (Hellfire). Every soul will be held accountable.</div><div class="iman-quran">فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ — Quran 99:7</div></div>
+      <div class="iman-card"><div class="iman-no">6</div><div class="iman-ar">الإيمان بالقدر</div><div class="iman-en">Belief in Divine Decree (Qadr)</div><div class="iman-desc">Everything happens by Allah's knowledge and will. He knew what was, what is, and what will be. Humans have free will within the boundaries of Allah's decree.</div><div class="iman-quran">إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ — Quran 54:49</div></div>
+    </div>
+  </div>
+
+  <div class="topic-content" id="tab-names">
+    <div class="names-search">
+      <span>🔍</span>
+      <input type="text" placeholder="Search Allah's names... البحث في الأسماء الحسنى" oninput="filterNames(this.value)">
+    </div>
+    <div class="names-grid" id="namesGrid"></div>
+  </div>
+
+  <div class="topic-content" id="tab-salah">
+    <div style="max-width:680px;">
+      <div style="margin-bottom:24px;padding:20px 24px;background:rgba(20,12,4,0.6);border:1px solid rgba(212,168,83,0.15);border-radius:14px;backdrop-filter:blur(6px);">
+        <div style="font-family:'Amiri',serif;font-size:20px;color:#F5D06A;margin-bottom:6px;">أوقات الصلاة — Prayer Times</div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px;">
+          <span style="color:#D4A853;font-weight:600;">Fajr</span><span style="color:#8B7A58;">· Dawn before sunrise</span>
+          <span style="color:#D4A853;font-weight:600;">Dhuhr</span><span style="color:#8B7A58;">· After sun's zenith</span>
+          <span style="color:#D4A853;font-weight:600;">Asr</span><span style="color:#8B7A58;">· Afternoon</span>
+          <span style="color:#D4A853;font-weight:600;">Maghrib</span><span style="color:#8B7A58;">· After sunset</span>
+          <span style="color:#D4A853;font-weight:600;">Isha</span><span style="color:#8B7A58;">· Night</span>
+        </div>
+      </div>
+      <div class="salah-steps">
+        <div class="salah-step"><div class="step-no-circle">١</div><div class="step-body"><div class="step-name-ar">النية</div><div class="step-name-en">Niyyah — Intention</div><div class="step-desc">Make the intention in your heart (not verbal) to perform the specific prayer. Face the Qibla (direction of Makkah).</div></div></div>
+        <div class="salah-step"><div class="step-no-circle">٢</div><div class="step-body"><div class="step-name-ar">تكبيرة الإحرام</div><div class="step-name-en">Takbirat al-Ihram — Opening Takbir</div><div class="step-desc">Raise both hands to ear level and say the opening takbir to begin the prayer.</div><div class="step-words">اللَّهُ أَكْبَرُ</div></div></div>
+        <div class="salah-step"><div class="step-no-circle">٣</div><div class="step-body"><div class="step-name-ar">القيام — قراءة الفاتحة</div><div class="step-name-en">Qiyam — Recite Al-Fatiha + Surah</div><div class="step-desc">Stand upright, recite Surah Al-Fatiha (obligatory in every rakat), then recite any Surah from the Quran (in first two rakats).</div><div class="step-words">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ...</div></div></div>
+        <div class="salah-step"><div class="step-no-circle">٤</div><div class="step-body"><div class="step-name-ar">الركوع</div><div class="step-name-en">Ruku — Bowing</div><div class="step-desc">Bow at the waist with back parallel to the ground, hands on knees. Glorify Allah 3+ times.</div><div class="step-words">سُبْحَانَ رَبِّيَ الْعَظِيمِ</div></div></div>
+        <div class="salah-step"><div class="step-no-circle">٥</div><div class="step-body"><div class="step-name-ar">الاعتدال</div><div class="step-name-en">I'tidal — Standing After Ruku</div><div class="step-desc">Rise from bowing, stand upright, and say the Sami' Allah response.</div><div class="step-words">سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ ۝ رَبَّنَا وَلَكَ الْحَمْدُ</div></div></div>
+        <div class="salah-step"><div class="step-no-circle">٦</div><div class="step-body"><div class="step-name-ar">السجود</div><div class="step-name-en">Sujud — Prostration</div><div class="step-desc">Go to the ground — 7 body parts touching: forehead+nose, both palms, both knees, both feet. The closest position to Allah. Glorify 3+ times.</div><div class="step-words">سُبْحَانَ رَبِّيَ الْأَعْلَى</div></div></div>
+        <div class="salah-step"><div class="step-no-circle">٧</div><div class="step-body"><div class="step-name-ar">الجلوس بين السجدتين</div><div class="step-name-en">Sitting Between Prostrations</div><div class="step-desc">Sit briefly between the two prostrations and seek forgiveness.</div><div class="step-words">رَبِّ اغْفِرْ لِي</div></div></div>
+        <div class="salah-step"><div class="step-no-circle">٨</div><div class="step-body"><div class="step-name-ar">التشهد والتسليم</div><div class="step-name-en">Tashahhud & Tasleem — End of Prayer</div><div class="step-desc">In the final sitting: recite At-Tashahhud, then Salawat (blessings on Prophet ﷺ), then end with Tasleem — turning the head right and left.</div><div class="step-words">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a href="chat.html" class="fab"><svg width="22" height="22" fill="none" stroke="#1A0F00" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
+
+<script>
+const NAMES_99 = [
+  {no:1,ar:'الرحمن',en:'Ar-Rahman',meaning:'The Most Gracious'},
+  {no:2,ar:'الرحيم',en:'Ar-Rahim',meaning:'The Most Merciful'},
+  {no:3,ar:'الملك',en:'Al-Malik',meaning:'The King'},
+  {no:4,ar:'القدوس',en:'Al-Quddus',meaning:'The Most Sacred'},
+  {no:5,ar:'السلام',en:'As-Salam',meaning:'The Source of Peace'},
+  {no:6,ar:'المؤمن',en:'Al-Mu\'min',meaning:'The Guardian of Faith'},
+  {no:7,ar:'المهيمن',en:'Al-Muhaymin',meaning:'The Protector'},
+  {no:8,ar:'العزيز',en:'Al-Aziz',meaning:'The All Mighty'},
+  {no:9,ar:'الجبار',en:'Al-Jabbar',meaning:'The Compeller'},
+  {no:10,ar:'المتكبر',en:'Al-Mutakabbir',meaning:'The Majestic'},
+  {no:11,ar:'الخالق',en:'Al-Khaliq',meaning:'The Creator'},
+  {no:12,ar:'البارئ',en:'Al-Bari\'',meaning:'The Evolver'},
+  {no:13,ar:'المصور',en:'Al-Musawwir',meaning:'The Shaper of Beauty'},
+  {no:14,ar:'الغفار',en:'Al-Ghaffar',meaning:'The Great Forgiver'},
+  {no:15,ar:'القهار',en:'Al-Qahhar',meaning:'The Subduer'},
+  {no:16,ar:'الوهاب',en:'Al-Wahhab',meaning:'The Bestower'},
+  {no:17,ar:'الرزاق',en:'Ar-Razzaq',meaning:'The Provider'},
+  {no:18,ar:'الفتاح',en:'Al-Fattah',meaning:'The Opener'},
+  {no:19,ar:'العليم',en:'Al-\'Alim',meaning:'The All-Knowing'},
+  {no:20,ar:'القابض',en:'Al-Qabid',meaning:'The Restrainer'},
+  {no:21,ar:'الباسط',en:'Al-Basit',meaning:'The Expander'},
+  {no:22,ar:'الخافض',en:'Al-Khafid',meaning:'The Abaser'},
+  {no:23,ar:'الرافع',en:'Ar-Rafi\'',meaning:'The Exalter'},
+  {no:24,ar:'المعز',en:'Al-Mu\'izz',meaning:'The Honourer'},
+  {no:25,ar:'المذل',en:'Al-Muzill',meaning:'The Humiliator'},
+  {no:26,ar:'السميع',en:'As-Sami\'',meaning:'The All-Hearing'},
+  {no:27,ar:'البصير',en:'Al-Basir',meaning:'The All-Seeing'},
+  {no:28,ar:'الحكم',en:'Al-Hakam',meaning:'The Judge'},
+  {no:29,ar:'العدل',en:'Al-\'Adl',meaning:'The Just'},
+  {no:30,ar:'اللطيف',en:'Al-Latif',meaning:'The Gentle'},
+  {no:31,ar:'الخبير',en:'Al-Khabir',meaning:'The All-Aware'},
+  {no:32,ar:'الحليم',en:'Al-Halim',meaning:'The Forbearing'},
+  {no:33,ar:'العظيم',en:'Al-\'Azim',meaning:'The Magnificent'},
+  {no:34,ar:'الغفور',en:'Al-Ghafur',meaning:'The Forgiving'},
+  {no:35,ar:'الشكور',en:'Ash-Shakur',meaning:'The Grateful'},
+  {no:36,ar:'العلي',en:'Al-\'Ali',meaning:'The Most High'},
+  {no:37,ar:'الكبير',en:'Al-Kabir',meaning:'The Most Great'},
+  {no:38,ar:'الحفيظ',en:'Al-Hafiz',meaning:'The Preserver'},
+  {no:39,ar:'المقيت',en:'Al-Muqit',meaning:'The Maintainer'},
+  {no:40,ar:'الحسيب',en:'Al-Hasib',meaning:'The Reckoner'},
+  {no:41,ar:'الجليل',en:'Al-Jalil',meaning:'The Majestic'},
+  {no:42,ar:'الكريم',en:'Al-Karim',meaning:'The Generous'},
+  {no:43,ar:'الرقيب',en:'Ar-Raqib',meaning:'The Watchful'},
+  {no:44,ar:'المجيب',en:'Al-Mujib',meaning:'The Responsive'},
+  {no:45,ar:'الواسع',en:'Al-Wasi\'',meaning:'The Vast'},
+  {no:46,ar:'الحكيم',en:'Al-Hakim',meaning:'The Wise'},
+  {no:47,ar:'الودود',en:'Al-Wadud',meaning:'The Loving'},
+  {no:48,ar:'المجيد',en:'Al-Majid',meaning:'The Most Glorious'},
+  {no:49,ar:'الباعث',en:'Al-Ba\'ith',meaning:'The Resurrector'},
+  {no:50,ar:'الشهيد',en:'Ash-Shahid',meaning:'The Witness'},
+  {no:51,ar:'الحق',en:'Al-Haqq',meaning:'The Truth'},
+  {no:52,ar:'الوكيل',en:'Al-Wakil',meaning:'The Trustee'},
+  {no:53,ar:'القوي',en:'Al-Qawi',meaning:'The All-Powerful'},
+  {no:54,ar:'المتين',en:'Al-Matin',meaning:'The Firm'},
+  {no:55,ar:'الولي',en:'Al-Wali',meaning:'The Protecting Friend'},
+  {no:56,ar:'الحميد',en:'Al-Hamid',meaning:'The Praiseworthy'},
+  {no:57,ar:'المحصي',en:'Al-Muhsi',meaning:'The Counter'},
+  {no:58,ar:'المبدئ',en:'Al-Mubdi\'',meaning:'The Originator'},
+  {no:59,ar:'المعيد',en:'Al-Mu\'id',meaning:'The Restorer'},
+  {no:60,ar:'المحيي',en:'Al-Muhyi',meaning:'The Giver of Life'},
+  {no:61,ar:'المميت',en:'Al-Mumit',meaning:'The Taker of Life'},
+  {no:62,ar:'الحي',en:'Al-Hayy',meaning:'The Ever-Living'},
+  {no:63,ar:'القيوم',en:'Al-Qayyum',meaning:'The Self-Existing'},
+  {no:64,ar:'الواجد',en:'Al-Wajid',meaning:'The Finder'},
+  {no:65,ar:'الماجد',en:'Al-Majid',meaning:'The Noble'},
+  {no:66,ar:'الواحد',en:'Al-Wahid',meaning:'The One'},
+  {no:67,ar:'الأحد',en:'Al-Ahad',meaning:'The Unique'},
+  {no:68,ar:'الصمد',en:'As-Samad',meaning:'The Eternal'},
+  {no:69,ar:'القادر',en:'Al-Qadir',meaning:'The Able'},
+  {no:70,ar:'المقتدر',en:'Al-Muqtadir',meaning:'The Powerful'},
+  {no:71,ar:'المقدم',en:'Al-Muqaddim',meaning:'The Expediter'},
+  {no:72,ar:'المؤخر',en:'Al-Mu\'akhkhir',meaning:'The Delayer'},
+  {no:73,ar:'الأول',en:'Al-Awwal',meaning:'The First'},
+  {no:74,ar:'الآخر',en:'Al-Akhir',meaning:'The Last'},
+  {no:75,ar:'الظاهر',en:'Az-Zahir',meaning:'The Manifest'},
+  {no:76,ar:'الباطن',en:'Al-Batin',meaning:'The Hidden'},
+  {no:77,ar:'الوالي',en:'Al-Wali',meaning:'The Governor'},
+  {no:78,ar:'المتعالي',en:'Al-Muta\'ali',meaning:'The Supreme'},
+  {no:79,ar:'البر',en:'Al-Barr',meaning:'The Good'},
+  {no:80,ar:'التواب',en:'At-Tawwab',meaning:'The Ever-Forgiving'},
+  {no:81,ar:'المنتقم',en:'Al-Muntaqim',meaning:'The Avenger'},
+  {no:82,ar:'العفو',en:'Al-\'Afu',meaning:'The Pardoner'},
+  {no:83,ar:'الرؤوف',en:'Ar-Ra\'uf',meaning:'The Compassionate'},
+  {no:84,ar:'مالك الملك',en:'Malik-ul-Mulk',meaning:'Owner of All'},
+  {no:85,ar:'ذو الجلال',en:'Dhul-Jalali',meaning:'Lord of Majesty'},
+  {no:86,ar:'المقسط',en:'Al-Muqsit',meaning:'The Equitable'},
+  {no:87,ar:'الجامع',en:'Al-Jami\'',meaning:'The Gatherer'},
+  {no:88,ar:'الغني',en:'Al-Ghani',meaning:'The Self-Sufficient'},
+  {no:89,ar:'المغني',en:'Al-Mughni',meaning:'The Enricher'},
+  {no:90,ar:'المانع',en:'Al-Mani\'',meaning:'The Preventer'},
+  {no:91,ar:'الضار',en:'Ad-Darr',meaning:'The Distresser'},
+  {no:92,ar:'النافع',en:'An-Nafi\'',meaning:'The Propitious'},
+  {no:93,ar:'النور',en:'An-Nur',meaning:'The Light'},
+  {no:94,ar:'الهادي',en:'Al-Hadi',meaning:'The Guide'},
+  {no:95,ar:'البديع',en:'Al-Badi\'',meaning:'The Originator'},
+  {no:96,ar:'الباقي',en:'Al-Baqi',meaning:'The Everlasting'},
+  {no:97,ar:'الوارث',en:'Al-Warith',meaning:'The Inheritor'},
+  {no:98,ar:'الرشيد',en:'Ar-Rashid',meaning:'The Guide to Right'},
+  {no:99,ar:'الصبور',en:'As-Sabur',meaning:'The Patient'},
+];
+
+function renderNames(list) {
+  document.getElementById('namesGrid').innerHTML = list.map(n => `
+    <div class="name-card" onclick="location.href='chat.html?q=Tell+me+about+Allah\'s+name+${encodeURIComponent(n.en)}'">
+      <div class="name-no">${n.no}</div>
+      <div class="name-ar">${n.ar}</div>
+      <div class="name-en">${n.en}</div>
+      <div class="name-meaning">${n.meaning}</div>
+    </div>`).join('');
+}
+
+function filterNames(q) {
+  const list = q ? NAMES_99.filter(n => n.ar.includes(q) || n.en.toLowerCase().includes(q) || n.meaning.toLowerCase().includes(q)) : NAMES_99;
+  renderNames(list);
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll('.topic-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.topic-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+id).classList.add('active');
+  if (id === 'names') renderNames(NAMES_99);
+}
+
+renderNames(NAMES_99);
+</script>
+</body>
+</html>

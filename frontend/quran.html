@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuranWise — القرآن الكريم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brown-dark:#3D2B14;--gold:#9B6E3A;--gold-bright:#F5D06A;--gold-soft:#D4A853;
+  --cream:#FBF6EE;--cream-mid:#F2E8D5;--text-primary:#2A1F0E;--text-sec:#8B7A58;--text-muted:#B8A882;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#0D0906;min-height:100vh;}
+.qw-bg{position:fixed;inset:0;z-index:0;background:url('assets/backgrounds/bg_lanterns_crescent_full.jpg') no-repeat center top/cover;}
+.qw-bg::after{content:'';position:absolute;inset:0;background:rgba(8,12,28,0.45);}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,6,2,0.75);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,168,83,0.15);}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-icon{width:32px;height:32px;background:linear-gradient(135deg,#9B6E3A,#F5D06A);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.nav-logo-text{font-family:'Aref Ruqaa',serif;font-size:17px;color:#F5D06A;line-height:1;}
+.nav-logo-sub{font-size:9px;color:var(--text-muted);letter-spacing:.5px;text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:4px;}
+.nav-link{padding:7px 14px;border-radius:20px;font-size:13px;color:#C4B48A;text-decoration:none;transition:all .2s;font-weight:500;}
+.nav-link:hover,.nav-link.active{background:rgba(212,168,83,0.12);color:#F5D06A;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.nav-points{display:flex;align-items:center;gap:5px;padding:6px 12px;background:rgba(212,168,83,0.1);border:1px solid rgba(212,168,83,0.2);border-radius:20px;font-size:12px;color:#D4A853;font-weight:600;}
+.nav-lang{padding:6px 12px;border:1px solid rgba(212,168,83,0.2);border-radius:20px;font-size:12px;color:#C4B48A;background:transparent;cursor:pointer;}
+.fab{position:fixed;bottom:28px;right:28px;z-index:100;width:52px;height:52px;background:linear-gradient(135deg,#9B6E3A,#D4A853);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(155,110,58,0.4);transition:transform .2s;}
+.fab:hover{transform:scale(1.08);}
+
+/* Page */
+.page{position:relative;z-index:1;padding-top:64px;min-height:100vh;}
+.page-header{padding:40px 40px 28px;text-align:center;}
+.page-header-ar{font-family:'Amiri',serif;font-size:36px;color:#F5D06A;line-height:1.4;margin-bottom:4px;}
+.page-header-sub{font-family:'Amiri',serif;font-size:13px;color:var(--text-muted);margin-bottom:10px;}
+.page-header-en{font-family:'Playfair Display',serif;font-size:20px;color:#E8D9BC;margin-bottom:8px;}
+.page-header-desc{font-size:13px;color:#8B7A58;max-width:500px;margin:0 auto;}
+
+/* Search + Filters */
+.controls{padding:0 40px 24px;max-width:900px;margin:0 auto;}
+.search-bar{display:flex;align-items:center;gap:12px;background:rgba(20,12,4,0.75);border:1px solid rgba(212,168,83,0.25);border-radius:14px;padding:12px 18px;margin-bottom:16px;backdrop-filter:blur(8px);}
+.search-bar input{flex:1;background:none;border:none;outline:none;color:#E8D9BC;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;}
+.search-bar input::placeholder{color:#5A4A2A;}
+.search-icon{color:#8B7A58;}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;}
+.filter-btn{padding:7px 16px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid rgba(212,168,83,0.2);background:rgba(20,12,4,0.6);color:#C4B48A;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;}
+.filter-btn:hover,.filter-btn.active{background:rgba(155,110,58,0.2);border-color:rgba(212,168,83,0.5);color:#F5D06A;}
+
+/* Stats bar */
+.stats-bar{display:flex;gap:24px;justify-content:center;padding:0 40px 28px;}
+.stat-item{text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:22px;color:#F5D06A;font-weight:700;}
+.stat-ar{font-family:'Amiri',serif;font-size:12px;color:var(--text-muted);display:block;}
+.stat-en{font-size:11px;color:#6B5A3A;}
+
+/* Surah Grid */
+.surah-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding:0 40px 60px;max-width:1200px;margin:0 auto;}
+.surah-card{background:rgba(20,12,4,0.7);border:1px solid rgba(212,168,83,0.15);border-radius:14px;padding:16px 18px;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:14px;transition:all .2s;backdrop-filter:blur(6px);}
+.surah-card:hover{background:rgba(155,110,58,0.15);border-color:rgba(212,168,83,0.4);transform:translateY(-1px);}
+.surah-no{width:38px;height:38px;min-width:38px;background:rgba(212,168,83,0.12);border:1px solid rgba(212,168,83,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Amiri',serif;font-size:14px;color:#D4A853;font-weight:700;}
+.surah-info{flex:1;min-width:0;}
+.surah-names{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px;}
+.surah-ar{font-family:'Amiri',serif;font-size:17px;color:#F5D06A;line-height:1.3;}
+.surah-en{font-size:13px;font-weight:600;color:#E8D9BC;}
+.surah-meta{display:flex;align-items:center;gap:8px;}
+.surah-meaning{font-size:11px;color:#8B7A58;font-style:italic;}
+.surah-ayahs{font-size:10.5px;color:#6B5A3A;}
+.surah-badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600;letter-spacing:.3px;}
+.badge-makkah{background:rgba(155,110,58,0.2);color:#D4A853;border:1px solid rgba(212,168,83,0.25);}
+.badge-madinah{background:rgba(58,110,155,0.2);color:#8AB4D4;border:1px solid rgba(100,160,200,0.25);}
+.juz-label{font-size:10px;color:#5A4A2A;margin-left:auto;}
+
+/* Juz divider */
+.juz-divider{grid-column:1/-1;padding:8px 4px 4px;}
+.juz-divider-inner{display:flex;align-items:center;gap:12px;}
+.juz-divider-inner span{font-family:'Amiri',serif;font-size:13px;color:#D4A853;white-space:nowrap;}
+.juz-divider-inner::before,.juz-divider-inner::after{content:'';flex:1;height:1px;background:rgba(212,168,83,0.15);}
+
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:rgba(212,168,83,0.2);border-radius:4px;}
+</style>
+</head>
+<body>
+<div class="qw-bg"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">☽</div>
+    <div><div class="nav-logo-text">QuranWise</div><div class="nav-logo-sub">نور المعرفة</div></div>
+  </a>
+  <div class="nav-links">
+    <a href="quran.html" class="nav-link active">📖 القرآن</a>
+    <a href="duas.html" class="nav-link">🤲 الأدعية</a>
+    <a href="journey.html" class="nav-link">🕌 السيرة</a>
+    <a href="learn.html" class="nav-link">✨ تعلّم</a>
+    <a href="calendar.html" class="nav-link">🌙 التقويم</a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-points">⭐ 240 نور</div>
+    <button class="nav-lang">🌐 EN</button>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-ar">القرآن الكريم</div>
+    <div class="page-header-sub">Al-Quran Al-Kareem</div>
+    <h1 class="page-header-en">The Holy Quran</h1>
+    <p class="page-header-desc">114 Surahs · 6,236 Ayahs · 30 Juz — Arabic text, transliteration & translation</p>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">114</div><span class="stat-ar">السور</span><div class="stat-en">Surahs</div></div>
+    <div class="stat-item"><div class="stat-num">6,236</div><span class="stat-ar">الآيات</span><div class="stat-en">Ayahs</div></div>
+    <div class="stat-item"><div class="stat-num">30</div><span class="stat-ar">الأجزاء</span><div class="stat-en">Juz</div></div>
+    <div class="stat-item"><div class="stat-num">86</div><span class="stat-ar">مكية</span><div class="stat-en">Makkah</div></div>
+    <div class="stat-item"><div class="stat-num">28</div><span class="stat-ar">مدنية</span><div class="stat-en">Madinah</div></div>
+  </div>
+
+  <div class="controls">
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search Surah name in Arabic or English... البحث في القرآن" id="searchInput" oninput="filterSurahs()">
+    </div>
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="setFilter('all',this)">All — الكل</button>
+      <button class="filter-btn" onclick="setFilter('makkah',this)">Makkah — مكية</button>
+      <button class="filter-btn" onclick="setFilter('madinah',this)">Madinah — مدنية</button>
+      <button class="filter-btn" onclick="setFilter('juz1',this)">Juz 1 — الجزء الأول</button>
+      <button class="filter-btn" onclick="setFilter('short',this)">Short Surahs — قصار السور</button>
+    </div>
+  </div>
+
+  <div class="surah-grid" id="surahGrid"></div>
+</div>
+
+<a href="chat.html" class="fab" title="Ask NoorAI">
+  <svg width="22" height="22" fill="none" stroke="#1A0F00" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</a>
+
+<script>
+const SURAHS = [
+  {no:1,ar:"الفاتحة",en:"Al-Fatiha",meaning:"The Opening",ayahs:7,juz:1,place:"makkah"},
+  {no:2,ar:"البقرة",en:"Al-Baqarah",meaning:"The Cow",ayahs:286,juz:1,place:"madinah"},
+  {no:3,ar:"آل عمران",en:"Ali 'Imran",meaning:"Family of Imran",ayahs:200,juz:3,place:"madinah"},
+  {no:4,ar:"النساء",en:"An-Nisa",meaning:"The Women",ayahs:176,juz:4,place:"madinah"},
+  {no:5,ar:"المائدة",en:"Al-Ma'idah",meaning:"The Table Spread",ayahs:120,juz:6,place:"madinah"},
+  {no:6,ar:"الأنعام",en:"Al-An'am",meaning:"The Cattle",ayahs:165,juz:7,place:"makkah"},
+  {no:7,ar:"الأعراف",en:"Al-A'raf",meaning:"The Heights",ayahs:206,juz:8,place:"makkah"},
+  {no:8,ar:"الأنفال",en:"Al-Anfal",meaning:"The Spoils of War",ayahs:75,juz:9,place:"madinah"},
+  {no:9,ar:"التوبة",en:"At-Tawbah",meaning:"The Repentance",ayahs:129,juz:10,place:"madinah"},
+  {no:10,ar:"يونس",en:"Yunus",meaning:"Jonah",ayahs:109,juz:11,place:"makkah"},
+  {no:11,ar:"هود",en:"Hud",meaning:"Hud",ayahs:123,juz:11,place:"makkah"},
+  {no:12,ar:"يوسف",en:"Yusuf",meaning:"Joseph",ayahs:111,juz:12,place:"makkah"},
+  {no:13,ar:"الرعد",en:"Ar-Ra'd",meaning:"The Thunder",ayahs:43,juz:13,place:"madinah"},
+  {no:14,ar:"إبراهيم",en:"Ibrahim",meaning:"Abraham",ayahs:52,juz:13,place:"makkah"},
+  {no:15,ar:"الحجر",en:"Al-Hijr",meaning:"The Rocky Tract",ayahs:99,juz:14,place:"makkah"},
+  {no:16,ar:"النحل",en:"An-Nahl",meaning:"The Bee",ayahs:128,juz:14,place:"makkah"},
+  {no:17,ar:"الإسراء",en:"Al-Isra",meaning:"The Night Journey",ayahs:111,juz:15,place:"makkah"},
+  {no:18,ar:"الكهف",en:"Al-Kahf",meaning:"The Cave",ayahs:110,juz:15,place:"makkah"},
+  {no:19,ar:"مريم",en:"Maryam",meaning:"Mary",ayahs:98,juz:16,place:"makkah"},
+  {no:20,ar:"طه",en:"Ta-Ha",meaning:"Ta-Ha",ayahs:135,juz:16,place:"makkah"},
+  {no:21,ar:"الأنبياء",en:"Al-Anbiya",meaning:"The Prophets",ayahs:112,juz:17,place:"makkah"},
+  {no:22,ar:"الحج",en:"Al-Hajj",meaning:"The Pilgrimage",ayahs:78,juz:17,place:"madinah"},
+  {no:23,ar:"المؤمنون",en:"Al-Mu'minun",meaning:"The Believers",ayahs:118,juz:18,place:"makkah"},
+  {no:24,ar:"النور",en:"An-Nur",meaning:"The Light",ayahs:64,juz:18,place:"madinah"},
+  {no:25,ar:"الفرقان",en:"Al-Furqan",meaning:"The Criterion",ayahs:77,juz:18,place:"makkah"},
+  {no:26,ar:"الشعراء",en:"Ash-Shu'ara",meaning:"The Poets",ayahs:227,juz:19,place:"makkah"},
+  {no:27,ar:"النمل",en:"An-Naml",meaning:"The Ant",ayahs:93,juz:19,place:"makkah"},
+  {no:28,ar:"القصص",en:"Al-Qasas",meaning:"The Stories",ayahs:88,juz:20,place:"makkah"},
+  {no:29,ar:"العنكبوت",en:"Al-Ankabut",meaning:"The Spider",ayahs:69,juz:20,place:"makkah"},
+  {no:30,ar:"الروم",en:"Ar-Rum",meaning:"The Romans",ayahs:60,juz:21,place:"makkah"},
+  {no:31,ar:"لقمان",en:"Luqman",meaning:"Luqman",ayahs:34,juz:21,place:"makkah"},
+  {no:32,ar:"السجدة",en:"As-Sajdah",meaning:"The Prostration",ayahs:30,juz:21,place:"makkah"},
+  {no:33,ar:"الأحزاب",en:"Al-Ahzab",meaning:"The Combined Forces",ayahs:73,juz:21,place:"madinah"},
+  {no:34,ar:"سبأ",en:"Saba",meaning:"Sheba",ayahs:54,juz:22,place:"makkah"},
+  {no:35,ar:"فاطر",en:"Fatir",meaning:"Originator",ayahs:45,juz:22,place:"makkah"},
+  {no:36,ar:"يس",en:"Ya-Sin",meaning:"Ya-Sin",ayahs:83,juz:22,place:"makkah"},
+  {no:37,ar:"الصافات",en:"As-Saffat",meaning:"Those Ranged in Ranks",ayahs:182,juz:23,place:"makkah"},
+  {no:38,ar:"ص",en:"Sad",meaning:"Sad",ayahs:88,juz:23,place:"makkah"},
+  {no:39,ar:"الزمر",en:"Az-Zumar",meaning:"The Groups",ayahs:75,juz:23,place:"makkah"},
+  {no:40,ar:"غافر",en:"Ghafir",meaning:"The Forgiver",ayahs:85,juz:24,place:"makkah"},
+  {no:41,ar:"فصلت",en:"Fussilat",meaning:"Explained in Detail",ayahs:54,juz:24,place:"makkah"},
+  {no:42,ar:"الشورى",en:"Ash-Shura",meaning:"The Consultation",ayahs:53,juz:25,place:"makkah"},
+  {no:43,ar:"الزخرف",en:"Az-Zukhruf",meaning:"The Ornaments of Gold",ayahs:89,juz:25,place:"makkah"},
+  {no:44,ar:"الدخان",en:"Ad-Dukhan",meaning:"The Smoke",ayahs:59,juz:25,place:"makkah"},
+  {no:45,ar:"الجاثية",en:"Al-Jathiyah",meaning:"The Crouching",ayahs:37,juz:25,place:"makkah"},
+  {no:46,ar:"الأحقاف",en:"Al-Ahqaf",meaning:"The Wind-Curved Sandhills",ayahs:35,juz:26,place:"makkah"},
+  {no:47,ar:"محمد",en:"Muhammad",meaning:"Muhammad",ayahs:38,juz:26,place:"madinah"},
+  {no:48,ar:"الفتح",en:"Al-Fath",meaning:"The Victory",ayahs:29,juz:26,place:"madinah"},
+  {no:49,ar:"الحجرات",en:"Al-Hujurat",meaning:"The Rooms",ayahs:18,juz:26,place:"madinah"},
+  {no:50,ar:"ق",en:"Qaf",meaning:"Qaf",ayahs:45,juz:26,place:"makkah"},
+  {no:51,ar:"الذاريات",en:"Adh-Dhariyat",meaning:"The Winnowing Winds",ayahs:60,juz:26,place:"makkah"},
+  {no:52,ar:"الطور",en:"At-Tur",meaning:"The Mount",ayahs:49,juz:27,place:"makkah"},
+  {no:53,ar:"النجم",en:"An-Najm",meaning:"The Star",ayahs:62,juz:27,place:"makkah"},
+  {no:54,ar:"القمر",en:"Al-Qamar",meaning:"The Moon",ayahs:55,juz:27,place:"makkah"},
+  {no:55,ar:"الرحمن",en:"Ar-Rahman",meaning:"The Beneficent",ayahs:78,juz:27,place:"madinah"},
+  {no:56,ar:"الواقعة",en:"Al-Waqi'ah",meaning:"The Inevitable",ayahs:96,juz:27,place:"makkah"},
+  {no:57,ar:"الحديد",en:"Al-Hadid",meaning:"The Iron",ayahs:29,juz:27,place:"madinah"},
+  {no:58,ar:"المجادلة",en:"Al-Mujadila",meaning:"The Pleading Woman",ayahs:22,juz:28,place:"madinah"},
+  {no:59,ar:"الحشر",en:"Al-Hashr",meaning:"The Exile",ayahs:24,juz:28,place:"madinah"},
+  {no:60,ar:"الممتحنة",en:"Al-Mumtahanah",meaning:"She That Is to Be Examined",ayahs:13,juz:28,place:"madinah"},
+  {no:61,ar:"الصف",en:"As-Saf",meaning:"The Ranks",ayahs:14,juz:28,place:"madinah"},
+  {no:62,ar:"الجمعة",en:"Al-Jumu'ah",meaning:"The Congregation",ayahs:11,juz:28,place:"madinah"},
+  {no:63,ar:"المنافقون",en:"Al-Munafiqun",meaning:"The Hypocrites",ayahs:11,juz:28,place:"madinah"},
+  {no:64,ar:"التغابن",en:"At-Taghabun",meaning:"Mutual Disillusion",ayahs:18,juz:28,place:"madinah"},
+  {no:65,ar:"الطلاق",en:"At-Talaq",meaning:"The Divorce",ayahs:12,juz:28,place:"madinah"},
+  {no:66,ar:"التحريم",en:"At-Tahrim",meaning:"The Prohibition",ayahs:12,juz:28,place:"madinah"},
+  {no:67,ar:"الملك",en:"Al-Mulk",meaning:"The Sovereignty",ayahs:30,juz:29,place:"makkah"},
+  {no:68,ar:"القلم",en:"Al-Qalam",meaning:"The Pen",ayahs:52,juz:29,place:"makkah"},
+  {no:69,ar:"الحاقة",en:"Al-Haqqah",meaning:"The Reality",ayahs:52,juz:29,place:"makkah"},
+  {no:70,ar:"المعارج",en:"Al-Ma'arij",meaning:"The Ascending Stairways",ayahs:44,juz:29,place:"makkah"},
+  {no:71,ar:"نوح",en:"Nuh",meaning:"Noah",ayahs:28,juz:29,place:"makkah"},
+  {no:72,ar:"الجن",en:"Al-Jinn",meaning:"The Jinn",ayahs:28,juz:29,place:"makkah"},
+  {no:73,ar:"المزمل",en:"Al-Muzzammil",meaning:"The Enshrouded One",ayahs:20,juz:29,place:"makkah"},
+  {no:74,ar:"المدثر",en:"Al-Muddaththir",meaning:"The Cloaked One",ayahs:56,juz:29,place:"makkah"},
+  {no:75,ar:"القيامة",en:"Al-Qiyamah",meaning:"The Resurrection",ayahs:40,juz:29,place:"makkah"},
+  {no:76,ar:"الإنسان",en:"Al-Insan",meaning:"The Man",ayahs:31,juz:29,place:"madinah"},
+  {no:77,ar:"المرسلات",en:"Al-Mursalat",meaning:"The Emissaries",ayahs:50,juz:29,place:"makkah"},
+  {no:78,ar:"النبأ",en:"An-Naba",meaning:"The Tidings",ayahs:40,juz:30,place:"makkah"},
+  {no:79,ar:"النازعات",en:"An-Nazi'at",meaning:"Those Who Drag Forth",ayahs:46,juz:30,place:"makkah"},
+  {no:80,ar:"عبس",en:"Abasa",meaning:"He Frowned",ayahs:42,juz:30,place:"makkah"},
+  {no:81,ar:"التكوير",en:"At-Takwir",meaning:"The Overthrowing",ayahs:29,juz:30,place:"makkah"},
+  {no:82,ar:"الانفطار",en:"Al-Infitar",meaning:"The Cleaving",ayahs:19,juz:30,place:"makkah"},
+  {no:83,ar:"المطففين",en:"Al-Mutaffifin",meaning:"The Defrauding",ayahs:36,juz:30,place:"makkah"},
+  {no:84,ar:"الانشقاق",en:"Al-Inshiqaq",meaning:"The Sundering",ayahs:25,juz:30,place:"makkah"},
+  {no:85,ar:"البروج",en:"Al-Buruj",meaning:"The Mansions of the Stars",ayahs:22,juz:30,place:"makkah"},
+  {no:86,ar:"الطارق",en:"At-Tariq",meaning:"The Nightcommer",ayahs:17,juz:30,place:"makkah"},
+  {no:87,ar:"الأعلى",en:"Al-A'la",meaning:"The Most High",ayahs:19,juz:30,place:"makkah"},
+  {no:88,ar:"الغاشية",en:"Al-Ghashiyah",meaning:"The Overwhelming",ayahs:26,juz:30,place:"makkah"},
+  {no:89,ar:"الفجر",en:"Al-Fajr",meaning:"The Dawn",ayahs:30,juz:30,place:"makkah"},
+  {no:90,ar:"البلد",en:"Al-Balad",meaning:"The City",ayahs:20,juz:30,place:"makkah"},
+  {no:91,ar:"الشمس",en:"Ash-Shams",meaning:"The Sun",ayahs:15,juz:30,place:"makkah"},
+  {no:92,ar:"الليل",en:"Al-Layl",meaning:"The Night",ayahs:21,juz:30,place:"makkah"},
+  {no:93,ar:"الضحى",en:"Ad-Duha",meaning:"The Morning Hours",ayahs:11,juz:30,place:"makkah"},
+  {no:94,ar:"الشرح",en:"Ash-Sharh",meaning:"The Relief",ayahs:8,juz:30,place:"makkah"},
+  {no:95,ar:"التين",en:"At-Tin",meaning:"The Fig",ayahs:8,juz:30,place:"makkah"},
+  {no:96,ar:"العلق",en:"Al-Alaq",meaning:"The Clot",ayahs:19,juz:30,place:"makkah"},
+  {no:97,ar:"القدر",en:"Al-Qadr",meaning:"The Power",ayahs:5,juz:30,place:"makkah"},
+  {no:98,ar:"البينة",en:"Al-Bayyinah",meaning:"The Clear Proof",ayahs:8,juz:30,place:"madinah"},
+  {no:99,ar:"الزلزلة",en:"Az-Zalzalah",meaning:"The Earthquake",ayahs:8,juz:30,place:"madinah"},
+  {no:100,ar:"العاديات",en:"Al-Adiyat",meaning:"The Courser",ayahs:11,juz:30,place:"makkah"},
+  {no:101,ar:"القارعة",en:"Al-Qari'ah",meaning:"The Calamity",ayahs:11,juz:30,place:"makkah"},
+  {no:102,ar:"التكاثر",en:"At-Takathur",meaning:"The Rivalry in World Increase",ayahs:8,juz:30,place:"makkah"},
+  {no:103,ar:"العصر",en:"Al-Asr",meaning:"The Declining Day",ayahs:3,juz:30,place:"makkah"},
+  {no:104,ar:"الهمزة",en:"Al-Humazah",meaning:"The Traducer",ayahs:9,juz:30,place:"makkah"},
+  {no:105,ar:"الفيل",en:"Al-Fil",meaning:"The Elephant",ayahs:5,juz:30,place:"makkah"},
+  {no:106,ar:"قريش",en:"Quraysh",meaning:"Quraysh",ayahs:4,juz:30,place:"makkah"},
+  {no:107,ar:"الماعون",en:"Al-Ma'un",meaning:"The Small Kindnesses",ayahs:7,juz:30,place:"makkah"},
+  {no:108,ar:"الكوثر",en:"Al-Kawthar",meaning:"The Abundance",ayahs:3,juz:30,place:"makkah"},
+  {no:109,ar:"الكافرون",en:"Al-Kafirun",meaning:"The Disbelievers",ayahs:6,juz:30,place:"makkah"},
+  {no:110,ar:"النصر",en:"An-Nasr",meaning:"The Divine Support",ayahs:3,juz:30,place:"madinah"},
+  {no:111,ar:"المسد",en:"Al-Masad",meaning:"The Palm Fibre",ayahs:5,juz:30,place:"makkah"},
+  {no:112,ar:"الإخلاص",en:"Al-Ikhlas",meaning:"The Sincerity",ayahs:4,juz:30,place:"makkah"},
+  {no:113,ar:"الفلق",en:"Al-Falaq",meaning:"The Daybreak",ayahs:5,juz:30,place:"makkah"},
+  {no:114,ar:"الناس",en:"An-Nas",meaning:"Mankind",ayahs:6,juz:30,place:"makkah"},
+];
+
+let currentFilter = 'all';
+
+function renderSurahs(list) {
+  const grid = document.getElementById('surahGrid');
+  let html = '';
+  let lastJuz = 0;
+  list.forEach(s => {
+    if (s.juz !== lastJuz && currentFilter === 'all') {
+      html += `<div class="juz-divider"><div class="juz-divider-inner"><span>الجزء ${s.juz} — Juz ${s.juz}</span></div></div>`;
+      lastJuz = s.juz;
+    }
+    html += `<a href="quran-surah.html?surah=${s.no}" class="surah-card">
+      <div class="surah-no">${s.no}</div>
+      <div class="surah-info">
+        <div class="surah-names">
+          <span class="surah-ar">${s.ar}</span>
+          <span class="surah-en">${s.en}</span>
+        </div>
+        <div class="surah-meta">
+          <span class="surah-meaning">${s.meaning}</span>
+          <span class="surah-ayahs">· ${s.ayahs} ayahs</span>
+          <span class="surah-badge ${s.place==='makkah'?'badge-makkah':'badge-madinah'}">${s.place==='makkah'?'Makkah':'Madinah'}</span>
+        </div>
+      </div>
+    </a>`;
+  });
+  grid.innerHTML = html;
+}
+
+function filterSurahs() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  let list = SURAHS;
+  if (currentFilter === 'makkah') list = list.filter(s => s.place === 'makkah');
+  else if (currentFilter === 'madinah') list = list.filter(s => s.place === 'madinah');
+  else if (currentFilter === 'juz1') list = list.filter(s => s.juz === 1);
+  else if (currentFilter === 'short') list = list.filter(s => s.ayahs <= 20);
+  if (q) list = list.filter(s => s.ar.includes(q) || s.en.toLowerCase().includes(q) || s.meaning.toLowerCase().includes(q));
+  renderSurahs(list);
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filterSurahs();
+}
+
+renderSurahs(SURAHS);
+</script>
+</body>
+</html>

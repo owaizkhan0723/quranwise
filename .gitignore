@@ -1,0 +1,34 @@
+# ── DATA (goes to MySQL, not git) ──────────────────────────────────────────
+data/hadith/
+data/quran/
+data/duas/
+data/noor/
+data/tafsir/
+
+# ── LARGE RAW ASSETS (Freepik originals) ───────────────────────────────────
+frontend/assets/backgrounds/full_*.jpg
+frontend/assets/backgrounds/full_*/
+frontend/assets/backgrounds/*.pdf
+
+# ── PYTHON ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.env
+.env.local
+.env.production
+
+# ── MISC ────────────────────────────────────────────────────────────────────
+.DS_Store
+*.log
+*.sqlite
+*.db
+node_modules/
+.idea/
+.vscode/
