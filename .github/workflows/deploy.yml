@@ -1,0 +1,30 @@
+name: Deploy to Hostinger
+
+on:
+  push:
+    tags:
+      - 'v*'          # triggers on v1.0.0, v1.1.0, etc.
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy via rsync
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.QURANWISE_SSH_KEY }}
+          SSH_HOST: ${{ secrets.QURANWISE_SSH_HOST }}
+          SSH_USER: ${{ secrets.QURANWISE_SSH_USER }}
+          SSH_PORT: ${{ secrets.QURANWISE_SSH_PORT }}
+          REMOTE_PATH: ${{ secrets.QURANWISE_REMOTE_PATH }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          rsync -avz --delete \
+            -e "ssh -i ~/.ssh/deploy_key -p ${SSH_PORT} -o StrictHostKeyChecking=no" \
+            frontend/ \
+            "${SSH_USER}@${SSH_HOST}:${REMOTE_PATH}/"
+          echo "Deployed $(git describe --tags) successfully"
