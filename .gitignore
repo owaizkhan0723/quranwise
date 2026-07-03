@@ -24,6 +24,9 @@ build/
 .env.local
 .env.production
 
+# ── SECRETS (never commit) ──────────────────────────────────────────────────
+backend/api/config.php
+
 # ── MISC ────────────────────────────────────────────────────────────────────
 .DS_Store
 *.log

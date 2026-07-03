@@ -6,8 +6,14 @@ Pulls Arabic text + English translation + transliteration for all 114 Surahs.
 
 import json
 import urllib.request
+import urllib.error
 import time
 import os
+import ssl
+
+_CTX = ssl.create_default_context()
+_CTX.check_hostname = False
+_CTX.verify_mode = ssl.CERT_NONE
 
 BASE_URL = "https://api.alquran.cloud/v1"
 DATA_DIR = os.path.join(os.path.dirname(__file__), "../../data/quran")
@@ -18,7 +24,7 @@ def fetch_json(url):
     for attempt in range(3):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "AskDeen/1.0"})
-            with urllib.request.urlopen(req, timeout=30) as resp:
+            with urllib.request.urlopen(req, timeout=30, context=_CTX) as resp:
                 return json.loads(resp.read().decode())
         except Exception as e:
             print(f"  Retry {attempt+1}/3: {e}")

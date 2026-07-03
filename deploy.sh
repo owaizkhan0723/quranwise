@@ -21,8 +21,9 @@ echo "    Target: ${SSH_USER}@${SSH_HOST}:${REMOTE_PATH}"
 
 SSH_CMD="ssh -i ${SSH_KEY} -p ${SSH_PORT} -o StrictHostKeyChecking=no"
 
-# Sync frontend files
+# Sync frontend files (exclude the /api folder which is managed separately)
 rsync -avz --delete \
+  --exclude='/api' \
   -e "${SSH_CMD}" \
   frontend/ \
   "${SSH_USER}@${SSH_HOST}:${REMOTE_PATH}/"

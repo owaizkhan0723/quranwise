@@ -38,34 +38,10 @@ foreach (array_slice($history, -10) as $h) {   // keep last 10 turns
 }
 $messages[] = ['role' => 'user', 'content' => $message];
 
-$payload = json_encode([
-    'model'       => GROQ_MODEL,
-    'messages'    => $messages,
-    'max_tokens'  => 1024,
-    'temperature' => 0.7,
-]);
+$reply = groq_chat($messages, 1024, 0.7);
 
-$ch = curl_init(GROQ_API_URL);
-curl_setopt_array($ch, [
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_POST           => true,
-    CURLOPT_POSTFIELDS     => $payload,
-    CURLOPT_HTTPHEADER     => [
-        'Content-Type: application/json',
-        'Authorization: Bearer ' . GROQ_API_KEY,
-    ],
-    CURLOPT_TIMEOUT        => 30,
-]);
-
-$resp   = curl_exec($ch);
-$status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-curl_close($ch);
-
-if (!$resp || $status !== 200) {
-    json_out(['error' => 'AI service unavailable', 'status' => $status], 502);
+if (!$reply) {
+    json_out(['error' => 'AI service unavailable — all keys exhausted'], 502);
 }
-
-$data = json_decode($resp, true);
-$reply = $data['choices'][0]['message']['content'] ?? '';
 
 json_out(['reply' => $reply]);
