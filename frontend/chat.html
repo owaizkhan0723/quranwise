@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>QuranWise — Ask NoorAI</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -28,7 +29,7 @@
 body {
   font-family: 'Plus Jakarta Sans', sans-serif;
   background: var(--brown-dark);
-  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   display: flex;
 }
@@ -53,7 +54,7 @@ body {
   z-index: 1;
   display: flex;
   width: 100%;
-  height: 100vh;
+  height: 100dvh;
 }
 
 /* ── Sidebar ──────────────────────────────────── */
@@ -210,7 +211,7 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  height: 100dvh;
   min-width: 0;
 }
 
@@ -480,7 +481,7 @@ body {
 
 /* ── Input Area ────────────────────────────────── */
 .input-area {
-  padding: 12px 24px 20px;
+  padding: 12px 24px calc(20px + env(safe-area-inset-bottom));
   background: rgba(8,6,2,0.5);
   backdrop-filter: blur(10px);
   border-top: 1px solid rgba(212,168,83,0.1);
@@ -542,9 +543,9 @@ body {
 }
 .chat-input::placeholder { color: #6B5A3A; }
 .send-btn {
-  width: 38px;
-  height: 38px;
-  min-width: 38px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
   background: linear-gradient(135deg, #9B6E3A, #D4A853);
   border: none;
   border-radius: 10px;
@@ -715,17 +716,49 @@ body {
   top: 14px;
   left: 14px;
   z-index: 300;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   background: rgba(20,12,4,0.9);
   border: 1px solid rgba(212,168,83,0.3);
-  border-radius: 9px;
+  border-radius: 10px;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-size: 15px;
+  font-size: 18px;
   color: #D4A853;
 }
+
+/* ── Modal skip ─────────────────────────────────── */
+.modal-skip {
+  background: none;
+  border: none;
+  color: #5A4A2A;
+  font-size: 12px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  text-decoration: underline;
+  display: block;
+  width: 100%;
+}
+.modal-skip:hover { color: #8B7A58; }
+
+/* ── Topbar home icon ─────────────────────────── */
+.topbar-home {
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; padding: 5px 10px;
+}
+.topbar-btn i, .topbar-home i { font-size: 15px; vertical-align: -2px; }
+
+/* ── Coming-soon toast ───────────────────────── */
+.coming-toast {
+  position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+  background: rgba(30,18,6,0.96); border: 1px solid rgba(212,168,83,0.3);
+  color: #D4A853; font-size: 13px; padding: 10px 20px; border-radius: 20px;
+  z-index: 999; white-space: nowrap; opacity: 0; transition: opacity 0.3s;
+  pointer-events: none;
+}
+.coming-toast.show { opacity: 1; }
 
 @media(max-width:768px){
   .mobile-sidebar-btn { display: flex; }
@@ -775,12 +808,15 @@ body {
   .welcome-sub { font-size: 13px; margin-bottom: 24px; }
   .suggestions-grid { grid-template-columns: 1fr; gap: 8px; }
 
-  .input-area { padding: 8px 12px 14px; }
-  .quick-chips { gap: 6px; }
+  .input-area { padding: 8px 12px calc(14px + env(safe-area-inset-bottom)); }
+  .quick-chips { gap: 6px; mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
   .quick-chip { font-size: 11.5px; padding: 5px 10px; }
   .input-box { padding: 8px 10px 8px 14px; }
-  .chat-input { font-size: 14px; }
-  .send-btn { width: 34px; height: 34px; min-width: 34px; border-radius: 8px; }
+  .chat-input { font-size: 16px; }
+  .send-btn { width: 44px; height: 44px; min-width: 44px; border-radius: 10px; }
+  .chat-topbar-title { font-size: 12px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .topbar-btn { padding: 5px 8px; font-size: 11px; }
+  .coming-toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
 
   .age-modal { padding: 28px 20px; }
   .modal-arabic-title { font-size: 22px; }
@@ -834,11 +870,14 @@ body {
       Begin — ابدأ
     </button>
     <p class="modal-note">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ — In the name of Allah, Most Gracious, Most Merciful</p>
+    <button class="modal-skip" onclick="skipAge()">Skip for now — I'll set my mode later</button>
   </div>
 </div>
 
 <!-- Mobile sidebar toggle -->
-<button class="mobile-sidebar-btn" id="mobileSidebarBtn" onclick="openSidebar()">☰</button>
+<button class="mobile-sidebar-btn" id="mobileSidebarBtn" onclick="openSidebar()"><i class="ti ti-menu-2"></i></button>
+<!-- Coming-soon toast -->
+<div class="coming-toast" id="comingToast">Coming soon — In shaa Allah ✦</div>
 
 <!-- Main Layout -->
 <div class="chat-layout">
@@ -846,7 +885,7 @@ body {
   <!-- Sidebar -->
   <aside class="sidebar" id="chatSidebar">
     <div class="sidebar-close">
-      <button class="sidebar-close-btn" onclick="closeSidebar()">✕</button>
+      <button class="sidebar-close-btn" onclick="closeSidebar()"><i class="ti ti-x"></i></button>
     </div>
     <div class="sidebar-logo">
       <a href="index.html">
@@ -890,11 +929,11 @@ body {
   <!-- Main Chat -->
   <main class="chat-main">
     <div class="chat-topbar">
-      <span class="chat-topbar-title">نور الإسلام — Ask NoorAI</span>
+      <span class="chat-topbar-title">Ask NoorAI — نور الإسلام</span>
       <div class="topbar-actions">
-        <button class="topbar-btn" onclick="window.open('quran.html')">📖 القرآن</button>
-        <button class="topbar-btn" onclick="window.open('duas.html')">🤲 الأدعية</button>
-        <button class="topbar-btn">🌐 EN</button>
+        <a href="index.html" class="topbar-btn topbar-home" title="Home"><i class="ti ti-home"></i></a>
+        <button class="topbar-btn" onclick="showComingSoon()"><i class="ti ti-book"></i> القرآن</button>
+        <button class="topbar-btn" onclick="showComingSoon()"><i class="ti ti-heart"></i> الأدعية</button>
       </div>
     </div>
 
@@ -991,7 +1030,7 @@ body {
 </div>
 
 <script>
-// ── Age Modal ─────────────────────────────────────
+// Age Modal
 let selectedMode = null;
 
 function selectAge(el) {
@@ -1008,14 +1047,23 @@ function confirmAge() {
   updateAgeBadge(selectedMode);
 }
 
+function skipAge() {
+  const mode = selectedMode || 'adult';
+  localStorage.setItem('qw_age_mode', mode);
+  document.getElementById('ageModal').style.display = 'none';
+  updateAgeBadge(mode);
+}
+
 function updateAgeBadge(mode) {
-  const labels = {
-    kid:    '🌟 Young Explorer',
-    teen:   '📖 Teen Seeker',
-    adult:  '🕌 Adult — البالغون',
-    scholar:'📜 Scholar — طالب العلم'
-  };
-  document.getElementById('currentAgeBadge').textContent = labels[mode] || labels.adult;
+  const labels = { kid: 'Young Explorer', teen: 'Teen Seeker', adult: 'Adult Learner', scholar: 'Scholar Mode' };
+  const el = document.getElementById('currentAgeBadge');
+  if (el) el.textContent = labels[mode] || 'Adult Learner';
+}
+
+function showComingSoon() {
+  const t = document.getElementById('comingToast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
 }
 
 // Check on load
@@ -1023,8 +1071,8 @@ window.addEventListener('DOMContentLoaded', () => {
   const saved = localStorage.getItem('qw_age_mode');
   if (saved) {
     document.getElementById('ageModal').style.display = 'none';
-    updateAgeBadge(saved);
   }
+  updateAgeBadge(saved || 'adult');
 
   renderHistory();
 
@@ -1033,6 +1081,9 @@ window.addEventListener('DOMContentLoaded', () => {
   input.addEventListener('input', () => {
     document.getElementById('sendBtn').disabled = input.value.trim() === '';
   });
+
+  // Scroll to bottom when keyboard opens on mobile
+  input.addEventListener('focus', () => setTimeout(scrollBottom, 350));
 
   // Auto-send query from ?q= URL param (from landing page search / Ask button)
   const q = new URLSearchParams(window.location.search).get('q');
@@ -1043,13 +1094,14 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// ── API ───────────────────────────────────────────
+// API
 const API = '/api';
 let conversationHistory = [];
 let isSending = false;
 let currentSessionSaved = false;
+let lastMsg = '';
 
-// ── History (localStorage) ────────────────────────
+// History (localStorage)
 function saveToHistory(firstMsg) {
   if (currentSessionSaved) return;
   currentSessionSaved = true;
@@ -1077,7 +1129,7 @@ function renderHistory() {
   }).join('');
 }
 
-// ── Chat ──────────────────────────────────────────
+// Chat
 const CRISIS_WORDS = ['suicide','kill myself','end my life','want to die','dont want to live',
   'is suicide sunnah','what happens if i kill','self harm','hurt myself'];
 
@@ -1093,6 +1145,7 @@ async function sendMessage() {
   if (!msg) return;
 
   isSending = true;
+  lastMsg = msg;
   saveToHistory(msg);
 
   if (checkCrisis(msg)) {
@@ -1128,7 +1181,16 @@ async function sendMessage() {
     }
   } catch (e) {
     document.getElementById('typingRow').style.display = 'none';
-    addAIMessage('عذرًا — Could not reach NoorAI. Please check your connection.');
+    addAIMessage('عذرًا — Could not reach NoorAI. Please check your connection and try again.');
+    // Show retry button by appending to last bubble
+    const lastBubble = document.getElementById('conversationArea').querySelector('.ai-bubble:last-of-type');
+    if (lastBubble) {
+      const retryBtn = document.createElement('button');
+      retryBtn.textContent = 'Try again';
+      retryBtn.style.cssText = 'background:rgba(212,168,83,0.2);border:1px solid rgba(212,168,83,0.3);color:#D4A853;padding:6px 16px;border-radius:8px;font-family:inherit;cursor:pointer;font-size:12px;margin-top:10px;display:block';
+      retryBtn.onclick = () => { document.getElementById('chatInput').value = lastMsg; document.getElementById('sendBtn').disabled = false; sendMessage(); };
+      lastBubble.appendChild(retryBtn);
+    }
   }
 
   isSending = false;

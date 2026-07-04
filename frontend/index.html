@@ -39,7 +39,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
 .qw-ask-ic{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:#9B6E3A;font-size:20px}
 .qw-ask-go{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:#3D2B14;color:#F5E6C8;border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center}
 .qw-hints{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.qw-hint{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.9);padding:7px 16px;border-radius:20px;font-size:13px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;text-shadow:0 1px 2px rgba(0,0,0,0.3)}
+.qw-hint{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.9);padding:7px 16px;border-radius:20px;font-size:13px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;text-shadow:0 1px 2px rgba(0,0,0,0.3);min-height:44px;display:inline-flex;align-items:center}
 .qw-hint:hover{background:rgba(255,255,255,0.22)}
 .qw-hero-img{width:320px;flex-shrink:0}
 .qw-hero-img img{width:100%;height:auto;border-radius:20px}
@@ -54,7 +54,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
 .qw-noor h3{font-size:16px;color:#2A1F0E;font-weight:400;line-height:1.7;margin-bottom:6px}
 .qw-noor .ref{font-size:13px;color:#8B7A58;margin-bottom:12px}
 .qw-noor-acts{display:flex;gap:8px}
-.qw-noor-btn{background:#FAF5EC;border:1px solid #E0D4C0;color:#6B4D2A;padding:7px 16px;border-radius:14px;font-size:13px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;gap:5px}
+.qw-noor-btn{background:#FAF5EC;border:1px solid #E0D4C0;color:#6B4D2A;padding:7px 16px;border-radius:14px;font-size:13px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;gap:5px;min-height:44px}
 
 /* ── DIVIDER ── */
 .qw-div{display:flex;align-items:center;gap:12px;padding:36px 50px 12px}
@@ -114,15 +114,68 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
 .qw-fab-label{background:#3D2B14;color:#F5E6C8;font-size:14px;padding:8px 18px;border-radius:14px;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,0.15)}
 .qw-fab-btn{width:60px;height:60px;border-radius:50%;background:#3D2B14;color:#F5D06A;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 16px rgba(0,0,0,0.2)}
 
+/* ── TABS FADE WRAPPER ── */
+.qw-tabs-wrap{position:relative}
+.qw-tabs-wrap::after{content:'';position:absolute;right:0;top:0;bottom:12px;width:48px;background:linear-gradient(to right,transparent,#FBF6EE);pointer-events:none;z-index:2}
+
+/* ── HAMBURGER ── */
+.qw-hamburger{display:none;width:44px;height:44px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:10px;color:#FFF;font-size:20px;cursor:pointer;align-items:center;justify-content:center;flex-shrink:0}
+
+/* ── NAV DRAWER ── */
+.qw-drawer-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(8,12,28,0.7);backdrop-filter:blur(4px)}
+.qw-drawer-overlay.open{display:block}
+.qw-drawer{position:fixed;top:0;left:0;bottom:0;width:280px;z-index:501;background:rgba(14,8,2,0.97);border-right:1px solid rgba(245,208,106,0.15);display:flex;flex-direction:column;transform:translateX(-100%);transition:transform 0.28s cubic-bezier(0.4,0,0.2,1)}
+.qw-drawer.open{transform:translateX(0)}
+.qw-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 14px;border-bottom:1px solid rgba(245,208,106,0.1)}
+.qw-drawer-logo{font-family:'Aref Ruqaa',serif;font-size:22px;color:#F5D06A}
+.qw-drawer-close{width:36px;height:36px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:#C4B48A;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.qw-drawer-links{padding:12px 10px;flex:1;overflow-y:auto}
+.qw-drawer-link{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:10px;color:#C4B48A;text-decoration:none;font-size:14px;transition:background 0.15s;cursor:pointer;border:none;background:none;width:100%;font-family:'Plus Jakarta Sans',sans-serif;text-align:left}
+.qw-drawer-link:hover{background:rgba(245,208,106,0.08);color:#F5D06A}
+.qw-drawer-link i{font-size:18px;width:22px;color:#9B6E3A;flex-shrink:0}
+.qw-drawer-link .dl-badge{font-size:10px;background:rgba(155,110,58,0.2);color:#D4A853;padding:2px 8px;border-radius:10px;margin-left:auto}
+.qw-drawer-divider{height:0.5px;background:rgba(245,208,106,0.1);margin:8px 12px}
+.qw-drawer-cta{margin:12px;padding:14px;background:linear-gradient(135deg,#9B6E3A,#D4A853);border:none;border-radius:12px;color:#1A0F00;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14px;cursor:pointer;width:calc(100% - 24px)}
+
+/* ── NOOR SKELETON ── */
+@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+.noor-skeleton{display:none;animation:fadeUp 0.3s ease}
+.skeleton-line{height:14px;border-radius:6px;background:linear-gradient(90deg,#EDE5D5 25%,#F5EFE4 50%,#EDE5D5 75%);background-size:400px 100%;animation:shimmer 1.2s infinite linear;margin-bottom:10px}
+.skeleton-line.ar{height:22px;width:70%;margin-left:auto}
+.skeleton-line.en{width:90%}
+.skeleton-line.ref{width:40%;height:11px}
+.noor-loaded{display:block}
+
+/* ── BACK TO TOP ── */
+.qw-back-top{position:fixed;bottom:30px;left:20px;z-index:19;width:44px;height:44px;background:rgba(61,43,20,0.9);border:1px solid rgba(212,168,83,0.3);border-radius:50%;color:#F5D06A;font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;transition:opacity 0.3s;backdrop-filter:blur(8px)}
+.qw-back-top.visible{display:flex}
+
+/* ── TOAST ── */
+.qw-toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(14,8,2,0.95);border:1px solid rgba(212,168,83,0.3);color:#D4A853;font-size:13px;padding:10px 20px;border-radius:20px;z-index:600;white-space:nowrap;opacity:0;transition:opacity 0.3s;pointer-events:none;font-family:'Plus Jakarta Sans',sans-serif}
+.qw-toast.show{opacity:1}
+
+/* ── PAGE TRANSITION ── */
+.qw-fade-out{animation:fadeOutPage 0.3s ease forwards}
+@keyframes fadeOutPage{to{opacity:0}}
+
+/* ── FOOTER ── */
+.qw-footer{background:#1E1208;color:#8B7A58;padding:40px 40px 32px}
+.qw-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;max-width:1200px;margin:0 auto 32px}
+.qw-footer-brand .qw-logo{font-family:'Aref Ruqaa',serif;font-size:26px;color:#F5D06A;font-weight:700}
+.qw-footer-brand p{font-size:13px;color:#6B5A3A;line-height:1.7;margin-top:8px;max-width:240px}
+.qw-footer-col h6{font-size:12px;color:#9B6E3A;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;font-weight:600}
+.qw-footer-col a{display:block;font-size:13px;color:#6B5A3A;text-decoration:none;margin-bottom:8px;transition:color 0.15s}
+.qw-footer-col a:hover{color:#D4A853}
+.qw-footer-bottom{border-top:0.5px solid rgba(245,208,106,0.08);padding-top:20px;max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.qw-footer-bottom p{font-size:12px;color:#4A3A24}
+.qw-footer-disclaimer{font-size:11px;color:#4A3A24;background:rgba(245,208,106,0.04);border:1px solid rgba(245,208,106,0.08);border-radius:8px;padding:10px 14px;margin-bottom:20px;max-width:1200px;margin-left:auto;margin-right:auto;line-height:1.6}
+
 /* ── MOBILE RESPONSIVE ── */
 @media(max-width:768px){
 
   /* Nav */
   .qw-hdr{padding:14px 16px}
   .qw-logo{font-size:22px}
-  .qw-nav a,.qw-snd,.qw-cta{display:none}
-  /* Show only 3 key nav links as small pills */
-  .qw-nav a:nth-child(-n+3){display:inline;font-size:12px}
 
   /* Hero — stack vertically */
   .qw-hero{flex-direction:column;padding:28px 16px 36px;gap:24px}
@@ -144,11 +197,22 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
   .qw-hero-text h1{font-size:28px;line-height:1.25}
   .qw-hero-text>p{font-size:14px;line-height:1.7;margin-bottom:20px}
 
+  /* Hamburger shows on mobile */
+  .qw-hamburger{display:flex}
+  .qw-nav a,.qw-snd,.qw-cta{display:none}
+
   /* Search box */
   .qw-ask-wrap{max-width:100%}
-  .qw-ask-input{font-size:14px;padding:14px 50px 14px 44px}
+  .qw-ask-input{font-size:16px;padding:14px 50px 14px 44px}
   .qw-hints{gap:6px}
   .qw-hint{font-size:12px;padding:6px 13px}
+
+  /* Footer */
+  .qw-footer{padding:32px 16px 24px}
+  .qw-footer-grid{grid-template-columns:1fr 1fr;gap:24px}
+  .qw-footer-brand{grid-column:1/-1}
+  .qw-back-top{bottom:20px;left:16px}
+  .qw-tabs-wrap::after{background:linear-gradient(to right,transparent,#FBF6EE)}
 
   /* Noor card */
   .qw-noor{margin:-20px 12px 0;padding:16px 18px;border-radius:14px}
@@ -206,15 +270,15 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
     <header class="qw-hdr">
       <div class="qw-logo">QuranWise<span>.in</span></div>
       <nav class="qw-nav">
-        <a href="quran.html">Quran</a>
-        <a href="duas.html">Duas</a>
-        <a href="journey.html">Journey</a>
-        <a href="learn.html">Learn</a>
-        <a href="calendar.html">Calendar</a>
-        <a href="#">Tools</a>
-        <button class="qw-snd"><i class="ti ti-volume"></i></button>
+        <a href="quran.html" data-coming>Quran</a>
+        <a href="duas.html" data-coming>Duas</a>
+        <a href="journey.html" data-coming>Journey</a>
+        <a href="learn.html" data-coming>Learn</a>
+        <a href="calendar.html" data-coming>Calendar</a>
+        <a href="#" data-coming>Tools</a>
         <a href="#" class="qw-cta">Sign in</a>
       </nav>
+      <button class="qw-hamburger" onclick="openDrawer()" aria-label="Open menu"><i class="ti ti-menu-2"></i></button>
     </header>
 
     <section class="qw-hero">
@@ -242,19 +306,55 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
   </div>
 </div>
 
+<!-- Nav Drawer -->
+<div class="qw-drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<nav class="qw-drawer" id="navDrawer">
+  <div class="qw-drawer-head">
+    <div class="qw-drawer-logo">QuranWise</div>
+    <button class="qw-drawer-close" onclick="closeDrawer()"><i class="ti ti-x"></i></button>
+  </div>
+  <div class="qw-drawer-links">
+    <button class="qw-drawer-link" onclick="goChat(''); closeDrawer()"><i class="ti ti-sparkles"></i> Ask NoorAI</button>
+    <div class="qw-drawer-divider"></div>
+    <button class="qw-drawer-link" onclick="showToast(); closeDrawer()"><i class="ti ti-book"></i> Quran <span class="dl-badge">Soon</span></button>
+    <button class="qw-drawer-link" onclick="showToast(); closeDrawer()"><i class="ti ti-heart"></i> Duas <span class="dl-badge">Soon</span></button>
+    <button class="qw-drawer-link" onclick="showToast(); closeDrawer()"><i class="ti ti-map"></i> Journey <span class="dl-badge">Soon</span></button>
+    <button class="qw-drawer-link" onclick="showToast(); closeDrawer()"><i class="ti ti-school"></i> Learn <span class="dl-badge">Soon</span></button>
+    <button class="qw-drawer-link" onclick="showToast(); closeDrawer()"><i class="ti ti-calendar"></i> Calendar <span class="dl-badge">Soon</span></button>
+    <button class="qw-drawer-link" onclick="showToast(); closeDrawer()"><i class="ti ti-tool"></i> Tools <span class="dl-badge">Soon</span></button>
+    <div class="qw-drawer-divider"></div>
+    <button class="qw-drawer-link" onclick="showToast(); closeDrawer()"><i class="ti ti-user"></i> Sign in</button>
+  </div>
+  <button class="qw-drawer-cta" onclick="goChat(''); closeDrawer()">Ask NoorAI — ابدأ المحادثة</button>
+</nav>
+
+<!-- Toast -->
+<div class="qw-toast" id="qwToast">Coming soon — In shaa Allah ✦</div>
+<!-- Back to top -->
+<button class="qw-back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top"><i class="ti ti-arrow-up"></i></button>
+
 <!-- BODY SECTIONS (cream background) -->
 <div class="qw-body">
 
   <!-- Noor of the Day -->
   <section class="qw-noor" id="noorSection">
     <div class="qw-noor-tag"><i class="ti ti-star" style="font-size:15px"></i> Noor of the day — نور اليوم</div>
-    <div class="ar" id="noorArabic">ٱدْعُونِىٓ أَسْتَجِبْ لَكُمْ</div>
-    <h3 id="noorEnglish">"Call upon Me, I will respond to you."</h3>
-    <div class="ref" id="noorRef">Surah Ghafir 40:60</div>
+    <!-- Skeleton shown while loading -->
+    <div class="noor-skeleton" id="noorSkeleton">
+      <div class="skeleton-line ar"></div>
+      <div class="skeleton-line en"></div>
+      <div class="skeleton-line ref"></div>
+    </div>
+    <!-- Content shown after API loads -->
+    <div id="noorContent" style="display:none">
+      <div class="ar" id="noorArabic">ٱدْعُونِىٓ أَسْتَجِبْ لَكُمْ</div>
+      <h3 id="noorEnglish">"Call upon Me, I will respond to you."</h3>
+      <div class="ref" id="noorRef">Surah Ghafir 40:60</div>
+    </div>
     <div class="qw-noor-acts">
       <button class="qw-noor-btn" id="noorTellMore" onclick="goChat('Tell me more about Surah Ghafir 40:60')"><i class="ti ti-message-circle" style="font-size:15px"></i> Tell me more</button>
-      <button class="qw-noor-btn"><i class="ti ti-share" style="font-size:15px"></i> Share as card</button>
-      <button class="qw-noor-btn"><i class="ti ti-bookmark" style="font-size:15px"></i> Save</button>
+      <button class="qw-noor-btn" id="noorShare" onclick="shareNoor()"><i class="ti ti-share" style="font-size:15px"></i> Share</button>
+      <button class="qw-noor-btn" id="noorSave" onclick="saveNoor()"><i class="ti ti-bookmark" style="font-size:15px"></i> Save</button>
     </div>
   </section>
 
@@ -269,6 +369,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
     <a href="quran.html" class="qw-va">View all 114 Surahs <i class="ti ti-arrow-right"></i></a>
   </div>
 
+  <div class="qw-tabs-wrap">
   <div class="qw-tabs">
     <button class="qw-tab on">By Surah</button>
     <button class="qw-tab">By Juz</button>
@@ -276,6 +377,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
     <button class="qw-tab">By topic</button>
     <button class="qw-tab">Sajdah</button>
     <button class="qw-tabr"><i class="ti ti-search"></i> Search</button>
+  </div>
   </div>
 
   <div class="qw-sg">
@@ -358,7 +460,46 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
     <a href="learn.html?tab=salah" class="qw-dc"><i class="ti ti-book"></i><div class="dc-ar">كيفية الصلاة</div><h5>Salah guide</h5><p>How to pray</p></a>
   </div>
 
+  <!-- Extra bottom padding so FAB doesn't cover last section -->
+  <div style="height:80px"></div>
 </div>
+
+<!-- Footer -->
+<footer class="qw-footer">
+  <div class="qw-footer-disclaimer">
+    <strong style="color:#9B6E3A">⚠ Not a fatwa service.</strong> NoorAI provides Islamic knowledge for learning and reflection only. For religious rulings (fatwa) on your specific situation, please consult a qualified Islamic scholar or mufti.
+  </div>
+  <div class="qw-footer-grid">
+    <div class="qw-footer-brand">
+      <div class="qw-logo">QuranWise<span style="font-size:14px;color:rgba(245,208,106,0.5)">.in</span></div>
+      <p>Islam, understood. Not just translated. Your AI companion for Quran, Hadith, and daily Islamic knowledge.</p>
+    </div>
+    <div class="qw-footer-col">
+      <h6>Explore</h6>
+      <a href="#" onclick="showToast();return false">Quran</a>
+      <a href="#" onclick="showToast();return false">Duas</a>
+      <a href="#" onclick="showToast();return false">Islamic Journey</a>
+      <a href="#" onclick="showToast();return false">Learn Islam</a>
+    </div>
+    <div class="qw-footer-col">
+      <h6>NoorAI</h6>
+      <a href="chat.html">Ask a question</a>
+      <a href="#" onclick="showToast();return false">How it works</a>
+      <a href="#" onclick="showToast();return false">Sources used</a>
+    </div>
+    <div class="qw-footer-col">
+      <h6>About</h6>
+      <a href="#" onclick="showToast();return false">About QuranWise</a>
+      <a href="#" onclick="showToast();return false">Privacy Policy</a>
+      <a href="#" onclick="showToast();return false">Terms of use</a>
+      <a href="mailto:hello@quranwise.in">Contact us</a>
+    </div>
+  </div>
+  <div class="qw-footer-bottom">
+    <p>© 2025 QuranWise.in — Built with sincerity. May Allah accept it.</p>
+    <p style="font-size:11px;color:#3A2A14">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+  </div>
+</footer>
 
 <!-- Floating FAB -->
 <div class="qw-fab">
@@ -367,25 +508,96 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
 </div>
 
 <script>
+// Page transition
 function goChat(q){
-  if(q && q.trim()) window.location.href='chat.html?q='+encodeURIComponent(q.trim());
-  else window.location.href='chat.html';
+  document.body.classList.add('qw-fade-out');
+  setTimeout(() => {
+    if(q && q.trim()) window.location.href='chat.html?q='+encodeURIComponent(q.trim());
+    else window.location.href='chat.html';
+  }, 250);
 }
 
-// Wire Noor of the Day from API
+// Toast
+function showToast(msg){
+  const t = document.getElementById('qwToast');
+  if(msg) t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Drawer
+function openDrawer(){
+  document.getElementById('navDrawer').classList.add('open');
+  document.getElementById('drawerOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeDrawer(){
+  document.getElementById('navDrawer').classList.remove('open');
+  document.getElementById('drawerOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// Intercept dead links
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-coming]').forEach(a => {
+    a.addEventListener('click', e => { e.preventDefault(); showToast('Coming soon — In shaa Allah ✦'); });
+  });
+
+  // Back to top visibility
+  window.addEventListener('scroll', () => {
+    document.getElementById('backTop').classList.toggle('visible', window.scrollY > 400);
+  });
+});
+
+// Noor share/save
+let noorData = { arabic:'ٱدْعُونِىٓ أَسْتَجِبْ لَكُمْ', english:'”Call upon Me, I will respond to you.”', reference:'Surah Ghafir 40:60' };
+
+function shareNoor(){
+  const text = `${noorData.arabic}\n\n${noorData.english}\n— ${noorData.reference}\n\nvia QuranWise.in`;
+  if(navigator.share){ navigator.share({title:'Noor of the Day — QuranWise', text}); }
+  else { navigator.clipboard.writeText(text).then(() => showToast('Ayah copied to clipboard ✓')); }
+}
+
+function saveNoor(){
+  const saved = JSON.parse(localStorage.getItem('qw_saved_noor') || '[]');
+  const key = noorData.reference;
+  if(saved.some(n => n.reference === key)){
+    showToast('Already saved ✓');
+    return;
+  }
+  saved.unshift({ ...noorData, savedAt: Date.now() });
+  localStorage.setItem('qw_saved_noor', JSON.stringify(saved.slice(0,50)));
+  const btn = document.getElementById('noorSave');
+  btn.innerHTML = '<i class=”ti ti-bookmark-filled” style=”font-size:15px”></i> Saved';
+  btn.style.background = '#F0E8D5';
+  showToast('Saved to your bookmarks ✓');
+}
+
+// Noor of the Day from API
 (function loadNoor(){
+  // Show skeleton while loading
+  document.getElementById('noorSkeleton').style.display = 'block';
+  document.getElementById('noorContent').style.display  = 'none';
+
   fetch('/api/noor.php')
     .then(r => r.json())
     .then(data => {
-      if (!data.noor) return;
+      if (!data.noor) throw new Error('no data');
       const n = data.noor;
+      noorData = { arabic: n.arabic, english: n.english, reference: n.reference };
       document.getElementById('noorArabic').textContent  = n.arabic;
       document.getElementById('noorEnglish').textContent = '“' + n.english + '”';
       document.getElementById('noorRef').textContent     = n.reference;
       const btn = document.getElementById('noorTellMore');
-      btn.setAttribute('onclick', "goChat('Tell me more about " + n.reference.replace(/'/g,"\\'") + "')");
+      btn.setAttribute('onclick', “goChat('Tell me more about “ + n.reference.replace(/'/g,”\\'”) + “')”);
+      document.getElementById('noorSkeleton').style.display = 'none';
+      document.getElementById('noorContent').style.display  = 'block';
     })
-    .catch(() => {}); // keep hardcoded fallback on error
+    .catch(() => {
+      // Fallback: show hardcoded content
+      document.getElementById('noorSkeleton').style.display = 'none';
+      document.getElementById('noorContent').style.display  = 'block';
+    });
 })();
 </script>
 
