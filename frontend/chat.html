@@ -45,7 +45,7 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(8,12,28,0.55);
+  background: rgba(250,245,230,0.28);
 }
 
 /* ── Layout ───────────────────────────────────── */
@@ -241,13 +241,13 @@ body {
   border-radius: 20px;
   font-size: 12px;
   cursor: pointer;
-  border: 1px solid rgba(212,168,83,0.25);
-  background: transparent;
-  color: #C4B48A;
+  border: 1px solid rgba(212,168,83,0.4);
+  background: rgba(212,168,83,0.12);
+  color: #F0DFA8;
   font-family: 'Plus Jakarta Sans', sans-serif;
   transition: all 0.2s;
 }
-.topbar-btn:hover { background: rgba(212,168,83,0.1); color: #F5D06A; }
+.topbar-btn:hover { background: rgba(212,168,83,0.22); color: #F5D06A; }
 
 /* ── Messages ──────────────────────────────────── */
 .messages-area {
@@ -709,6 +709,9 @@ body {
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: rgba(212,168,83,0.2); border-radius: 4px; }
 
+/* Sidebar close — desktop hidden, mobile shown */
+.sidebar-close { display: none; }
+
 /* ── Mobile sidebar toggle button ─────────────── */
 .mobile-sidebar-btn {
   display: none;
@@ -932,8 +935,8 @@ body {
       <span class="chat-topbar-title">Ask NoorAI — نور الإسلام</span>
       <div class="topbar-actions">
         <a href="index.html" class="topbar-btn topbar-home" title="Home"><i class="ti ti-home"></i></a>
-        <button class="topbar-btn" onclick="showComingSoon()"><i class="ti ti-book"></i> القرآن</button>
-        <button class="topbar-btn" onclick="showComingSoon()"><i class="ti ti-heart"></i> الأدعية</button>
+        <button class="topbar-btn" onclick="showComingSoon()"><i class="ti ti-book"></i> Quran</button>
+        <button class="topbar-btn" onclick="showComingSoon()"><i class="ti ti-heart"></i> Duas</button>
       </div>
     </div>
 
