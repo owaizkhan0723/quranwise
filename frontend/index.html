@@ -550,7 +550,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Noor share/save
-let noorData = { arabic:'ٱدْعُونِىٓ أَسْتَجِبْ لَكُمْ', english:'”Call upon Me, I will respond to you.”', reference:'Surah Ghafir 40:60' };
+let noorData = { arabic:'ٱدْعُونِىٓ أَسْتَجِبْ لَكُمْ', english:'"Call upon Me, I will respond to you."', reference:'Surah Ghafir 40:60' };
 
 function shareNoor(){
   const text = `${noorData.arabic}\n\n${noorData.english}\n— ${noorData.reference}\n\nvia QuranWise.in`;
@@ -568,7 +568,7 @@ function saveNoor(){
   saved.unshift({ ...noorData, savedAt: Date.now() });
   localStorage.setItem('qw_saved_noor', JSON.stringify(saved.slice(0,50)));
   const btn = document.getElementById('noorSave');
-  btn.innerHTML = '<i class=”ti ti-bookmark-filled” style=”font-size:15px”></i> Saved';
+  btn.innerHTML = '<i class="ti ti-bookmark-filled" style="font-size:15px"></i> Saved';
   btn.style.background = '#F0E8D5';
   showToast('Saved to your bookmarks ✓');
 }
@@ -586,10 +586,10 @@ function saveNoor(){
       const n = data.noor;
       noorData = { arabic: n.arabic, english: n.english, reference: n.reference };
       document.getElementById('noorArabic').textContent  = n.arabic;
-      document.getElementById('noorEnglish').textContent = '“' + n.english + '”';
+      document.getElementById('noorEnglish').textContent = '"' + n.english + '"';
       document.getElementById('noorRef').textContent     = n.reference;
       const btn = document.getElementById('noorTellMore');
-      btn.setAttribute('onclick', “goChat('Tell me more about “ + n.reference.replace(/'/g,”\\'”) + “')”);
+      btn.setAttribute('onclick', 'goChat(\'Tell me more about ' + n.reference.replace(/'/g,"\\'") + '\')');
       document.getElementById('noorSkeleton').style.display = 'none';
       document.getElementById('noorContent').style.display  = 'block';
     })
