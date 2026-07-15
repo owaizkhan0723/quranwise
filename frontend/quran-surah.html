@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>QuranWise — Surah View</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#D4A853">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="QuranWise">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -604,10 +609,21 @@ function askNoor(no) { location.href = `chat.html?q=Explain+Quran+${surahNo}:${n
 // ── Reading position tracking (P0) ───────────────────────────
 const LR_KEY = 'qw_last_read';
 
+function updateStreak() {
+  const today = new Date().toISOString().slice(0, 10);
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem('qw_streak') || '{}'); } catch(e) {}
+  if (s.date === today) return;
+  const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  s = {date: today, count: s.date === yest ? (s.count || 0) + 1 : 1};
+  localStorage.setItem('qw_streak', JSON.stringify(s));
+}
+
 function saveLastRead(surahName, surahAr, ayahNo) {
   try {
     localStorage.setItem(LR_KEY, JSON.stringify({surahNo, surahName, surahAr, ayahNo}));
     localStorage.setItem(`qw_scroll_${surahNo}`, ayahNo);
+    updateStreak();
   } catch(e) {}
 }
 
@@ -864,6 +880,10 @@ async function init() {
 init().catch(() => {
   document.getElementById('surahMain').innerHTML = '<p style="color:#8B7A58;padding:40px;text-align:center;">Database not yet connected — please import data first.</p>';
 });
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
 </script>
 </body>
 </html>

@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>QuranWise — القرآن الكريم</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#D4A853">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="QuranWise">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -64,8 +69,14 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
 .khatm-check.done{border-color:rgba(100,180,100,0.6);background:rgba(50,120,50,0.2);}
 .khatm-check svg{display:none;}
 .khatm-check.done svg{display:block;}
-.khatm-progress{text-align:center;padding:6px 0 14px;font-size:12px;color:#6B5A3A;}
-.khatm-progress strong{color:#D4A853;}
+.reading-status{display:flex;align-items:center;justify-content:center;gap:20px;padding:4px 0 14px;flex-wrap:wrap;}
+.rs-item{font-size:12px;color:#6B5A3A;display:flex;align-items:center;gap:5px;}
+.rs-item strong{color:#D4A853;}
+.rs-item svg{flex-shrink:0;}
+.rs-divider{width:1px;height:14px;background:rgba(212,168,83,0.15);}
+.goal-input-wrap{display:flex;align-items:center;gap:8px;margin-top:2px;}
+.goal-input{width:60px;background:rgba(20,12,4,0.6);border:1px solid rgba(212,168,83,0.2);border-radius:8px;color:#C4B48A;font-size:11px;padding:3px 7px;font-family:'Plus Jakarta Sans',sans-serif;text-align:center;}
+.goal-set-btn{font-size:11px;padding:3px 10px;border-radius:8px;border:1px solid rgba(212,168,83,0.25);background:rgba(155,110,58,0.15);color:#D4A853;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;}
 
 /* Stats bar */
 .stats-bar{display:flex;gap:24px;justify-content:center;padding:0 40px 28px;}
@@ -190,7 +201,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
     <div class="stat-item"><div class="stat-num">28</div><span class="stat-ar">مدنية</span><div class="stat-en">Madinah</div></div>
   </div>
 
-  <div class="khatm-progress" id="khatmProgress"></div>
+  <div class="reading-status" id="readingStatus"></div>
   <div class="votd-card" id="votdCard"></div>
   <div id="continueReadingBar" class="continue-reading" style="display:none"></div>
 
@@ -566,13 +577,67 @@ function loadKhatm() {
   try { khatmSet = new Set(JSON.parse(localStorage.getItem('qw_khatm') || '[]')); } catch(e) { khatmSet = new Set(); }
 }
 function saveKhatmSet() { localStorage.setItem('qw_khatm', JSON.stringify([...khatmSet])); }
-function updateKhatmProgress() {
-  const el = document.getElementById('khatmProgress');
-  if (!el) return;
-  const n = khatmSet.size;
-  if (n === 0) { el.textContent = ''; return; }
-  el.innerHTML = `<strong>${n}</strong> of 114 surahs completed · Khatm progress`;
+function getStreak() {
+  try { return JSON.parse(localStorage.getItem('qw_streak') || '{}'); } catch(e) { return {}; }
 }
+function getGoal() { return parseInt(localStorage.getItem('qw_daily_goal') || '0'); }
+function setGoal(v) { localStorage.setItem('qw_daily_goal', v); updateReadingStatus(); }
+
+function updateReadingStatus() {
+  const el = document.getElementById('readingStatus');
+  if (!el) return;
+  const streak = getStreak();
+  const goal = getGoal();
+  const khatm = khatmSet.size;
+  const parts = [];
+
+  if (streak.count) {
+    parts.push(`<div class="rs-item">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#D4A853" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" opacity=".3"/><path d="M12 6v6l4 2"/></svg>
+      <strong>${streak.count}</strong> day${streak.count > 1 ? 's' : ''} streak
+    </div>`);
+  }
+
+  if (khatm > 0) {
+    if (parts.length) parts.push('<div class="rs-divider"></div>');
+    const pct = Math.round(khatm / 114 * 100);
+    parts.push(`<div class="rs-item">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#D4A853" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+      <strong>${khatm}</strong>/114 surahs · <strong>${pct}%</strong> Khatm
+    </div>`);
+  }
+
+  if (goal > 0) {
+    if (parts.length) parts.push('<div class="rs-divider"></div>');
+    const daysLeft = Math.ceil((6236 - (khatm * 55)) / goal); // rough estimate
+    parts.push(`<div class="rs-item">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#D4A853" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Goal: <strong>${goal}</strong> ayahs/day
+    </div>`);
+  }
+
+  if (parts.length === 0) {
+    parts.push(`<div class="rs-item" style="color:#5A4A2A">
+      Set a daily reading goal
+      <div class="goal-input-wrap">
+        <input type="number" class="goal-input" id="goalInput" placeholder="Ayahs" min="1" max="300">
+        <button class="goal-set-btn" onclick="setGoal(parseInt(document.getElementById('goalInput').value)||0)">Set</button>
+      </div>
+    </div>`);
+  } else if (!goal) {
+    parts.push('<div class="rs-divider"></div>');
+    parts.push(`<div class="rs-item" style="color:#5A4A2A">
+      <div class="goal-input-wrap">
+        <input type="number" class="goal-input" id="goalInput" placeholder="Daily goal" min="1" max="300">
+        <button class="goal-set-btn" onclick="setGoal(parseInt(document.getElementById('goalInput').value)||0)">Set goal</button>
+      </div>
+    </div>`);
+  }
+
+  el.innerHTML = parts.join('');
+}
+
+function updateKhatmProgress() { updateReadingStatus(); }
 function toggleKhatmSurah(no, btn) {
   if (khatmSet.has(no)) khatmSet.delete(no); else khatmSet.add(no);
   saveKhatmSet();
@@ -584,8 +649,12 @@ function toggleKhatmSurah(no, btn) {
 loadKhatm();
 initContinueReading();
 initVOTD();
-updateKhatmProgress();
+updateReadingStatus();
 renderSurahs(SURAHS);
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
 </script>
 </body>
 </html>

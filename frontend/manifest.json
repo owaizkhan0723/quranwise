@@ -1,0 +1,13 @@
+{
+  "name": "QuranWise — Al-Quran Al-Kareem",
+  "short_name": "QuranWise",
+  "description": "Read, listen and understand the Holy Quran — translation, transliteration & audio",
+  "start_url": "/quran.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0D0906",
+  "theme_color": "#D4A853",
+  "orientation": "portrait-primary",
+  "lang": "en",
+  "categories": ["education", "lifestyle"]
+}
