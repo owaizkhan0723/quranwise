@@ -107,6 +107,11 @@ body.audio-active .surah-main{padding-bottom:120px;}
 .audio-bar-close{font-size:16px;color:#5A4A2A;cursor:pointer;padding:4px 8px;}
 .audio-bar-close:hover{color:#D4A853;}
 .reciter-select{background:rgba(20,12,4,0.6);border:1px solid rgba(212,168,83,0.2);border-radius:12px;color:#C4B48A;font-size:11.5px;padding:5px 10px;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;}
+.ayah-search-input{background:rgba(20,12,4,0.6);border:1px solid rgba(212,168,83,0.2);border-radius:12px;color:#C4B48A;font-size:11.5px;padding:5px 12px;font-family:'Plus Jakarta Sans',sans-serif;outline:none;width:160px;transition:border-color .2s;}
+.ayah-search-input::placeholder{color:#5A4A2A;}
+.ayah-search-input:focus{border-color:rgba(212,168,83,0.5);}
+.ayah-card.hidden{display:none;}
+.search-no-result{text-align:center;color:#6B5A3A;padding:40px 20px;font-size:14px;}
 
 /* Mobile sidebar overlay toggle */
 .sidebar-toggle{display:none;position:fixed;bottom:90px;right:16px;z-index:101;width:42px;height:42px;background:rgba(20,12,4,0.9);border:1px solid rgba(212,168,83,0.3);border-radius:50%;align-items:center;justify-content:center;cursor:pointer;font-size:16px;color:#D4A853;}
@@ -153,6 +158,7 @@ body.audio-active .surah-main{padding-bottom:120px;}
   .audio-ctrl-btn{width:30px;height:30px;font-size:12px;}
   .audio-ctrl-btn.main{width:36px;height:36px;font-size:15px;}
   .reciter-select{display:none;}
+  .ayah-search-input{width:110px;}
   /* P1 #11: show surah name on mobile nav */
   .mob-surah-name{display:block !important;}
   /* P1 #15: controls bar scrollable on mobile */
@@ -271,7 +277,7 @@ const RECITERS = {
   'Husary':     { label: 'Mahmoud Al-Husary', path: 'Husary_128kbps' },
   'AbdulBasit': { label: 'Abdul Basit',       path: 'Abdul_Basit_Murattal_192kbps' }
 };
-let currentReciter = 'Alafasy';
+let currentReciter = localStorage.getItem('qw_reciter') || 'Alafasy';
 let currentPlayingAyah = 0;
 let audioReady = false;
 
@@ -347,6 +353,7 @@ function setPlayBtn(icon) { document.getElementById('audioPlayBtn').textContent 
 
 function changeReciter(val) {
   currentReciter = val;
+  localStorage.setItem('qw_reciter', val);
   document.getElementById('audioReciterLabel').textContent = RECITERS[val].label;
   if (currentPlayingAyah) playAyah(currentPlayingAyah);
 }
@@ -450,11 +457,13 @@ function renderSurah(surah, ayahs) {
       <button class="ctrl-btn" onclick="adjustFont(-2)">A−</button>
       <button class="ctrl-btn" onclick="adjustFont(2)">A+</button>
       <div class="ctrl-sep"></div>
-      <select class="reciter-select" onchange="changeReciter(this.value)">
+      <select class="reciter-select" id="reciterSelect" onchange="changeReciter(this.value)">
         <option value="Alafasy">Mishary Alafasy</option>
         <option value="Husary">Mahmoud Al-Husary</option>
         <option value="AbdulBasit">Abdul Basit</option>
       </select>
+      <div class="ctrl-sep"></div>
+      <input type="search" id="ayahSearch" class="ayah-search-input" placeholder="Search translation..." oninput="searchAyahs(this.value)">
     </div>
     ${parts.join('')}
     <div class="surah-nav-footer">
@@ -470,9 +479,38 @@ function toggle(type, btn) {
 }
 
 function adjustFont(delta) {
-  document.querySelectorAll('.ayah-arabic').forEach(el => {
-    el.style.fontSize = Math.max(18, Math.min(40, (parseInt(getComputedStyle(el).fontSize)||26) + delta)) + 'px';
+  const saved = parseInt(localStorage.getItem('qw_font_size') || '26');
+  const next = Math.max(18, Math.min(40, saved + delta));
+  localStorage.setItem('qw_font_size', next);
+  document.querySelectorAll('.ayah-arabic').forEach(el => { el.style.fontSize = next + 'px'; });
+}
+
+function applyFontSize() {
+  const size = localStorage.getItem('qw_font_size');
+  if (size) document.querySelectorAll('.ayah-arabic').forEach(el => { el.style.fontSize = size + 'px'; });
+}
+
+function searchAyahs(q) {
+  const term = q.trim().toLowerCase();
+  const cards = document.querySelectorAll('.ayah-card');
+  let shown = 0;
+  cards.forEach(c => {
+    const trans = c.querySelector('.ayah-translation')?.textContent.toLowerCase() || '';
+    const translit = c.querySelector('.ayah-transliteration')?.textContent.toLowerCase() || '';
+    const match = !term || trans.includes(term) || translit.includes(term);
+    c.classList.toggle('hidden', !match);
+    if (match) shown++;
   });
+  // show/hide no-result message
+  let nr = document.getElementById('searchNoResult');
+  if (!nr) {
+    nr = document.createElement('div');
+    nr.id = 'searchNoResult';
+    nr.className = 'search-no-result';
+    nr.textContent = 'No ayahs match your search.';
+    document.getElementById('surahMain').appendChild(nr);
+  }
+  nr.style.display = (term && shown === 0) ? 'block' : 'none';
 }
 
 function copyAyah(no) {
@@ -662,6 +700,9 @@ async function init() {
   if (surahsData.surahs) renderSidebar(surahsData.surahs);
   if (surahData.surah) {
     renderSurah(surahData.surah, surahData.ayahs || []);
+    applyFontSize();
+    const sel = document.getElementById('reciterSelect');
+    if (sel) sel.value = currentReciter;
     const target = ayahParam || parseInt(localStorage.getItem(`qw_scroll_${surahNo}`) || '0');
     if (ayahParam) {
       scrollToAyah(ayahParam, true);
