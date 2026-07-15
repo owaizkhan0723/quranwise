@@ -153,7 +153,33 @@ body.audio-active .surah-main{padding-bottom:120px;}
   .audio-ctrl-btn{width:30px;height:30px;font-size:12px;}
   .audio-ctrl-btn.main{width:36px;height:36px;font-size:15px;}
   .reciter-select{display:none;}
+  /* P1 #11: show surah name on mobile nav */
+  .mob-surah-name{display:block !important;}
+  /* P1 #15: controls bar scrollable on mobile */
+  .controls-bar{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .controls-bar::-webkit-scrollbar{display:none;}
 }
+/* P1 #11: mobile surah name (hidden on desktop) */
+.mob-surah-name{display:none;font-size:13px;font-weight:600;color:#E8D9BC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px;}
+/* P1 #5: touch targets */
+.ayah-actions{min-height:48px;padding:10px 28px !important;}
+.ayah-action-btn{min-height:36px;padding:7px 13px !important;font-size:12px !important;}
+/* P1 #7: Sajda marker */
+.sajda-marker{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:#C4A040;background:rgba(212,168,83,0.1);border:1px solid rgba(212,168,83,0.22);border-radius:6px;padding:2px 9px;margin-top:8px;font-family:'Plus Jakarta Sans',sans-serif;}
+/* P1 #6: Inline Juz divider within surah */
+.inline-juz{display:flex;align-items:center;gap:12px;padding:18px 0 8px;margin-bottom:4px;}
+.inline-juz::before,.inline-juz::after{content:'';flex:1;height:1px;background:rgba(212,168,83,0.22);}
+.inline-juz-inner{display:flex;align-items:center;gap:7px;white-space:nowrap;}
+.inline-juz-ar{font-family:'Amiri',serif;font-size:15px;color:#D4A853;}
+.inline-juz-en{font-size:10.5px;color:#6B5A3A;font-family:'Plus Jakarta Sans',sans-serif;}
+/* P1 #9: Jump popup */
+.nav-jump-wrap{position:relative;}
+.jump-popup{position:absolute;top:calc(100% + 8px);right:0;background:rgba(8,4,0,0.97);border:1px solid rgba(212,168,83,0.3);border-radius:10px;padding:8px 10px;display:flex;gap:6px;align-items:center;backdrop-filter:blur(14px);z-index:500;min-width:170px;}
+.jump-popup input{width:64px;background:transparent;border:1px solid rgba(212,168,83,0.2);border-radius:6px;color:#E8D9BC;font-size:13px;padding:5px 8px;outline:none;font-family:'Plus Jakarta Sans',sans-serif;text-align:center;}
+.jump-popup input::placeholder{color:#5A4A2A;}
+.jump-go{padding:5px 12px;border-radius:6px;background:rgba(155,110,58,0.3);border:1px solid rgba(212,168,83,0.3);color:#F5D06A;font-size:12px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap;}
+.jump-go:hover{background:rgba(155,110,58,0.5);}
+.jump-total{font-size:11px;color:#5A4A2A;white-space:nowrap;}
 </style>
 </head>
 <body>
@@ -166,10 +192,17 @@ body.audio-active .surah-main{padding-bottom:120px;}
   <div class="nav-center">
     <div class="nav-breadcrumb"><a href="quran.html">القرآن</a> / <span style="color:#F5D06A" id="bc-surah">Al-Fatiha</span></div>
   </div>
+  <span class="mob-surah-name" id="mobSurahName"></span>
   <div class="nav-right">
     <button class="nav-btn" onclick="toggleAudio()" id="audioBtn">🎧 Listen</button>
-    <button class="nav-btn" onclick="toggleJump()">↕ Jump</button>
-    <div class="nav-btn">⭐ 240 نور</div>
+    <div class="nav-jump-wrap">
+      <button class="nav-btn" onclick="toggleJumpUI()">↕ Jump</button>
+      <div class="jump-popup" id="jumpPopup" style="display:none">
+        <input type="number" id="jumpInput" placeholder="Ayah #" min="1" onkeydown="if(event.key==='Enter')doJump()">
+        <span class="jump-total" id="jumpTotal"></span>
+        <button class="jump-go" onclick="doJump()">Go</button>
+      </div>
+    </div>
   </div>
 </nav>
 
@@ -319,7 +352,16 @@ function changeReciter(val) {
 }
 
 // Nav "Listen" plays from ayah 1
-function toggleAudio() { playAyah(currentAyahs[0]?.ayah_number || 1); }
+function toggleAudio() {
+  const cards = document.querySelectorAll('.ayah-card');
+  let firstVisible = null;
+  for (const c of cards) {
+    const r = c.getBoundingClientRect();
+    if (r.top >= 0 && r.top < window.innerHeight) { firstVisible = c; break; }
+  }
+  const no = firstVisible ? parseInt(firstVisible.dataset.no) : (currentAyahs[0]?.ayah_number || 1);
+  playAyah(no);
+}
 
 // Wire up audio element events
 document.getElementById('audioEl').addEventListener('canplay', () => { audioReady = true; });
@@ -335,22 +377,43 @@ function renderSidebar(surahs) {
       <div class="ssi-no">${s.id}</div>
       <div class="ssi-names"><span class="ssi-ar">${s.name_arabic}</span><span class="ssi-en">${s.name_english}</span></div>
     </a>`).join('');
+  // P1 #13: scroll active surah into view
+  const active = document.querySelector('.sidebar-surah-item.active');
+  if (active) active.scrollIntoView({block:'center', behavior:'instant'});
 }
 
 function renderSurah(surah, ayahs) {
   currentAyahs = ayahs;
   document.getElementById('bc-surah').textContent = surah.name_english;
   document.title = `QuranWise — ${surah.name_english}`;
+  // P1 #11: mobile surah name
+  const mn = document.getElementById('mobSurahName');
+  if (mn) mn.textContent = surah.name_english;
+  // P1 #9: populate jump total
+  const jt = document.getElementById('jumpTotal');
+  if (jt) jt.textContent = `/ ${surah.ayah_count}`;
   const prevNo = surahNo > 1 ? surahNo - 1 : null;
   const nextNo = surahNo < 114 ? surahNo + 1 : null;
 
-  const ayahCards = ayahs.map(a => {
+  // P1 #6 & #7: Juz boundaries and Sajda ayahs for this surah
+  const juzMarkers = (JUZ_BOUNDS[surahNo] || []).reduce((m, x) => { m[x.ayah] = x.juz; return m; }, {});
+  const sajdaSet = new Set(SAJDA_AYAHS[surahNo] || []);
+
+  // Build ayah cards with inline Juz dividers
+  const parts = [];
+  ayahs.forEach(a => {
+    if (juzMarkers[a.ayah_number]) {
+      const j = juzMarkers[a.ayah_number];
+      parts.push(`<div class="inline-juz"><div class="inline-juz-inner"><span class="inline-juz-ar">الجزء ${j}</span><span class="inline-juz-en">Juz ${j} begins</span></div></div>`);
+    }
     const bmKey = `${surahNo}:${a.ayah_number}`;
     const isBm = bookmarks.has(bmKey);
-    return `
+    const isSajda = sajdaSet.has(a.ayah_number);
+    parts.push(`
     <div class="ayah-card" id="ayah-${a.ayah_number}">
       <div class="ayah-arabic-wrap">
         <div class="ayah-arabic">${a.arabic} <span class="ayah-num-badge">${a.ayah_number}</span></div>
+        ${isSajda ? '<div class="sajda-marker">۩ Sajda — Prostration required</div>' : ''}
       </div>
       <div class="ayah-body">
         <div class="ayah-transliteration" id="translit-${a.ayah_number}" ${showTranslit?'':'style="display:none"'}>${a.transliteration||''}</div>
@@ -359,11 +422,12 @@ function renderSurah(surah, ayahs) {
       <div class="ayah-actions">
         <button class="ayah-action-btn play-btn" data-ayah="${a.ayah_number}" onclick="playAyah(${a.ayah_number})">▶ Play</button>
         <button class="ayah-action-btn ${isBm?'bookmarked':''}" onclick="toggleBookmark(${a.ayah_number},this)">${isBm?'✅ Saved':'🔖 Bookmark'}</button>
-        <button class="ayah-action-btn" onclick="copyAyah(${a.ayah_number})">📋 Copy</button>
-        <button class="ayah-action-btn" onclick="askNoor(${a.ayah_number})">✨ Ask NoorAI</button>
+        <button class="ayah-action-btn" onclick="copyAyah(${a.ayah_number})">Copy</button>
+        <button class="ayah-action-btn" onclick="shareAyah(${a.ayah_number})">Share</button>
+        <button class="ayah-action-btn" onclick="askNoor(${a.ayah_number})">Ask NoorAI</button>
       </div>
-    </div>`;
-  }).join('');
+    </div>`);
+  });
 
   document.getElementById('surahMain').innerHTML = `
     <div class="surah-header">
@@ -392,11 +456,11 @@ function renderSurah(surah, ayahs) {
         <option value="AbdulBasit">Abdul Basit</option>
       </select>
     </div>
-    ${ayahCards}
+    ${parts.join('')}
     <div class="surah-nav-footer">
-      ${prevNo ? `<a href="quran-surah.html?surah=${prevNo}" class="surah-nav-btn">← Previous<span class="surah-nav-btn-ar">السورة السابقة</span></a>` : '<div></div>'}
-      <div class="progress-bar"><div class="progress-fill" style="width:${(surahNo/114*100).toFixed(1)}%"></div></div>
-      ${nextNo ? `<a href="quran-surah.html?surah=${nextNo}" class="surah-nav-btn">Next →<span class="surah-nav-btn-ar">السورة التالية</span></a>` : '<div></div>'}
+      ${prevNo ? `<button onclick="navToSurah(${prevNo})" class="surah-nav-btn">← Previous<span class="surah-nav-btn-ar">السورة السابقة</span></button>` : '<div></div>'}
+      <div class="progress-bar" title="Your reading progress in this surah"><div class="progress-fill" id="ayahProgress" style="width:0%"></div></div>
+      ${nextNo ? `<button onclick="navToSurah(${nextNo})" class="surah-nav-btn">Next →<span class="surah-nav-btn-ar">السورة التالية</span></button>` : '<div></div>'}
     </div>`;
 }
 
@@ -413,7 +477,9 @@ function adjustFont(delta) {
 
 function copyAyah(no) {
   const a = currentAyahs.find(a => a.ayah_number == no);
-  if (a) navigator.clipboard?.writeText(`${a.arabic}\n${a.english}\n— Quran ${surahNo}:${no}`);
+  if (a) navigator.clipboard?.writeText(`${a.arabic}\n${a.english}\n— Quran ${surahNo}:${no}`)
+    .then(() => showToast('Ayah copied'))
+    .catch(() => showToast('Copy failed'));
 }
 
 function askNoor(no) { location.href = `chat.html?q=Explain+Quran+${surahNo}:${no}`; }
@@ -438,7 +504,10 @@ function setupReadingTracker(surah) {
         const r = card.getBoundingClientRect();
         if (r.bottom > navH && r.top < window.innerHeight * 0.65) {
           const n = parseInt(card.id.replace('ayah-', ''));
-          if (n) saveLastRead(surah.name_english, surah.name_arabic, n);
+          if (n) {
+            saveLastRead(surah.name_english, surah.name_arabic, n);
+            updateProgress(n); // P1 #10
+          }
           break;
         }
       }
@@ -458,10 +527,122 @@ function scrollToAyah(no, highlight) {
   }, 200);
 }
 
-function toggleJump() {
-  const no = prompt('Jump to Ayah number:');
-  if (no) document.getElementById(`ayah-${no}`)?.scrollIntoView({behavior:'smooth', block:'center'});
+// ── P1 #6: Juz boundaries within surahs ──────────────────────
+const JUZ_BOUNDS = {
+  2:  [{juz:2,ayah:142},{juz:3,ayah:253}],
+  3:  [{juz:4,ayah:93}],
+  4:  [{juz:5,ayah:24},{juz:6,ayah:148}],
+  5:  [{juz:7,ayah:82}],
+  6:  [{juz:8,ayah:111}],
+  7:  [{juz:9,ayah:88}],
+  8:  [{juz:10,ayah:41}],
+  9:  [{juz:11,ayah:93}],
+  11: [{juz:12,ayah:6}],
+  12: [{juz:13,ayah:53}],
+  18: [{juz:16,ayah:75}],
+  25: [{juz:19,ayah:21}],
+  27: [{juz:20,ayah:56}],
+  29: [{juz:21,ayah:46}],
+  33: [{juz:22,ayah:31}],
+  36: [{juz:23,ayah:28}],
+  39: [{juz:24,ayah:32}],
+  41: [{juz:25,ayah:47}],
+  51: [{juz:27,ayah:31}],
+};
+
+// ── P1 #7: Sajda tilawa ayahs ────────────────────────────────
+const SAJDA_AYAHS = {
+  7:[206], 13:[15], 16:[50], 17:[109], 19:[58],
+  22:[18,77], 25:[60], 27:[26], 32:[15], 38:[24],
+  41:[38], 53:[62], 84:[21], 96:[19],
+};
+
+// ── P1 #10: Progress bar update ───────────────────────────────
+function updateProgress(n) {
+  const fill = document.getElementById('ayahProgress');
+  if (!fill || !currentAyahs.length) return;
+  const total = currentAyahs[currentAyahs.length - 1].ayah_number;
+  fill.style.width = Math.min(100, (n / total * 100)).toFixed(1) + '%';
 }
+
+// ── P1 #12: Share ayah ────────────────────────────────────────
+function shareAyah(no) {
+  const a = currentAyahs.find(x => x.ayah_number == no);
+  if (!a) return;
+  const url = `${location.origin}${location.pathname}?surah=${surahNo}&ayah=${no}`;
+  const text = `${a.arabic}\n\n${a.english}\n\n— Quran ${surahNo}:${no}`;
+  if (navigator.share) {
+    navigator.share({title: `Quran ${surahNo}:${no}`, text, url}).catch(() => {});
+  } else {
+    navigator.clipboard?.writeText(url)
+      .then(() => showToast('Link copied to clipboard'))
+      .catch(() => showToast('Copy the URL from your address bar'));
+  }
+}
+
+// ── General toast ─────────────────────────────────────────────
+function showToast(msg) {
+  let t = document.getElementById('qw-toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'qw-toast';
+    t.style.cssText = 'position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:rgba(16,8,2,0.96);color:#F0DFA8;padding:10px 22px;border-radius:22px;font-size:13px;font-family:Plus Jakarta Sans,sans-serif;border:1px solid rgba(212,168,83,0.3);z-index:9999;pointer-events:none;transition:opacity .3s;white-space:nowrap;backdrop-filter:blur(10px);';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = '1';
+  clearTimeout(t._to);
+  t._to = setTimeout(() => { t.style.opacity = '0'; }, 2500);
+}
+
+// ── P1 #14: Audio cross-surah persistence ────────────────────
+function saveAudioState() {
+  if (currentPlayingAyah) {
+    try {
+      sessionStorage.setItem('qw_audio_resume', JSON.stringify(
+        {surahNo, ayahNo: currentPlayingAyah, reciter: currentReciter}
+      ));
+    } catch(e) {}
+  }
+}
+
+function navToSurah(no) {
+  saveAudioState();
+  location.href = `quran-surah.html?surah=${no}`;
+}
+
+// ── P1 #9: Inline jump UI ────────────────────────────────────
+function toggleJumpUI() {
+  const p = document.getElementById('jumpPopup');
+  const open = p.style.display === 'none' || p.style.display === '';
+  p.style.display = open ? 'flex' : 'none';
+  if (open) setTimeout(() => document.getElementById('jumpInput')?.focus(), 50);
+}
+
+function doJump() {
+  const no = document.getElementById('jumpInput')?.value;
+  if (no) {
+    const el = document.getElementById(`ayah-${no}`);
+    if (el) {
+      el.scrollIntoView({behavior:'smooth', block:'center'});
+    } else {
+      showToast(`Ayah ${no} not found in this surah`);
+    }
+    document.getElementById('jumpPopup').style.display = 'none';
+    document.getElementById('jumpInput').value = '';
+  }
+}
+
+// Close jump popup on outside click
+document.addEventListener('click', e => {
+  const wrap = document.querySelector('.nav-jump-wrap');
+  if (wrap && !wrap.contains(e.target)) {
+    const p = document.getElementById('jumpPopup');
+    if (p) p.style.display = 'none';
+  }
+});
+
+function toggleJump() { toggleJumpUI(); } // backward compat
 
 function toggleSidebar() {
   const s = document.querySelector('.surah-sidebar');
@@ -481,16 +662,23 @@ async function init() {
   if (surahsData.surahs) renderSidebar(surahsData.surahs);
   if (surahData.surah) {
     renderSurah(surahData.surah, surahData.ayahs || []);
-    // P0 #4: deep-link to specific ayah (from bookmark or ?ayah= param)
+    const target = ayahParam || parseInt(localStorage.getItem(`qw_scroll_${surahNo}`) || '0');
     if (ayahParam) {
       scrollToAyah(ayahParam, true);
-    } else {
-      // P0 #2: restore last scroll position for this surah
-      const saved = parseInt(localStorage.getItem(`qw_scroll_${surahNo}`) || '0');
-      if (saved > 1) scrollToAyah(saved, false);
+    } else if (target > 1) {
+      scrollToAyah(target, false);
     }
-    // P0 #2: start tracking reading position
+    updateProgress(target || 1);
     setupReadingTracker(surahData.surah);
+    // restore audio state from nav
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('qw_audio_resume') || 'null');
+      if (saved && saved.surahNo === surahNo) {
+        sessionStorage.removeItem('qw_audio_resume');
+        if (saved.reciter) currentReciter = saved.reciter;
+        playAyah(saved.ayahNo || 1);
+      }
+    } catch(e) {}
   }
 }
 
