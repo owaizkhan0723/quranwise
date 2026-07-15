@@ -165,6 +165,61 @@ body.audio-active .surah-main{padding-bottom:120px;}
   .controls-bar{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
   .controls-bar::-webkit-scrollbar{display:none;}
 }
+
+/* ── Light reading mode ───────────────────────────────────── */
+body.light{background:#F9F4EB;}
+body.light nav{background:rgba(249,244,235,0.92);border-bottom-color:rgba(155,110,58,0.2);}
+body.light .nav-logo-text{color:#6B3A1A;}
+body.light .nav-logo-sub{color:#9B7A4A;}
+body.light .nav-breadcrumb{color:#7A5A2A;}
+body.light .nav-btn{background:rgba(249,244,235,0.9);border-color:rgba(155,110,58,0.25);color:#5A3A12;}
+body.light .nav-btn:hover{border-color:rgba(155,110,58,0.5);color:#3A1A00;}
+body.light .surah-sidebar{background:#F0E8D5;border-right-color:rgba(155,110,58,0.18);}
+body.light .sidebar-title{color:#9B6E3A;border-bottom-color:rgba(155,110,58,0.15);}
+body.light .sidebar-item{color:#3A2A12;}
+body.light .sidebar-item.active,.sidebar-item:hover{background:rgba(155,110,58,0.12);}
+body.light .ssi-no{background:rgba(155,110,58,0.12);color:#9B6E3A;}
+body.light .ssi-ar{color:#1A0D00;}
+body.light .ssi-en{color:#7A5A2A;}
+body.light .surah-main{background:#F9F4EB;}
+body.light .surah-header-no{color:#9B7A4A;}
+body.light .surah-header-ar{color:#6B3A1A;}
+body.light .surah-header-en{color:#1A0D00;}
+body.light .surah-header-meaning{color:#7A5A2A;}
+body.light .surah-meta-chip{background:rgba(155,110,58,0.1);border-color:rgba(155,110,58,0.25);color:#6B3A1A;}
+body.light .bismillah{background:rgba(155,110,58,0.07);border-color:rgba(155,110,58,0.18);color:#6B3A1A;}
+body.light .controls-bar{background:rgba(240,232,213,0.9);border-color:rgba(155,110,58,0.15);}
+body.light .ctrl-btn{background:#FFF;color:#3A2A12;border-color:rgba(155,110,58,0.22);}
+body.light .ctrl-btn.on{background:rgba(155,110,58,0.14);color:#5A3010;}
+body.light .ctrl-label{color:#9B7A4A;}
+body.light .ctrl-sep{background:rgba(155,110,58,0.18);}
+body.light .trans-select,.body.light .reciter-select,.body.light .ayah-search-input{background:#FFF;border-color:rgba(155,110,58,0.22);color:#3A2A12;}
+body.light .ayah-card{background:#FFF;border-color:rgba(155,110,58,0.14);}
+body.light .ayah-card:hover{border-color:rgba(155,110,58,0.35);background:#FFFAF3;}
+body.light .ayah-num-badge{background:rgba(155,110,58,0.1);border-color:rgba(155,110,58,0.2);color:#9B6E3A;}
+body.light .ayah-arabic{color:#1A0800;}
+body.light .ayah-transliteration{color:#7A5A2A;border-top-color:rgba(155,110,58,0.1);}
+body.light .ayah-translation{color:#2A1A08;}
+body.light .ayah-action-btn{color:#9B7A4A;}
+body.light .ayah-action-btn:hover{background:rgba(155,110,58,0.1);color:#5A3010;}
+body.light .sajda-marker{background:rgba(212,168,83,0.15);color:#6B3A1A;}
+body.light .inline-juz{background:rgba(155,110,58,0.08);border-color:rgba(155,110,58,0.18);}
+body.light .inline-juz-ar{color:#6B3A1A;}
+body.light .inline-juz-en{color:#9B7A4A;}
+body.light .surah-nav-footer{background:rgba(240,232,213,0.9);border-top-color:rgba(155,110,58,0.15);}
+body.light .surah-nav-btn{background:#FFF;border-color:rgba(155,110,58,0.2);color:#3A2A12;}
+body.light .surah-nav-btn-ar{color:#9B6E3A;}
+body.light .progress-bar{background:rgba(155,110,58,0.12);}
+body.light .progress-fill{background:linear-gradient(90deg,#9B6E3A,#D4A853);}
+body.light .audio-bar{background:rgba(240,228,205,0.97);border-top-color:rgba(155,110,58,0.2);}
+body.light .audio-ctrl-btn{background:rgba(249,244,235,0.9);border-color:rgba(155,110,58,0.22);color:#9B6E3A;}
+body.light .audio-ctrl-btn.main{background:rgba(155,110,58,0.15);}
+body.light .audio-bar-surah{color:#5A3010;}
+body.light .audio-bar-reciter{color:#9B7A4A;}
+body.light .jump-popup{background:#F0E8D5;border-color:rgba(155,110,58,0.25);}
+body.light .jump-popup input{background:#FFF;border-color:rgba(155,110,58,0.22);color:#1A0D00;}
+body.light .jump-go{background:rgba(155,110,58,0.2);color:#5A3010;}
+body.light #qw-toast{background:#3A2A12;color:#F5D06A;}
 /* P1 #11: mobile surah name (hidden on desktop) */
 .mob-surah-name{display:none;font-size:13px;font-weight:600;color:#E8D9BC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px;}
 /* P1 #5: touch targets */
@@ -200,7 +255,10 @@ body.audio-active .surah-main{padding-bottom:120px;}
   </div>
   <span class="mob-surah-name" id="mobSurahName"></span>
   <div class="nav-right">
-    <button class="nav-btn" onclick="toggleAudio()" id="audioBtn">🎧 Listen</button>
+    <button class="nav-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle reading theme">
+      <svg id="themeIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="nav-btn" onclick="toggleAudio()" id="audioBtn">Listen</button>
     <div class="nav-jump-wrap">
       <button class="nav-btn" onclick="toggleJumpUI()">↕ Jump</button>
       <div class="jump-popup" id="jumpPopup" style="display:none">
@@ -681,6 +739,23 @@ document.addEventListener('click', e => {
 });
 
 function toggleJump() { toggleJumpUI(); } // backward compat
+
+function toggleTheme() {
+  const light = document.body.classList.toggle('light');
+  localStorage.setItem('qw_theme', light ? 'light' : 'dark');
+  const icon = document.getElementById('themeIcon');
+  icon.innerHTML = light
+    ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+    : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+}
+
+(function applyTheme() {
+  if (localStorage.getItem('qw_theme') === 'light') {
+    document.body.classList.add('light');
+    const icon = document.getElementById('themeIcon');
+    if (icon) icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+  }
+})();
 
 function toggleSidebar() {
   const s = document.querySelector('.surah-sidebar');

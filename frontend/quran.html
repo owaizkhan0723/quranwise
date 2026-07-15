@@ -48,6 +48,17 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
 .filter-row{display:flex;gap:8px;flex-wrap:wrap;}
 .filter-btn{padding:7px 16px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid rgba(212,168,83,0.2);background:rgba(20,12,4,0.6);color:#C4B48A;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;}
 .filter-btn:hover,.filter-btn.active{background:rgba(155,110,58,0.2);border-color:rgba(212,168,83,0.5);color:#F5D06A;}
+.juz-select{background:rgba(20,12,4,0.6);border:1px solid rgba(212,168,83,0.2);border-radius:20px;color:#C4B48A;font-size:12px;font-weight:500;padding:7px 14px;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:all .2s;-webkit-appearance:none;appearance:none;}
+.juz-select:focus{outline:none;border-color:rgba(212,168,83,0.5);color:#F5D06A;}
+.juz-select.has-value{background:rgba(155,110,58,0.2);border-color:rgba(212,168,83,0.5);color:#F5D06A;}
+.votd-card{margin:0 40px 20px;padding:20px 24px;background:rgba(30,18,4,0.72);border:1px solid rgba(212,168,83,0.25);border-radius:16px;backdrop-filter:blur(8px);}
+.votd-eyebrow{font-size:10px;color:#6B5A3A;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.votd-eyebrow::before,.votd-eyebrow::after{content:'';flex:1;height:1px;background:rgba(212,168,83,0.12);}
+.votd-arabic{font-family:'Amiri',serif;font-size:24px;color:#F5D06A;line-height:1.9;text-align:right;direction:rtl;margin-bottom:10px;}
+.votd-english{font-size:13px;color:#C4B48A;line-height:1.75;font-style:italic;margin-bottom:10px;}
+.votd-ref{font-size:11px;color:#6B5A3A;}
+.votd-ref a{color:#D4A853;text-decoration:none;font-weight:500;}
+.votd-ref a:hover{color:#F5D06A;}
 
 /* Stats bar */
 .stats-bar{display:flex;gap:24px;justify-content:center;padding:0 40px 28px;}
@@ -127,8 +138,11 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
   .filter-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
   .filter-row::-webkit-scrollbar{display:none;}
   .filter-btn{flex-shrink:0;}
+  .juz-select{flex-shrink:0;}
   .surah-grid{grid-template-columns:1fr;padding:0 16px 60px;gap:8px;}
   .fab{bottom:16px;right:16px;width:46px;height:46px;}
+  .votd-card{margin:0 16px 16px;padding:16px 18px;}
+  .votd-arabic{font-size:20px;}
 }
 </style>
 </head>
@@ -169,6 +183,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
     <div class="stat-item"><div class="stat-num">28</div><span class="stat-ar">مدنية</span><div class="stat-en">Madinah</div></div>
   </div>
 
+  <div class="votd-card" id="votdCard"></div>
   <div id="continueReadingBar" class="continue-reading" style="display:none"></div>
 
   <div class="controls">
@@ -180,7 +195,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
       <button class="filter-btn active" onclick="setFilter('all',this)">All — الكل</button>
       <button class="filter-btn" onclick="setFilter('makkah',this)">Makkah — مكية</button>
       <button class="filter-btn" onclick="setFilter('madinah',this)">Madinah — مدنية</button>
-      <button class="filter-btn" onclick="setFilter('juz1',this)">Juz 1 — الجزء الأول</button>
+      <select class="juz-select" id="juzSelect" onchange="setJuzFilter(this.value)">
+        <option value="">Juz — الجزء</option>
+        <option value="1">Juz 1</option><option value="2">Juz 2</option><option value="3">Juz 3</option><option value="4">Juz 4</option><option value="5">Juz 5</option><option value="6">Juz 6</option><option value="7">Juz 7</option><option value="8">Juz 8</option><option value="9">Juz 9</option><option value="10">Juz 10</option><option value="11">Juz 11</option><option value="12">Juz 12</option><option value="13">Juz 13</option><option value="14">Juz 14</option><option value="15">Juz 15</option><option value="16">Juz 16</option><option value="17">Juz 17</option><option value="18">Juz 18</option><option value="19">Juz 19</option><option value="20">Juz 20</option><option value="21">Juz 21</option><option value="22">Juz 22</option><option value="23">Juz 23</option><option value="24">Juz 24</option><option value="25">Juz 25</option><option value="26">Juz 26</option><option value="27">Juz 27</option><option value="28">Juz 28</option><option value="29">Juz 29</option><option value="30">Juz 30</option>
+      </select>
       <button class="filter-btn" onclick="setFilter('short',this)">Short Surahs — قصار السور</button>
       <button class="filter-btn" id="bmTabBtn" onclick="showBookmarks()">Bookmarks</button>
     </div>
@@ -368,11 +386,13 @@ function filterSurahs() {
   let list = SURAHS;
   if (currentFilter === 'makkah') list = list.filter(s => s.place === 'makkah');
   else if (currentFilter === 'madinah') list = list.filter(s => s.place === 'madinah');
-  else if (currentFilter === 'juz1') list = list.filter(s => s.juz === 1);
   else if (currentFilter === 'short') list = list.filter(s => s.ayahs <= 20);
+  else if (currentFilter === 'juz' && currentJuz) list = list.filter(s => s.juz === currentJuz);
   if (q) list = list.filter(s => s.ar.includes(q) || s.en.toLowerCase().includes(q) || s.meaning.toLowerCase().includes(q));
   renderSurahs(list);
 }
+
+let currentJuz = 0;
 
 function setFilter(f, btn) {
   if (currentFilter === 'bookmarks') {
@@ -380,8 +400,27 @@ function setFilter(f, btn) {
     document.getElementById('bmPanel').style.display = 'none';
   }
   currentFilter = f;
+  currentJuz = 0;
+  const juzSel = document.getElementById('juzSelect');
+  if (juzSel) { juzSel.value = ''; juzSel.classList.remove('has-value'); }
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
+  filterSurahs();
+}
+
+function setJuzFilter(val) {
+  if (currentFilter === 'bookmarks') {
+    document.getElementById('surahGrid').style.display = '';
+    document.getElementById('bmPanel').style.display = 'none';
+  }
+  currentJuz = val ? parseInt(val) : 0;
+  currentFilter = currentJuz ? 'juz' : 'all';
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  const juzSel = document.getElementById('juzSelect');
+  if (juzSel) juzSel.classList.toggle('has-value', !!currentJuz);
+  if (!currentJuz) {
+    document.querySelector('.filter-btn').classList.add('active');
+  }
   filterSurahs();
 }
 
@@ -464,7 +503,53 @@ function renderBookmarksPanel() {
   panel.innerHTML = html;
 }
 
+// ── Verse of the Day ─────────────────────────────────────────
+const VOTD_AYAHS = [
+  {s:2,a:255,ar:"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",en:"Allah — there is no deity except Him, the Ever-Living, the Sustainer of existence.",ref:"Al-Baqarah 2:255 — Ayat al-Kursi"},
+  {s:1,a:1,ar:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",en:"In the name of Allah, the Entirely Merciful, the Especially Merciful.",ref:"Al-Fatiha 1:1"},
+  {s:94,a:5,ar:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",en:"For indeed, with hardship will be ease.",ref:"Ash-Sharh 94:5"},
+  {s:3,a:185,ar:"كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ",en:"Every soul will taste death.",ref:"Ali 'Imran 3:185"},
+  {s:2,a:286,ar:"لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",en:"Allah does not burden a soul beyond that it can bear.",ref:"Al-Baqarah 2:286"},
+  {s:65,a:3,ar:"وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ",en:"And whoever relies upon Allah — then He is sufficient for him.",ref:"At-Talaq 65:3"},
+  {s:39,a:53,ar:"إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا",en:"Indeed, Allah forgives all sins.",ref:"Az-Zumar 39:53"},
+  {s:13,a:28,ar:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",en:"Verily, in the remembrance of Allah do hearts find rest.",ref:"Ar-Ra'd 13:28"},
+  {s:55,a:13,ar:"فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ",en:"So which of the favours of your Lord would you deny?",ref:"Ar-Rahman 55:13"},
+  {s:112,a:1,ar:"قُلْ هُوَ اللَّهُ أَحَدٌ",en:"Say: He is Allah, the One.",ref:"Al-Ikhlas 112:1"},
+  {s:17,a:44,ar:"وَإِن مِّن شَيْءٍ إِلَّا يُسَبِّحُ بِحَمْدِهِ",en:"And there is not a thing except that it exalts Allah by His praise.",ref:"Al-Isra 17:44"},
+  {s:9,a:51,ar:"قُل لَّن يُصِيبَنَا إِلَّا مَا كَتَبَ اللَّهُ لَنَا",en:"Say: Nothing will befall us except what Allah has decreed for us.",ref:"At-Tawbah 9:51"},
+  {s:24,a:35,ar:"اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ",en:"Allah is the Light of the heavens and the earth.",ref:"An-Nur 24:35"},
+  {s:57,a:3,ar:"هُوَ الْأَوَّلُ وَالْآخِرُ وَالظَّاهِرُ وَالْبَاطِنُ",en:"He is the First and the Last, the Ascendant and the Intimate.",ref:"Al-Hadid 57:3"},
+  {s:2,a:152,ar:"فَاذْكُرُونِي أَذْكُرْكُمْ",en:"So remember Me; I will remember you.",ref:"Al-Baqarah 2:152"},
+  {s:40,a:60,ar:"ادْعُونِي أَسْتَجِبْ لَكُمْ",en:"Call upon Me; I will respond to you.",ref:"Ghafir 40:60"},
+  {s:29,a:45,ar:"إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ",en:"Indeed, prayer prohibits immorality and wrongdoing.",ref:"Al-'Ankabut 29:45"},
+  {s:4,a:36,ar:"وَاعْبُدُوا اللَّهَ وَلَا تُشْرِكُوا بِهِ شَيْئًا",en:"Worship Allah and associate nothing with Him.",ref:"An-Nisa 4:36"},
+  {s:31,a:34,ar:"إِنَّ اللَّهَ عِندَهُ عِلْمُ السَّاعَةِ",en:"Indeed, Allah alone has knowledge of the Hour.",ref:"Luqman 31:34"},
+  {s:50,a:16,ar:"وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ الْوَرِيدِ",en:"And We are closer to him than his jugular vein.",ref:"Qaf 50:16"},
+  {s:16,a:97,ar:"مَنْ عَمِلَ صَالِحًا مِّن ذَكَرٍ أَوْ أُنثَىٰ وَهُوَ مُؤْمِنٌ فَلَنُحْيِيَنَّهُ حَيَاةً طَيِّبَةً",en:"Whoever does righteousness, male or female, while being a believer — We will give them a good life.",ref:"An-Nahl 16:97"},
+  {s:6,a:162,ar:"قُلْ إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ",en:"Say: Indeed, my prayer, my rites, my living and my dying are for Allah.",ref:"Al-An'am 6:162"},
+  {s:3,a:139,ar:"وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنتُمُ الْأَعْلَوْنَ",en:"Do not weaken and do not grieve, for you will be superior if you are believers.",ref:"Ali 'Imran 3:139"},
+  {s:2,a:45,ar:"وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ",en:"Seek help through patience and prayer.",ref:"Al-Baqarah 2:45"},
+  {s:18,a:10,ar:"رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا",en:"Our Lord, grant us from Yourself mercy and prepare for us from our affair right guidance.",ref:"Al-Kahf 18:10"},
+  {s:33,a:56,ar:"إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ",en:"Indeed, Allah confers blessing upon the Prophet, and His angels do so as well.",ref:"Al-Ahzab 33:56"},
+  {s:49,a:13,ar:"إِنَّ أَكْرَمَكُمْ عِندَ اللَّهِ أَتْقَاكُمْ",en:"Indeed, the most noble of you in the sight of Allah is the most righteous of you.",ref:"Al-Hujurat 49:13"},
+  {s:67,a:2,ar:"الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا",en:"Who created death and life to test you as to which of you is best in deed.",ref:"Al-Mulk 67:2"},
+  {s:93,a:11,ar:"وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ",en:"And as for the favour of your Lord, report it.",ref:"Ad-Duha 93:11"},
+  {s:108,a:1,ar:"إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",en:"Indeed, We have granted you the abundance of good.",ref:"Al-Kawthar 108:1"},
+];
+
+function initVOTD() {
+  const d = new Date();
+  const dayOfYear = Math.floor((d - new Date(d.getFullYear(),0,0)) / 86400000);
+  const v = VOTD_AYAHS[dayOfYear % VOTD_AYAHS.length];
+  document.getElementById('votdCard').innerHTML = `
+    <div class="votd-eyebrow">Verse of the Day</div>
+    <div class="votd-arabic">${v.ar}</div>
+    <div class="votd-english">${v.en}</div>
+    <div class="votd-ref"><a href="quran-surah.html?surah=${v.s}&ayah=${v.a}">${v.ref} — Read in context</a></div>`;
+}
+
 initContinueReading();
+initVOTD();
 renderSurahs(SURAHS);
 </script>
 </body>
