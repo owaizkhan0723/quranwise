@@ -86,6 +86,9 @@ body.audio-active .surah-main{padding-bottom:120px;}
 .progress-fill{height:100%;background:linear-gradient(90deg,#9B6E3A,#F5D06A);border-radius:2px;}
 ::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:rgba(212,168,83,0.2);border-radius:4px;}
 
+/* Deep-link highlight */
+@keyframes hlFade{0%{border-color:rgba(212,168,83,0.8);box-shadow:0 0 0 3px rgba(212,168,83,0.15);}100%{border-color:rgba(212,168,83,0.12);box-shadow:none;}}
+.ayah-card.highlight{animation:hlFade 2.5s ease forwards;}
 /* Playing state */
 .ayah-card.playing{border-color:rgba(212,168,83,0.55);background:rgba(30,18,4,0.75);}
 .play-btn.playing{background:rgba(155,110,58,0.25) !important;border-color:rgba(212,168,83,0.5) !important;color:#F5D06A !important;}
@@ -205,6 +208,7 @@ body.audio-active .surah-main{padding-bottom:120px;}
 const API = '/api';
 const params = new URLSearchParams(location.search);
 const surahNo = parseInt(params.get('surah')) || 1;
+const ayahParam = parseInt(params.get('ayah')) || 0;
 let showTranslit = true, showTrans = true;
 let currentAyahs = [];
 
@@ -414,6 +418,46 @@ function copyAyah(no) {
 
 function askNoor(no) { location.href = `chat.html?q=Explain+Quran+${surahNo}:${no}`; }
 
+// ── Reading position tracking (P0) ───────────────────────────
+const LR_KEY = 'qw_last_read';
+
+function saveLastRead(surahName, surahAr, ayahNo) {
+  try {
+    localStorage.setItem(LR_KEY, JSON.stringify({surahNo, surahName, surahAr, ayahNo}));
+    localStorage.setItem(`qw_scroll_${surahNo}`, ayahNo);
+  } catch(e) {}
+}
+
+function setupReadingTracker(surah) {
+  let t;
+  window.addEventListener('scroll', () => {
+    clearTimeout(t);
+    t = setTimeout(() => {
+      const navH = 70;
+      for (const card of document.querySelectorAll('.ayah-card')) {
+        const r = card.getBoundingClientRect();
+        if (r.bottom > navH && r.top < window.innerHeight * 0.65) {
+          const n = parseInt(card.id.replace('ayah-', ''));
+          if (n) saveLastRead(surah.name_english, surah.name_arabic, n);
+          break;
+        }
+      }
+    }, 600);
+  }, {passive: true});
+}
+
+function scrollToAyah(no, highlight) {
+  const el = document.getElementById(`ayah-${no}`);
+  if (!el) return;
+  setTimeout(() => {
+    el.scrollIntoView({behavior:'smooth', block:'center'});
+    if (highlight) {
+      el.classList.add('highlight');
+      setTimeout(() => el.classList.remove('highlight'), 3000);
+    }
+  }, 200);
+}
+
 function toggleJump() {
   const no = prompt('Jump to Ayah number:');
   if (no) document.getElementById(`ayah-${no}`)?.scrollIntoView({behavior:'smooth', block:'center'});
@@ -435,7 +479,19 @@ async function init() {
   const surahsData = await surahsRes.json();
   const surahData  = await surahRes.json();
   if (surahsData.surahs) renderSidebar(surahsData.surahs);
-  if (surahData.surah)   renderSurah(surahData.surah, surahData.ayahs || []);
+  if (surahData.surah) {
+    renderSurah(surahData.surah, surahData.ayahs || []);
+    // P0 #4: deep-link to specific ayah (from bookmark or ?ayah= param)
+    if (ayahParam) {
+      scrollToAyah(ayahParam, true);
+    } else {
+      // P0 #2: restore last scroll position for this surah
+      const saved = parseInt(localStorage.getItem(`qw_scroll_${surahNo}`) || '0');
+      if (saved > 1) scrollToAyah(saved, false);
+    }
+    // P0 #2: start tracking reading position
+    setupReadingTracker(surahData.surah);
+  }
 }
 
 init().catch(() => {

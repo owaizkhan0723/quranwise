@@ -82,6 +82,36 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
 
 ::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:rgba(212,168,83,0.2);border-radius:4px;}
 
+/* P0: Continue Reading widget */
+.continue-reading{margin:0 40px 20px;padding:14px 20px;background:rgba(30,18,4,0.75);border:1px solid rgba(212,168,83,0.28);border-radius:14px;display:flex;align-items:center;gap:14px;backdrop-filter:blur(8px);}
+.cr-icon{width:36px;height:36px;min-width:36px;background:linear-gradient(135deg,#9B6E3A,#D4A853);border-radius:9px;display:flex;align-items:center;justify-content:center;color:#1A0A00;flex-shrink:0;}
+.cr-body{flex:1;min-width:0;}
+.cr-label{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#8B7A58;margin-bottom:2px;}
+.cr-surah{font-size:14px;font-weight:600;color:#E8D9BC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cr-ayah{font-size:11.5px;color:#6B5A3A;}
+.cr-btn{padding:8px 18px;background:rgba(155,110,58,0.2);border:1px solid rgba(212,168,83,0.35);border-radius:20px;color:#F5D06A;font-size:12px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;flex-shrink:0;transition:all .15s;}
+.cr-btn:hover{background:rgba(155,110,58,0.35);}
+/* P0: Bookmark badge on surah cards */
+.bm-badge{font-size:10px;color:#D4A853;background:rgba(212,168,83,0.1);border:1px solid rgba(212,168,83,0.2);border-radius:8px;padding:2px 7px;margin-left:auto;flex-shrink:0;font-weight:600;}
+/* P0: Bookmarks panel */
+.bookmarks-panel{padding:0 40px 60px;max-width:1200px;margin:0 auto;}
+.bm-surah-group{margin-bottom:24px;}
+.bm-group-header{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(212,168,83,0.12);}
+.bm-group-ar{font-family:'Amiri',serif;font-size:18px;color:#D4A853;}
+.bm-group-en{font-size:12px;color:#8B7A58;}
+.bm-ayah-list{display:flex;flex-wrap:wrap;gap:8px;}
+.bm-ayah-chip{padding:7px 16px;background:rgba(20,12,4,0.7);border:1px solid rgba(212,168,83,0.2);border-radius:20px;color:#C4B48A;text-decoration:none;font-size:12.5px;transition:all .15s;}
+.bm-ayah-chip:hover{background:rgba(155,110,58,0.2);border-color:rgba(212,168,83,0.45);color:#F5D06A;}
+.bm-empty{text-align:center;padding:56px 20px;color:#5A4A2A;}
+.bm-empty-ar{font-family:'Amiri',serif;font-size:26px;color:#3A2A10;margin-bottom:10px;}
+.bm-empty-msg{font-size:13px;line-height:1.6;}
+
+@media(max-width:768px){
+  .continue-reading{margin:0 16px 16px;padding:12px 14px;gap:10px;}
+  .cr-surah{font-size:13px;}
+  .bookmarks-panel{padding:0 16px 60px;}
+}
+
 @media(max-width:768px){
   nav{padding:0 16px;height:56px;}
   .nav-links{display:none;}
@@ -139,6 +169,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
     <div class="stat-item"><div class="stat-num">28</div><span class="stat-ar">مدنية</span><div class="stat-en">Madinah</div></div>
   </div>
 
+  <div id="continueReadingBar" class="continue-reading" style="display:none"></div>
+
   <div class="controls">
     <div class="search-bar">
       <span class="search-icon">🔍</span>
@@ -150,10 +182,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
       <button class="filter-btn" onclick="setFilter('madinah',this)">Madinah — مدنية</button>
       <button class="filter-btn" onclick="setFilter('juz1',this)">Juz 1 — الجزء الأول</button>
       <button class="filter-btn" onclick="setFilter('short',this)">Short Surahs — قصار السور</button>
+      <button class="filter-btn" id="bmTabBtn" onclick="showBookmarks()">Bookmarks</button>
     </div>
   </div>
 
   <div class="surah-grid" id="surahGrid"></div>
+  <div class="bookmarks-panel" id="bmPanel" style="display:none"></div>
 </div>
 
 <a href="chat.html" class="fab" title="Ask NoorAI">
@@ -308,6 +342,7 @@ function renderSurahs(list) {
       }
       lastJuz = s.juz;
     }
+    const bmc = getBmCount(s.no);
     html += `<a href="quran-surah.html?surah=${s.no}" class="surah-card">
       <div class="surah-no">${s.no}</div>
       <div class="surah-info">
@@ -319,6 +354,7 @@ function renderSurahs(list) {
           <span class="surah-meaning">${s.meaning}</span>
           <span class="surah-ayahs">· ${s.ayahs} ayahs</span>
           <span class="surah-badge ${s.place==='makkah'?'badge-makkah':'badge-madinah'}">${s.place==='makkah'?'Makkah':'Madinah'}</span>
+          ${bmc > 0 ? `<span class="bm-badge">${bmc} saved</span>` : ''}
         </div>
       </div>
     </a>`;
@@ -339,12 +375,96 @@ function filterSurahs() {
 }
 
 function setFilter(f, btn) {
+  if (currentFilter === 'bookmarks') {
+    document.getElementById('surahGrid').style.display = '';
+    document.getElementById('bmPanel').style.display = 'none';
+  }
   currentFilter = f;
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   filterSurahs();
 }
 
+// ── P0: Continue Reading ──────────────────────────────────────
+const LR_KEY = 'qw_last_read';
+
+function initContinueReading() {
+  try {
+    const lr = JSON.parse(localStorage.getItem(LR_KEY));
+    if (!lr?.surahNo) return;
+    const s = SURAHS.find(x => x.no === lr.surahNo);
+    if (!s) return;
+    const bar = document.getElementById('continueReadingBar');
+    bar.innerHTML = `
+      <div class="cr-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+      <div class="cr-body">
+        <div class="cr-label">Continue Reading</div>
+        <div class="cr-surah">${s.ar} &nbsp;·&nbsp; ${s.en}</div>
+        <div class="cr-ayah">Last read — Ayah ${lr.ayahNo || 1} of ${s.ayahs}</div>
+      </div>
+      <a href="quran-surah.html?surah=${lr.surahNo}&ayah=${lr.ayahNo || 1}" class="cr-btn">Continue →</a>`;
+    bar.style.display = 'flex';
+  } catch(e) {}
+}
+
+// ── P0: Bookmarks panel ───────────────────────────────────────
+function bmLoadAll() {
+  try {
+    const arr = JSON.parse(localStorage.getItem('qw_bookmarks') || '[]');
+    const map = {};
+    arr.forEach(k => {
+      const [s, a] = k.split(':').map(Number);
+      if (!map[s]) map[s] = [];
+      map[s].push(a);
+    });
+    return map;
+  } catch { return {}; }
+}
+
+function getBmCount(surahNo) {
+  try {
+    return JSON.parse(localStorage.getItem('qw_bookmarks') || '[]')
+      .filter(k => k.startsWith(surahNo + ':')).length;
+  } catch { return 0; }
+}
+
+function showBookmarks() {
+  document.getElementById('surahGrid').style.display = 'none';
+  document.getElementById('bmPanel').style.display = 'block';
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('bmTabBtn').classList.add('active');
+  currentFilter = 'bookmarks';
+  renderBookmarksPanel();
+}
+
+function renderBookmarksPanel() {
+  const bms = bmLoadAll();
+  const panel = document.getElementById('bmPanel');
+  const keys = Object.keys(bms);
+  if (!keys.length) {
+    panel.innerHTML = '<div class="bm-empty"><div class="bm-empty-ar">لا توجد إشارات مرجعية</div><div class="bm-empty-msg">No bookmarks yet.<br>Open any Surah and tap <strong style="color:#D4A853">Bookmark</strong> on a verse to save it here.</div></div>';
+    return;
+  }
+  let html = '';
+  keys.forEach(sNo => {
+    const s = SURAHS.find(x => x.no === parseInt(sNo));
+    if (!s) return;
+    html += `<div class="bm-surah-group">
+      <div class="bm-group-header">
+        <span class="bm-group-ar">${s.ar}</span>
+        <span class="bm-group-en">${s.en} · ${bms[sNo].length} saved</span>
+      </div>
+      <div class="bm-ayah-list">
+        ${bms[sNo].sort((a,b)=>a-b).map(n =>
+          `<a href="quran-surah.html?surah=${sNo}&ayah=${n}" class="bm-ayah-chip">Ayah ${n}</a>`
+        ).join('')}
+      </div>
+    </div>`;
+  });
+  panel.innerHTML = html;
+}
+
+initContinueReading();
 renderSurahs(SURAHS);
 </script>
 </body>
