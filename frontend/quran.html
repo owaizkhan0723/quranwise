@@ -59,6 +59,13 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
 .votd-ref{font-size:11px;color:#6B5A3A;}
 .votd-ref a{color:#D4A853;text-decoration:none;font-weight:500;}
 .votd-ref a:hover{color:#F5D06A;}
+.khatm-check{width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(212,168,83,0.2);background:rgba(20,12,4,0.4);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all .2s;margin-left:auto;}
+.khatm-check:hover{border-color:rgba(212,168,83,0.5);}
+.khatm-check.done{border-color:rgba(100,180,100,0.6);background:rgba(50,120,50,0.2);}
+.khatm-check svg{display:none;}
+.khatm-check.done svg{display:block;}
+.khatm-progress{text-align:center;padding:6px 0 14px;font-size:12px;color:#6B5A3A;}
+.khatm-progress strong{color:#D4A853;}
 
 /* Stats bar */
 .stats-bar{display:flex;gap:24px;justify-content:center;padding:0 40px 28px;}
@@ -183,12 +190,13 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
     <div class="stat-item"><div class="stat-num">28</div><span class="stat-ar">مدنية</span><div class="stat-en">Madinah</div></div>
   </div>
 
+  <div class="khatm-progress" id="khatmProgress"></div>
   <div class="votd-card" id="votdCard"></div>
   <div id="continueReadingBar" class="continue-reading" style="display:none"></div>
 
   <div class="controls">
     <div class="search-bar">
-      <span class="search-icon">🔍</span>
+      <span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B7A58" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
       <input type="text" placeholder="Search Surah name in Arabic or English... البحث في القرآن" id="searchInput" oninput="filterSurahs()">
     </div>
     <div class="filter-row">
@@ -361,6 +369,7 @@ function renderSurahs(list) {
       lastJuz = s.juz;
     }
     const bmc = getBmCount(s.no);
+    const done = khatmSet.has(s.no);
     html += `<a href="quran-surah.html?surah=${s.no}" class="surah-card">
       <div class="surah-no">${s.no}</div>
       <div class="surah-info">
@@ -375,6 +384,9 @@ function renderSurahs(list) {
           ${bmc > 0 ? `<span class="bm-badge">${bmc} saved</span>` : ''}
         </div>
       </div>
+      <button class="khatm-check ${done?'done':''}" onclick="event.stopPropagation();toggleKhatmSurah(${s.no},this)" title="${done?'Completed':'Mark complete'}">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5AB85A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+      </button>
     </a>`;
     prevSurah = s;
   });
@@ -548,8 +560,31 @@ function initVOTD() {
     <div class="votd-ref"><a href="quran-surah.html?surah=${v.s}&ayah=${v.a}">${v.ref} — Read in context</a></div>`;
 }
 
+// ── Khatm tracker ─────────────────────────────────────────────
+let khatmSet = new Set();
+function loadKhatm() {
+  try { khatmSet = new Set(JSON.parse(localStorage.getItem('qw_khatm') || '[]')); } catch(e) { khatmSet = new Set(); }
+}
+function saveKhatmSet() { localStorage.setItem('qw_khatm', JSON.stringify([...khatmSet])); }
+function updateKhatmProgress() {
+  const el = document.getElementById('khatmProgress');
+  if (!el) return;
+  const n = khatmSet.size;
+  if (n === 0) { el.textContent = ''; return; }
+  el.innerHTML = `<strong>${n}</strong> of 114 surahs completed · Khatm progress`;
+}
+function toggleKhatmSurah(no, btn) {
+  if (khatmSet.has(no)) khatmSet.delete(no); else khatmSet.add(no);
+  saveKhatmSet();
+  btn.classList.toggle('done', khatmSet.has(no));
+  btn.title = khatmSet.has(no) ? 'Completed' : 'Mark complete';
+  updateKhatmProgress();
+}
+
+loadKhatm();
 initContinueReading();
 initVOTD();
+updateKhatmProgress();
 renderSurahs(SURAHS);
 </script>
 </body>

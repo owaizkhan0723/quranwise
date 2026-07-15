@@ -166,6 +166,16 @@ body.audio-active .surah-main{padding-bottom:120px;}
   .controls-bar::-webkit-scrollbar{display:none;}
 }
 
+/* ── Focus / reading mode ───────────────────────────────────────── */
+body.reading-mode .surah-sidebar{display:none !important;}
+body.reading-mode .surah-main{max-width:760px;margin:0 auto;}
+body.reading-mode .controls-bar{max-width:760px;margin:0 auto;}
+body.reading-mode .ayah-arabic{font-size:30px !important;}
+.khatm-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin:28px auto 8px;padding:12px 28px;border-radius:24px;border:1px solid rgba(212,168,83,0.3);background:rgba(20,12,4,0.5);color:#C4B48A;font-size:13px;font-weight:500;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;}
+.khatm-btn:hover{border-color:rgba(212,168,83,0.6);color:#F5D06A;background:rgba(155,110,58,0.15);}
+.khatm-btn.done{border-color:rgba(120,200,120,0.5);color:#7BC47B;background:rgba(50,120,50,0.1);}
+body.light .khatm-btn{background:#FFF;border-color:rgba(155,110,58,0.25);color:#5A3010;}
+body.light .khatm-btn.done{border-color:rgba(60,150,60,0.4);color:#3A8A3A;background:rgba(60,150,60,0.07);}
 /* ── Light reading mode ───────────────────────────────────── */
 body.light{background:#F9F4EB;}
 body.light nav{background:rgba(249,244,235,0.92);border-bottom-color:rgba(155,110,58,0.2);}
@@ -255,12 +265,15 @@ body.light #qw-toast{background:#3A2A12;color:#F5D06A;}
   </div>
   <span class="mob-surah-name" id="mobSurahName"></span>
   <div class="nav-right">
+    <button class="nav-btn" onclick="toggleFocus()" id="focusBtn" title="Focus reading mode">
+      <svg id="focusIcon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+    </button>
     <button class="nav-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle reading theme">
       <svg id="themeIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
     <button class="nav-btn" onclick="toggleAudio()" id="audioBtn">Listen</button>
     <div class="nav-jump-wrap">
-      <button class="nav-btn" onclick="toggleJumpUI()">↕ Jump</button>
+      <button class="nav-btn" onclick="toggleJumpUI()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:-1px;margin-right:4px"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/><polyline points="5 12 12 5 19 12"/></svg>Jump</button>
       <div class="jump-popup" id="jumpPopup" style="display:none">
         <input type="number" id="jumpInput" placeholder="Ayah #" min="1" onkeydown="if(event.key==='Enter')doJump()">
         <span class="jump-total" id="jumpTotal"></span>
@@ -282,7 +295,7 @@ body.light #qw-toast{background:#3A2A12;color:#F5D06A;}
 </div>
 
 <a href="chat.html" class="fab"><svg width="22" height="22" fill="none" stroke="#1A0F00" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
-<div class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">☰</div>
+<div class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></div>
 
 <audio id="audioEl"></audio>
 <div class="audio-bar" id="audioBar">
@@ -291,14 +304,14 @@ body.light #qw-toast{background:#3A2A12;color:#F5D06A;}
     <span class="audio-bar-reciter" id="audioReciterLabel">Mishary Alafasy</span>
   </div>
   <div class="audio-bar-controls">
-    <button class="audio-ctrl-btn" onclick="audioPrev()" title="Previous ayah">⏮</button>
-    <button class="audio-ctrl-btn main" id="audioPlayBtn" onclick="audioToggle()">▶</button>
-    <button class="audio-ctrl-btn" onclick="audioNext()" title="Next ayah">⏭</button>
+    <button class="audio-ctrl-btn" onclick="audioPrev()" title="Previous ayah"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2.5"/></svg></button>
+    <button class="audio-ctrl-btn main" id="audioPlayBtn" onclick="audioToggle()"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg></button>
+    <button class="audio-ctrl-btn" onclick="audioNext()" title="Next ayah"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2.5"/></svg></button>
   </div>
   <div class="audio-bar-progress">
     <input type="range" id="audioProgress" min="0" max="100" value="0" oninput="seekAudio(this.value)">
   </div>
-  <span class="audio-bar-close" onclick="audioClose()">✕</span>
+  <span class="audio-bar-close" onclick="audioClose()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
 </div>
 
 <script>
@@ -306,6 +319,10 @@ const API = '/api';
 const params = new URLSearchParams(location.search);
 const surahNo = parseInt(params.get('surah')) || 1;
 const ayahParam = parseInt(params.get('ayah')) || 0;
+const SVG_PLAY  = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
+const SVG_PAUSE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+const SVG_MENU  = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
+const SVG_CLOSE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
 let showTranslit = true, showTrans = true;
 let currentAyahs = [];
 
@@ -348,13 +365,13 @@ function playAyah(no) {
   const el = document.getElementById('audioEl');
   // Toggle pause if same ayah
   if (currentPlayingAyah === no && audioReady) {
-    if (el.paused) { el.play(); setPlayBtn('⏸'); }
-    else           { el.pause(); setPlayBtn('▶'); }
+    if (el.paused) { el.play(); setPlayBtn(SVG_PAUSE); }
+    else           { el.pause(); setPlayBtn(SVG_PLAY); }
     return;
   }
   // Stop previous highlight
   document.querySelectorAll('.ayah-card.playing').forEach(c => c.classList.remove('playing'));
-  document.querySelectorAll('.play-btn').forEach(b => { b.innerHTML = '▶'; b.classList.remove('playing'); });
+  document.querySelectorAll('.play-btn').forEach(b => { b.innerHTML = SVG_PLAY; b.classList.remove('playing'); });
 
   currentPlayingAyah = no;
   audioReady = false;
@@ -365,14 +382,14 @@ function playAyah(no) {
   const card = document.getElementById(`ayah-${no}`);
   if (card) { card.classList.add('playing'); card.scrollIntoView({behavior:'smooth', block:'center'}); }
   const pb = document.querySelector(`.play-btn[data-ayah="${no}"]`);
-  if (pb) { pb.innerHTML = '⏸'; pb.classList.add('playing'); }
+  if (pb) { pb.innerHTML = SVG_PAUSE; pb.classList.add('playing'); }
 
   const a = currentAyahs.find(x => x.ayah_number == no);
   document.getElementById('audioRef').textContent = `Ayah ${no} — ${a ? a.arabic.slice(0,30)+'…' : ''}`;
   document.getElementById('audioReciterLabel').textContent = RECITERS[currentReciter].label;
   document.getElementById('audioBar').style.display = 'flex';
   document.body.classList.add('audio-active');
-  setPlayBtn('⏸');
+  setPlayBtn(SVG_PAUSE);
 }
 
 function audioNext() {
@@ -388,15 +405,15 @@ function audioPrev() {
 
 function audioToggle() {
   const el = document.getElementById('audioEl');
-  if (el.paused) { el.play(); setPlayBtn('⏸'); }
-  else           { el.pause(); setPlayBtn('▶'); }
+  if (el.paused) { el.play(); setPlayBtn(SVG_PAUSE); }
+  else           { el.pause(); setPlayBtn(SVG_PLAY); }
 }
 
 function audioClose() {
   const el = document.getElementById('audioEl');
   el.pause(); el.src = '';
   document.querySelectorAll('.ayah-card.playing').forEach(c => c.classList.remove('playing'));
-  document.querySelectorAll('.play-btn').forEach(b => { b.innerHTML = '▶'; b.classList.remove('playing'); });
+  document.querySelectorAll('.play-btn').forEach(b => { b.innerHTML = SVG_PLAY; b.classList.remove('playing'); });
   document.getElementById('audioBar').style.display = 'none';
   document.body.classList.remove('audio-active');
   currentPlayingAyah = 0;
@@ -485,7 +502,7 @@ function renderSurah(surah, ayahs) {
         <div class="ayah-translation" id="trans-${a.ayah_number}" ${showTrans?'':'style="display:none"'}>${a.english||''}</div>
       </div>
       <div class="ayah-actions">
-        <button class="ayah-action-btn play-btn" data-ayah="${a.ayah_number}" onclick="playAyah(${a.ayah_number})">▶ Play</button>
+        <button class="ayah-action-btn play-btn" data-ayah="${a.ayah_number}" onclick="playAyah(${a.ayah_number})">${SVG_PLAY} Play</button>
         <button class="ayah-action-btn ${isBm?'bookmarked':''}" onclick="toggleBookmark(${a.ayah_number},this)">${isBm?'✅ Saved':'🔖 Bookmark'}</button>
         <button class="ayah-action-btn" onclick="copyAyah(${a.ayah_number})">Copy</button>
         <button class="ayah-action-btn" onclick="shareAyah(${a.ayah_number})">Share</button>
@@ -524,10 +541,14 @@ function renderSurah(surah, ayahs) {
       <input type="search" id="ayahSearch" class="ayah-search-input" placeholder="Search translation..." oninput="searchAyahs(this.value)">
     </div>
     ${parts.join('')}
+    <button class="khatm-btn" id="khatmBtn" onclick="toggleKhatm()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+      Mark Surah as Complete
+    </button>
     <div class="surah-nav-footer">
-      ${prevNo ? `<button onclick="navToSurah(${prevNo})" class="surah-nav-btn">← Previous<span class="surah-nav-btn-ar">السورة السابقة</span></button>` : '<div></div>'}
+      ${prevNo ? `<button onclick="navToSurah(${prevNo})" class="surah-nav-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:6px"><polyline points="15 18 9 12 15 6"/></svg>Previous<span class="surah-nav-btn-ar">السورة السابقة</span></button>` : '<div></div>'}
       <div class="progress-bar" title="Your reading progress in this surah"><div class="progress-fill" id="ayahProgress" style="width:0%"></div></div>
-      ${nextNo ? `<button onclick="navToSurah(${nextNo})" class="surah-nav-btn">Next →<span class="surah-nav-btn-ar">السورة التالية</span></button>` : '<div></div>'}
+      ${nextNo ? `<button onclick="navToSurah(${nextNo})" class="surah-nav-btn">Next<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-left:6px"><polyline points="9 18 15 12 9 6"/></svg><span class="surah-nav-btn-ar">السورة التالية</span></button>` : '<div></div>'}
     </div>`;
 }
 
@@ -757,11 +778,52 @@ function toggleTheme() {
   }
 })();
 
+// ── Focus mode ──────────────────────────────────────────────
+function toggleFocus() {
+  const on = document.body.classList.toggle('reading-mode');
+  localStorage.setItem('qw_focus', on ? '1' : '0');
+  const icon = document.getElementById('focusIcon');
+  icon.innerHTML = on
+    ? '<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="10" y1="14" x2="3" y2="21"/><line x1="21" y1="3" x2="14" y2="10"/>'
+    : '<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>';
+}
+(function applyFocus() {
+  if (localStorage.getItem('qw_focus') === '1') {
+    document.body.classList.add('reading-mode');
+    const icon = document.getElementById('focusIcon');
+    if (icon) icon.innerHTML = '<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="10" y1="14" x2="3" y2="21"/><line x1="21" y1="3" x2="14" y2="10"/>';
+  }
+})();
+
+// ── Khatm tracker ───────────────────────────────────────────
+function getKhatm() {
+  try { return new Set(JSON.parse(localStorage.getItem('qw_khatm') || '[]')); } catch(e) { return new Set(); }
+}
+function saveKhatm(set) {
+  localStorage.setItem('qw_khatm', JSON.stringify([...set]));
+}
+function syncKhatmBtn() {
+  const btn = document.getElementById('khatmBtn');
+  if (!btn) return;
+  const done = getKhatm().has(surahNo);
+  btn.classList.toggle('done', done);
+  btn.innerHTML = done
+    ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg> Completed`
+    : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg> Mark Surah as Complete`;
+}
+function toggleKhatm() {
+  const set = getKhatm();
+  if (set.has(surahNo)) set.delete(surahNo); else set.add(surahNo);
+  saveKhatm(set);
+  syncKhatmBtn();
+  showToast(set.has(surahNo) ? 'Surah marked complete' : 'Removed from completed');
+}
+
 function toggleSidebar() {
   const s = document.querySelector('.surah-sidebar');
   const t = document.getElementById('sidebarToggle');
   const open = s.classList.toggle('open');
-  t.textContent = open ? '✕' : '☰';
+  t.innerHTML = open ? SVG_CLOSE : SVG_MENU;
   document.body.style.overflow = open ? 'hidden' : '';
 }
 
@@ -776,6 +838,7 @@ async function init() {
   if (surahData.surah) {
     renderSurah(surahData.surah, surahData.ayahs || []);
     applyFontSize();
+    syncKhatmBtn();
     const sel = document.getElementById('reciterSelect');
     if (sel) sel.value = currentReciter;
     const target = ayahParam || parseInt(localStorage.getItem(`qw_scroll_${surahNo}`) || '0');
