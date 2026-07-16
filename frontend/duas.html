@@ -12,13 +12,13 @@
 /* ── THEME TOKENS ───────────────────────────────────────── */
 :root {
   --bg-page:        #0D0906;
-  --bg-nav:         rgba(10,6,2,0.80);
-  --bg-card:        rgba(20,12,4,0.70);
+  --bg-nav:         rgba(6,3,1,0.93);
+  --bg-card:        rgba(8,4,1,0.94);
   --bg-card-hov:    rgba(155,110,58,0.14);
-  --bg-box:         rgba(180,130,50,0.06);
-  --bg-input:       rgba(20,12,4,0.75);
-  --bg-sidebar:     rgba(8,4,0,0.70);
-  --bg-overlay:     rgba(8,5,2,0.56);
+  --bg-box:         rgba(180,130,50,0.07);
+  --bg-input:       rgba(8,4,1,0.92);
+  --bg-sidebar:     rgba(5,2,0,0.95);
+  --bg-overlay:     rgba(6,3,1,0.62);
   --border:         rgba(212,168,83,0.13);
   --border-s:       rgba(212,168,83,0.28);
   --border-l:       rgba(212,168,83,0.40);
@@ -154,7 +154,9 @@ body.light .dua-arabic{color:#3D1E04;}
 .dua-ornament{text-align:center;font-size:16px;color:var(--ornament);letter-spacing:8px;margin-bottom:16px;}
 
 /* Transliteration box */
-.dua-translit-box{background:var(--bg-box);border:1px solid var(--border);border-left:3px solid var(--gold-dim);border-radius:12px;padding:13px 18px;font-size:13px;color:var(--text-m);font-style:italic;line-height:1.85;text-align:center;margin-bottom:13px;}
+.dua-translit-label{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:5px;padding-left:4px;}
+.dua-translit-box{background:var(--bg-box);border:1px solid var(--border);border-left:3px solid var(--gold-dim);border-radius:12px;padding:13px 18px;font-size:13.5px;color:var(--text-p);font-style:italic;line-height:1.9;text-align:center;margin-bottom:5px;}
+.dua-translation-label{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:5px;padding-left:4px;}
 
 /* Heart separator */
 .dua-heart-sep{text-align:center;color:var(--gold-dim);font-size:11px;letter-spacing:5px;margin-bottom:13px;}
@@ -233,8 +235,8 @@ body.light #qw-toast{background:rgba(45,26,8,0.93);}
     <a href="quran.html" class="nav-link">Quran</a>
     <a href="duas.html" class="nav-link active">Duas</a>
     <a href="learn.html" class="nav-link">Learn</a>
-    <a href="#" class="nav-link" onclick="showComingSoon(event)">Journey</a>
-    <a href="#" class="nav-link" onclick="showComingSoon(event)">Calendar</a>
+    <a href="journey.html" class="nav-link">Journey</a>
+    <a href="calendar.html" class="nav-link">Calendar</a>
   </div>
   <div class="nav-right">
     <div class="nav-points">⭐ 240 نور</div>
@@ -380,8 +382,10 @@ function renderDuaCard(d, i) {
       </div>
       <div class="dua-arabic">${d.arabic}</div>
       <div class="dua-ornament">— ✦ —</div>
-      <div class="dua-translit-box">${escHtml(d.transliteration || '')}</div>
+      <div class="dua-translit-label">Transliteration</div>
+      <div class="dua-translit-box">${d.transliteration ? escHtml(d.transliteration) : '<em style="opacity:.5;font-size:12px;">Transliteration will appear after importing the updated duas — see backend/seeds/duas.sql</em>'}</div>
       <div class="dua-heart-sep">· · ♥ · ·</div>
+      <div class="dua-translation-label">Translation</div>
       <div class="dua-translation-box">${escHtml(d.english || '')}</div>
       ${d.origin ? `
       <div class="dua-section dua-origin">
