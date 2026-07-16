@@ -272,7 +272,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
       <nav class="qw-nav">
         <a href="quran.html">Quran</a>
         <a href="duas.html">Duas</a>
-        <a href="journey.html" data-coming>Journey</a>
+        <a href="journey.html">Journey</a>
         <a href="learn.html">Learn</a>
         <a href="calendar.html" data-coming>Calendar</a>
         <a href="#" data-coming>Tools</a>
@@ -287,7 +287,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
         <h1>Islam, <em>understood</em>.<br>Not just translated.</h1>
         <p>Ask any question about your deen and get clear, simple answers from the Quran and Sahih Hadith — with the wisdom of why it matters in your life today.</p>
         <div class="qw-ask-wrap">
-          <i class="ti ti-sparkles qw-ask-ic"></i>
+          <svg class="qw-ask-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:18px;top:50%;transform:translateY(-50%);color:#9B6E3A"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><path d="M16 5 l1.5 1.5"/><path d="M18.5 3.5 l.8 .8"/></svg>
           <input class="qw-ask-input" type="text" placeholder="Ask anything about Islam..." onkeydown="if(event.key==='Enter')goChat(this.value)">
           <button class="qw-ask-go" onclick="goChat(document.querySelector('.qw-ask-input').value)"><i class="ti ti-arrow-up"></i></button>
         </div>
@@ -314,11 +314,11 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
     <button class="qw-drawer-close" onclick="closeDrawer()"><i class="ti ti-x"></i></button>
   </div>
   <div class="qw-drawer-links">
-    <button class="qw-drawer-link" onclick="goChat(''); closeDrawer()"><i class="ti ti-sparkles"></i> Ask NoorAI</button>
+    <button class="qw-drawer-link" onclick="goChat(''); closeDrawer()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Ask NoorAI</button>
     <div class="qw-drawer-divider"></div>
     <a class="qw-drawer-link" href="quran.html"><i class="ti ti-book"></i> Quran</a>
     <a class="qw-drawer-link" href="duas.html"><i class="ti ti-heart"></i> Duas</a>
-    <button class="qw-drawer-link" onclick="showToast('Coming soon — In shaa Allah'); closeDrawer()"><i class="ti ti-map"></i> Journey <span class="dl-badge">Soon</span></button>
+    <a class="qw-drawer-link" href="journey.html" onclick="closeDrawer()"><i class="ti ti-map"></i> Journey</a>
     <a class="qw-drawer-link" href="learn.html"><i class="ti ti-school"></i> Learn</a>
     <button class="qw-drawer-link" onclick="showToast('Coming soon — In shaa Allah'); closeDrawer()"><i class="ti ti-calendar"></i> Calendar <span class="dl-badge">Soon</span></button>
     <button class="qw-drawer-link" onclick="showToast('Coming soon — In shaa Allah'); closeDrawer()"><i class="ti ti-tool"></i> Tools <span class="dl-badge">Soon</span></button>
@@ -338,7 +338,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
 
   <!-- Noor of the Day -->
   <section class="qw-noor" id="noorSection">
-    <div class="qw-noor-tag"><i class="ti ti-star" style="font-size:15px"></i> Noor of the day — نور اليوم</div>
+    <div class="qw-noor-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:2px"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Noor of the day — نور اليوم</div>
     <!-- Skeleton shown while loading -->
     <div class="noor-skeleton" id="noorSkeleton">
       <div class="skeleton-line ar"></div>
@@ -433,13 +433,13 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
       <h2>The journey of Islam <span class="sec-ar">رحلة الإسلام</span></h2>
       <p>From creation to the present — the greatest story ever told</p>
     </div>
-    <a href="journey.html" class="qw-va" data-coming>Explore full journey <i class="ti ti-arrow-right"></i></a>
+    <a href="journey.html" class="qw-va">Explore full journey <i class="ti ti-arrow-right"></i></a>
   </div>
 
   <div class="qw-jg">
-    <a href="journey.html?era=creation" class="qw-era" data-coming><div class="qw-era-n">Era 1</div><div class="era-ar">الخلق</div><h5>Al-Khalq — The creation</h5><p>The universe, angels, jinn, and the story of Adam (AS)</p></a>
-    <a href="journey.html?era=prophets" class="qw-era" data-coming><div class="qw-era-n">Era 2</div><div class="era-ar">الأنبياء</div><h5>Al-Anbiya — The prophets</h5><p>From Nuh to Isa (AS) — one message across millennia</p></a>
-    <a href="journey.html?era=seerah" class="qw-era" data-coming><div class="qw-era-n">Era 3</div><div class="era-ar">السيرة النبوية</div><h5>As-Seerah — Prophet Muhammad ﷺ</h5><p>The life that changed the world forever</p></a>
+    <a href="journey.html?era=creation" class="qw-era"><div class="qw-era-n">Era 1</div><div class="era-ar">الخلق</div><h5>Al-Khalq — The creation</h5><p>The universe, angels, jinn, and the story of Adam (AS)</p></a>
+    <a href="journey.html?era=prophets" class="qw-era"><div class="qw-era-n">Era 2</div><div class="era-ar">الأنبياء</div><h5>Al-Anbiya — The prophets</h5><p>From Nuh to Isa (AS) — one message across millennia</p></a>
+    <a href="journey.html?era=seerah" class="qw-era"><div class="qw-era-n">Era 3</div><div class="era-ar">السيرة النبوية</div><h5>As-Seerah — Prophet Muhammad ﷺ</h5><p>The life that changed the world forever</p></a>
   </div>
 
   <!-- Learn Section -->
@@ -454,10 +454,10 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
   </div>
 
   <div class="qw-dg">
-    <a href="learn.html?tab=pillars" class="qw-dc"><i class="ti ti-star"></i><div class="dc-ar">أركان الإسلام</div><h5>5 Pillars of Islam</h5><p>The foundation</p></a>
-    <a href="learn.html?tab=iman" class="qw-dc"><i class="ti ti-heart"></i><div class="dc-ar">أركان الإيمان</div><h5>6 Articles of Iman</h5><p>What we believe</p></a>
-    <a href="learn.html?tab=names" class="qw-dc"><i class="ti ti-diamond"></i><div class="dc-ar">أسماء الله الحسنى</div><h5>99 Names of Allah</h5><p>Al-Asma ul-Husna</p></a>
-    <a href="learn.html?tab=salah" class="qw-dc"><i class="ti ti-book"></i><div class="dc-ar">كيفية الصلاة</div><h5>Salah guide</h5><p>How to pray</p></a>
+    <a href="learn.html?tab=pillars" class="qw-dc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 10.5 5.5H13.5L12 2z"/><line x1="12" y1="5.5" x2="12" y2="8"/><path d="M8 8 C8 6.5 9.8 5.5 12 5.5 C14.2 5.5 16 6.5 16 8"/><rect x="5" y="8" width="14" height="12" rx="1"/><rect x="10" y="13" width="4" height="7" rx="0.5"/><line x1="3" y1="20" x2="21" y2="20"/></svg><div class="dc-ar">أركان الإسلام</div><h5>5 Pillars of Islam</h5><p>The foundation</p></a>
+    <a href="learn.html?tab=iman" class="qw-dc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5A9.5 9.5 0 1 1 11.5 3 7.5 7.5 0 0 0 21 12.5z"/><path d="M15 9l1.5 1.5L19 8"/><path d="M18.5 4.5 l1 1"/><path d="M20.5 6.5 l1 1"/></svg><div class="dc-ar">أركان الإيمان</div><h5>6 Articles of Iman</h5><p>What we believe</p></a>
+    <a href="learn.html?tab=names" class="qw-dc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C7.03 3 3 7.03 3 12s4.03 9 9 9 9-4.03 9-9"/><path d="M17 3a3 3 0 0 1 4 4"/><path d="M8 12h2.5a1.5 1.5 0 0 0 0-3H8v6h3a1.5 1.5 0 0 0 0-3"/></svg><div class="dc-ar">أسماء الله الحسنى</div><h5>99 Names of Allah</h5><p>Al-Asma ul-Husna</p></a>
+    <a href="learn.html?tab=salah" class="qw-dc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="1.5"/><path d="M9 8.5 L7 14 L10 13 L12 17 L14 13 L17 14 L15 8.5"/><path d="M9 8.5 Q12 7 15 8.5"/><path d="M6 21 Q10 19 12 20 Q14 21 18 19"/></svg><div class="dc-ar">كيفية الصلاة</div><h5>Salah guide</h5><p>How to pray</p></a>
   </div>
 
   <!-- Extra bottom padding so FAB doesn't cover last section -->
@@ -504,7 +504,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
 <!-- Floating FAB -->
 <div class="qw-fab">
   <div class="qw-fab-label">Ask QuranWise</div>
-  <button class="qw-fab-btn" onclick="window.location.href='chat.html'"><i class="ti ti-sparkles"></i></button>
+  <button class="qw-fab-btn" onclick="window.location.href='chat.html'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><path d="M16.5 5.5l1.2 1.2M19 4l.6.6"/></svg></button>
 </div>
 
 <script>

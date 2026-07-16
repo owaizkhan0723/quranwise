@@ -55,7 +55,65 @@ Respectful of all four Sunni madhabs (Hanafi, Maliki, Shafi'i, Hanbali) and the 
 - For longer answers, use clear sections so the reader can follow
 PROMPT;
 
-$messages = [['role' => 'system', 'content' => $system]];
+// Detect dua-related queries and fetch matching duas
+$duaKeywords = ['dua', 'dua\'a', 'supplication', 'prayer', 'du\'a', 'dhikr', 'dhikr', 'wazifa',
+                'recite', 'say when', 'recitation', 'invoke', 'asking allah', 'morning dua',
+                'evening dua', 'protection dua', 'forgiveness dua', 'travel dua', 'duas'];
+$messageLower = strtolower($message);
+$isDuaQuery = false;
+foreach ($duaKeywords as $kw) {
+    if (strpos($messageLower, $kw) !== false) { $isDuaQuery = true; break; }
+}
+
+$matchedDuas = [];
+if ($isDuaQuery) {
+    try {
+        $duaSearch = file_get_contents(__DIR__ . '/duas.php?' . http_build_query([
+            'action' => 'by_query',
+            'q'      => $message
+        ]));
+        // duas.php is not callable via file_get_contents on shared hosting — use DB directly
+        $term = implode('* ', preg_split('/\s+/', trim($message))) . '*';
+        try {
+            $stmt = db()->prepare(
+                "SELECT id, title, title_ar, category_name, arabic, transliteration,
+                        english, source, source_ref, occasion, benefits
+                 FROM duas
+                 WHERE MATCH(title, arabic, english, transliteration, tags, occasion)
+                 AGAINST(? IN BOOLEAN MODE)
+                 LIMIT 3"
+            );
+            $stmt->execute([$term]);
+            $matchedDuas = $stmt->fetchAll();
+        } catch (\Exception $e) {
+            $like = '%' . $message . '%';
+            $stmt = db()->prepare(
+                "SELECT id, title, title_ar, category_name, arabic, transliteration,
+                        english, source, source_ref, occasion, benefits
+                 FROM duas WHERE title LIKE ? OR english LIKE ? LIMIT 3"
+            );
+            $stmt->execute([$like, $like]);
+            $matchedDuas = $stmt->fetchAll();
+        }
+    } catch (\Exception $ignored) {}
+}
+
+// Inject matched duas as context into system prompt
+$fullSystem = $system;
+if (!empty($matchedDuas)) {
+    $duaContext = "\n\n━━━ RELEVANT DUAS FROM DATABASE ━━━\nThe user asked about duas. Here are matching duas from the QuranWise database — reference them naturally in your answer:\n";
+    foreach ($matchedDuas as $i => $d) {
+        $duaContext .= "\n" . ($i+1) . ". {$d['title']} ({$d['title_ar']})\n";
+        $duaContext .= "   Arabic: {$d['arabic']}\n";
+        $duaContext .= "   Transliteration: {$d['transliteration']}\n";
+        $duaContext .= "   English: {$d['english']}\n";
+        $duaContext .= "   Source: {$d['source']} {$d['source_ref']}\n";
+        if (!empty($d['benefits'])) $duaContext .= "   Benefits: {$d['benefits']}\n";
+    }
+    $fullSystem .= $duaContext;
+}
+
+$messages = [['role' => 'system', 'content' => $fullSystem]];
 foreach (array_slice($history, -10) as $h) {   // keep last 10 turns
     if (in_array($h['role'] ?? '', ['user', 'assistant'])) {
         $messages[] = ['role' => $h['role'], 'content' => $h['content']];
@@ -69,4 +127,4 @@ if (!$reply) {
     json_out(['error' => 'AI service unavailable — all keys exhausted'], 502);
 }
 
-json_out(['reply' => $reply]);
+json_out(['reply' => $reply, 'duas' => $matchedDuas]);

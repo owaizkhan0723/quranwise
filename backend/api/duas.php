@@ -6,8 +6,18 @@ $action = $_GET['action'] ?? 'categories';
 switch ($action) {
 
     case 'categories':
-        $rows = db()->query("SELECT DISTINCT category, category_name FROM duas ORDER BY category_name")->fetchAll();
+        $rows = db()->query(
+            "SELECT DISTINCT category, category_name,
+             COALESCE(category_name_ar, category_name) AS category_name_ar,
+             COUNT(*) AS count
+             FROM duas GROUP BY category, category_name, category_name_ar
+             ORDER BY FIELD(category,
+               'morning-evening','quran-duas','protection','forgiveness',
+               'distress','prayer','food-drink','travel','knowledge','family'
+             ), category_name"
+        )->fetchAll();
         json_out(['categories' => $rows]);
+        break;
 
     case 'list':
         $cat = $_GET['category'] ?? '';
@@ -18,18 +28,78 @@ switch ($action) {
             $stmt = db()->query("SELECT * FROM duas ORDER BY category, id");
         }
         json_out(['duas' => $stmt->fetchAll()]);
+        break;
 
     case 'dua':
-        $id = $_GET['id'] ?? '';
+        $id = (int)($_GET['id'] ?? 0);
         $stmt = db()->prepare("SELECT * FROM duas WHERE id = ?");
         $stmt->execute([$id]);
         $row = $stmt->fetch();
         if (!$row) json_out(['error' => 'Not found'], 404);
         json_out(['dua' => $row]);
+        break;
 
     case 'random':
         $row = db()->query("SELECT * FROM duas ORDER BY RAND() LIMIT 1")->fetch();
         json_out(['dua' => $row]);
+        break;
+
+    case 'search':
+        $q = trim($_GET['q'] ?? '');
+        if (strlen($q) < 2) { json_out(['duas' => []]); break; }
+        // Boolean fulltext search with wildcard fallback
+        $term = implode('* ', preg_split('/\s+/', $q)) . '*';
+        try {
+            $stmt = db()->prepare(
+                "SELECT * FROM duas
+                 WHERE MATCH(title, arabic, english, transliteration, tags)
+                 AGAINST(? IN BOOLEAN MODE)
+                 LIMIT 20"
+            );
+            $stmt->execute([$term]);
+            $rows = $stmt->fetchAll();
+        } catch (\Exception $e) {
+            // Fallback to LIKE if FULLTEXT fails
+            $like = '%' . $q . '%';
+            $stmt = db()->prepare(
+                "SELECT * FROM duas
+                 WHERE title LIKE ? OR english LIKE ? OR transliteration LIKE ?
+                 LIMIT 20"
+            );
+            $stmt->execute([$like, $like, $like]);
+            $rows = $stmt->fetchAll();
+        }
+        json_out(['duas' => $rows]);
+        break;
+
+    case 'by_query':
+        // Used by chatbot to find relevant duas for a user message
+        $q = trim($_GET['q'] ?? '');
+        if (strlen($q) < 2) { json_out(['duas' => []]); break; }
+        $term = implode('* ', preg_split('/\s+/', $q)) . '*';
+        try {
+            $stmt = db()->prepare(
+                "SELECT id, title, title_ar, category_name, arabic, transliteration,
+                        english, source, source_ref, occasion, benefits
+                 FROM duas
+                 WHERE MATCH(title, arabic, english, transliteration, tags, occasion)
+                 AGAINST(? IN BOOLEAN MODE)
+                 LIMIT 3"
+            );
+            $stmt->execute([$term]);
+            $rows = $stmt->fetchAll();
+        } catch (\Exception $e) {
+            $like = '%' . $q . '%';
+            $stmt = db()->prepare(
+                "SELECT id, title, title_ar, category_name, arabic, transliteration,
+                        english, source, source_ref, occasion, benefits
+                 FROM duas WHERE title LIKE ? OR english LIKE ? LIMIT 3"
+            );
+            $stmt->execute([$like, $like]);
+            $rows = $stmt->fetchAll();
+        }
+        json_out(['duas' => $rows]);
+        break;
 
     default:
         json_out(['error' => 'Unknown action'], 400);

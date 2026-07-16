@@ -3,132 +3,227 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QuranWise — الأدعية</title>
+<title>QuranWise — الأدعية والأذكار</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#D4A853">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#9B6E3A;--gold-bright:#F5D06A;--gold-soft:#D4A853;--cream:#FBF6EE;--text-primary:#2A1F0E;}
+/* ── THEME TOKENS ───────────────────────────────────────── */
+:root {
+  --bg-page:        #0D0906;
+  --bg-nav:         rgba(10,6,2,0.80);
+  --bg-card:        rgba(20,12,4,0.70);
+  --bg-card-hov:    rgba(155,110,58,0.14);
+  --bg-box:         rgba(180,130,50,0.06);
+  --bg-input:       rgba(20,12,4,0.75);
+  --bg-sidebar:     rgba(8,4,0,0.70);
+  --bg-overlay:     rgba(8,5,2,0.56);
+  --border:         rgba(212,168,83,0.13);
+  --border-s:       rgba(212,168,83,0.28);
+  --border-l:       rgba(212,168,83,0.40);
+  --text-h:         #F5D06A;
+  --text-p:         #E8D9BC;
+  --text-s:         #C4B48A;
+  --text-m:         #8B7A58;
+  --text-f:         #5A4A2A;
+  --gold:           #D4A853;
+  --gold-bright:    #F5D06A;
+  --gold-dim:       rgba(212,168,83,0.30);
+  --ornament:       rgba(212,168,83,0.35);
+  --origin-bg:      rgba(180,130,50,0.05);
+  --benefits-bg:    rgba(80,140,100,0.05);
+  --benefits-border:rgba(80,160,100,0.18);
+  --noorai-color:   #5DA878;
+  --noorai-border:  rgba(80,160,100,0.25);
+  --noorai-bg:      rgba(80,160,100,0.06);
+}
+body.light {
+  --bg-page:        #FAF4E8;
+  --bg-nav:         rgba(250,244,232,0.94);
+  --bg-card:        #FBF5E8;
+  --bg-card-hov:    #F5EDD8;
+  --bg-box:         #EDE0C8;
+  --bg-input:       #FBF5E8;
+  --bg-sidebar:     #F2E8D4;
+  --bg-overlay:     rgba(0,0,0,0);
+  --border:         rgba(160,110,40,0.15);
+  --border-s:       rgba(196,144,26,0.30);
+  --border-l:       rgba(196,144,26,0.50);
+  --text-h:         #6B3A1A;
+  --text-p:         #2D1A08;
+  --text-s:         #5A3A10;
+  --text-m:         #9B7040;
+  --text-f:         #B08040;
+  --gold:           #C4901A;
+  --gold-bright:    #8B5E1A;
+  --gold-dim:       rgba(196,144,26,0.28);
+  --ornament:       rgba(160,110,40,0.40);
+  --origin-bg:      rgba(196,144,26,0.06);
+  --benefits-bg:    rgba(60,130,80,0.05);
+  --benefits-border:rgba(60,130,80,0.20);
+  --noorai-color:   #3A7850;
+  --noorai-border:  rgba(60,130,80,0.28);
+  --noorai-bg:      rgba(60,130,80,0.06);
+}
+
+/* ── BASE ────────────────────────────────────────────────── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Plus Jakarta Sans',sans-serif;background:#0D0906;min-height:100vh;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-page);min-height:100vh;color:var(--text-p);transition:background .25s,color .25s;}
 .qw-bg{position:fixed;inset:0;z-index:0;background:url('assets/backgrounds/bg_lanterns_crescent_full.jpg') no-repeat center top/cover;}
-.qw-bg::after{content:'';position:absolute;inset:0;background:rgba(8,5,2,0.58);}
-nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,6,2,0.75);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,168,83,0.15);}
+.qw-bg::after{content:'';position:absolute;inset:0;background:var(--bg-overlay);transition:background .25s;}
+body.light .qw-bg{display:none;}
+
+/* ── NAV ─────────────────────────────────────────────────── */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;background:var(--bg-nav);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);transition:background .25s;}
 .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
 .nav-logo-icon{width:32px;height:32px;background:linear-gradient(135deg,#9B6E3A,#F5D06A);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;}
-.nav-logo-text{font-family:'Aref Ruqaa',serif;font-size:17px;color:#F5D06A;line-height:1;}
-.nav-logo-sub{font-size:9px;color:#B8A882;letter-spacing:.5px;text-transform:uppercase;}
+.nav-logo-text{font-family:'Aref Ruqaa',serif;font-size:17px;color:var(--gold-bright);line-height:1;}
+.nav-logo-sub{font-size:9px;color:var(--text-m);letter-spacing:.5px;text-transform:uppercase;}
 .nav-links{display:flex;align-items:center;gap:4px;}
-.nav-link{padding:7px 14px;border-radius:20px;font-size:13px;color:#C4B48A;text-decoration:none;transition:all .2s;font-weight:500;}
-.nav-link:hover,.nav-link.active{background:rgba(212,168,83,0.12);color:#F5D06A;}
+.nav-link{padding:7px 14px;border-radius:20px;font-size:13px;color:var(--text-s);text-decoration:none;transition:all .2s;font-weight:500;}
+.nav-link:hover,.nav-link.active{background:rgba(212,168,83,0.12);color:var(--gold-bright);}
+body.light .nav-link:hover,body.light .nav-link.active{background:rgba(196,144,26,0.12);color:var(--text-h);}
 .nav-right{display:flex;align-items:center;gap:10px;}
-.nav-points{display:flex;align-items:center;gap:5px;padding:6px 12px;background:rgba(212,168,83,0.1);border:1px solid rgba(212,168,83,0.2);border-radius:20px;font-size:12px;color:#D4A853;font-weight:600;}
-.fab{position:fixed;bottom:28px;right:28px;z-index:100;width:52px;height:52px;background:linear-gradient(135deg,#9B6E3A,#D4A853);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(155,110,58,0.4);transition:transform .2s;}
-.fab:hover{transform:scale(1.08);}
+.nav-points{display:flex;align-items:center;gap:5px;padding:6px 12px;background:rgba(212,168,83,0.1);border:1px solid var(--border-s);border-radius:20px;font-size:12px;color:var(--gold);font-weight:600;}
+.nav-btn{padding:6px 12px;border:1px solid var(--border);background:rgba(212,168,83,0.06);border-radius:20px;color:var(--text-m);font-size:12px;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .2s;}
+.nav-btn:hover{border-color:var(--border-s);color:var(--gold);}
+
+/* ── PAGE ────────────────────────────────────────────────── */
 .page{position:relative;z-index:1;padding-top:64px;min-height:100vh;}
-.page-header{padding:36px 40px 24px;text-align:center;}
-.page-header-ar{font-family:'Amiri',serif;font-size:36px;color:#F5D06A;line-height:1.4;margin-bottom:4px;}
-.page-header-en{font-family:'Playfair Display',serif;font-size:20px;color:#E8D9BC;margin-bottom:8px;}
-.page-header-desc{font-size:13px;color:#8B7A58;max-width:500px;margin:0 auto;}
+.page-header{padding:32px 40px 20px;text-align:center;}
+.page-header-ar{font-family:'Amiri',serif;font-size:34px;color:var(--gold-bright);line-height:1.4;margin-bottom:2px;}
+.page-header-en{font-family:'Playfair Display',serif;font-size:19px;color:var(--text-p);margin-bottom:6px;}
+.page-header-desc{font-size:12.5px;color:var(--text-m);max-width:480px;margin:0 auto;}
 
-/* Search */
-.search-wrap{padding:0 40px 24px;max-width:900px;margin:0 auto;}
-.search-bar{display:flex;align-items:center;gap:12px;background:rgba(20,12,4,0.75);border:1px solid rgba(212,168,83,0.25);border-radius:14px;padding:12px 18px;backdrop-filter:blur(8px);}
-.search-bar input{flex:1;background:none;border:none;outline:none;color:#E8D9BC;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;}
-.search-bar input::placeholder{color:#5A4A2A;}
+/* ── SEARCH ──────────────────────────────────────────────── */
+.search-wrap{padding:0 40px 20px;max-width:900px;margin:0 auto;}
+.search-bar{display:flex;align-items:center;gap:10px;background:var(--bg-input);border:1px solid var(--border-s);border-radius:14px;padding:11px 18px;backdrop-filter:blur(8px);}
+.search-bar input{flex:1;background:none;border:none;outline:none;color:var(--text-p);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;}
+.search-bar input::placeholder{color:var(--text-f);}
+.search-icon{color:var(--text-m);flex-shrink:0;}
 
-/* Layout */
-.duas-layout{display:grid;grid-template-columns:220px 1fr;gap:0;max-width:1200px;margin:0 auto;padding:0 24px 60px;}
-.cat-sidebar{background:rgba(8,4,0,0.7);border:1px solid rgba(212,168,83,0.12);border-radius:16px;padding:16px 0;height:fit-content;position:sticky;top:80px;}
-.cat-title{padding:0 16px 10px;font-family:'Amiri',serif;font-size:13px;color:#D4A853;border-bottom:1px solid rgba(212,168,83,0.1);margin-bottom:4px;}
+/* ── LAYOUT ──────────────────────────────────────────────── */
+.duas-layout{display:grid;grid-template-columns:220px 1fr;gap:0;max-width:1200px;margin:0 auto;padding:0 24px 80px;}
+.cat-sidebar{background:var(--bg-sidebar);border:1px solid var(--border);border-radius:16px;padding:14px 0;height:fit-content;position:sticky;top:80px;backdrop-filter:blur(6px);}
+.cat-sidebar-title{padding:0 16px 10px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-m);border-bottom:1px solid var(--border);margin-bottom:4px;}
 .cat-item{display:flex;align-items:center;justify-content:space-between;padding:9px 16px;cursor:pointer;transition:background .15s;border-left:2px solid transparent;}
 .cat-item:hover{background:rgba(212,168,83,0.06);}
-.cat-item.active{background:rgba(155,110,58,0.12);border-left-color:#D4A853;}
-.cat-item-names{}
-.cat-item-ar{font-family:'Amiri',serif;font-size:13px;color:#E8D9BC;display:block;}
-.cat-item-en{font-size:11px;color:#6B5A3A;display:block;}
-.cat-count{font-size:10px;color:#5A4A2A;background:rgba(212,168,83,0.08);padding:2px 6px;border-radius:10px;}
+.cat-item.active{background:rgba(155,110,58,0.12);border-left-color:var(--gold);}
+body.light .cat-item.active{background:rgba(196,144,26,0.10);border-left-color:var(--gold);}
+.cat-item-en{font-size:12px;color:var(--text-s);display:block;}
+.cat-item-ar{font-family:'Amiri',serif;font-size:12px;color:var(--text-m);display:block;}
+.cat-count{font-size:10px;color:var(--text-f);background:rgba(212,168,83,0.08);padding:2px 6px;border-radius:10px;flex-shrink:0;}
 
-/* Duas list */
+/* ── DUAS CONTENT ────────────────────────────────────────── */
 .duas-content{padding-left:24px;}
-.cat-header{margin-bottom:20px;padding:20px 24px;background:rgba(20,12,4,0.5);border:1px solid rgba(212,168,83,0.15);border-radius:14px;backdrop-filter:blur(8px);}
-.cat-header-ar{font-family:'Amiri',serif;font-size:28px;color:#F5D06A;margin-bottom:4px;}
-.cat-header-en{font-family:'Playfair Display',serif;font-size:16px;color:#E8D9BC;margin-bottom:6px;}
-.cat-header-desc{font-size:12px;color:#8B7A58;}
-.dua-card{background:rgba(20,12,4,0.6);border:1px solid rgba(212,168,83,0.12);border-radius:14px;margin-bottom:14px;overflow:hidden;backdrop-filter:blur(6px);transition:border-color .2s;}
-.dua-card:hover{border-color:rgba(212,168,83,0.3);}
-.dua-card-header{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
-.dua-no{width:30px;height:30px;background:rgba(212,168,83,0.1);border:1px solid rgba(212,168,83,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#D4A853;font-weight:700;flex-shrink:0;}
-.dua-title-wrap{flex:1;margin:0 12px;}
-.dua-name-en{font-size:14px;font-weight:600;color:#E8D9BC;}
-.dua-name-ar{font-family:'Amiri',serif;font-size:13px;color:#D4A853;}
-.dua-expand-btn{font-size:18px;color:#8B7A58;transition:transform .2s;}
-.dua-expand-btn.open{transform:rotate(180deg);}
-.dua-body{padding:0 20px 20px;display:none;}
-.dua-body.open{display:block;}
-.dua-arabic{font-family:'Amiri',serif;font-size:22px;color:#F0E6CB;line-height:2;text-align:right;direction:rtl;margin-bottom:12px;padding:16px;background:rgba(212,168,83,0.05);border-radius:10px;border-right:3px solid rgba(212,168,83,0.3);}
-.dua-translit{font-size:13px;color:#A89060;font-style:italic;margin-bottom:8px;line-height:1.7;}
-.dua-translation{font-size:13.5px;color:#C4B48A;line-height:1.7;margin-bottom:12px;}
-.dua-source{display:inline-block;font-size:11px;padding:3px 10px;background:rgba(155,110,58,0.15);border:1px solid rgba(212,168,83,0.2);border-radius:10px;color:#D4A853;margin-bottom:12px;}
-.dua-occasion{font-size:11.5px;color:#8B7A58;margin-bottom:12px;}
-.dua-actions{display:flex;gap:8px;}
-.dua-btn{padding:6px 14px;border-radius:10px;font-size:11.5px;border:1px solid rgba(212,168,83,0.2);background:rgba(20,12,4,0.4);color:#C4B48A;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .15s;}
-.dua-btn:hover{background:rgba(155,110,58,0.2);color:#F5D06A;}
-::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:rgba(212,168,83,0.2);border-radius:4px;}
+.cat-header{margin-bottom:18px;padding:18px 22px;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;backdrop-filter:blur(8px);}
+.cat-header-ar{font-family:'Amiri',serif;font-size:26px;color:var(--gold-bright);margin-bottom:3px;}
+.cat-header-en{font-family:'Playfair Display',serif;font-size:15px;color:var(--text-p);margin-bottom:4px;}
+.cat-header-desc{font-size:11.5px;color:var(--text-m);}
 
+/* ── DUA CARD ────────────────────────────────────────────── */
+.dua-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;margin-bottom:10px;overflow:hidden;backdrop-filter:blur(6px);transition:border-color .2s;}
+.dua-card:hover{border-color:var(--border-s);}
+.dua-card.open{border-color:var(--border-s);}
+
+/* Card header (collapsed) */
+.dua-header{padding:13px 18px;display:flex;align-items:center;gap:12px;cursor:pointer;}
+.dua-num{width:28px;height:28px;min-width:28px;background:rgba(212,168,83,0.10);border:1px solid var(--border-s);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--gold);font-weight:700;}
+.dua-title-col{flex:1;min-width:0;}
+.dua-title-en{font-size:13.5px;font-weight:600;color:var(--text-p);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dua-title-ar{font-family:'Amiri',serif;font-size:12.5px;color:var(--gold);margin-top:1px;}
+.dua-badge{font-size:10px;padding:2px 9px;border-radius:12px;background:rgba(212,168,83,0.08);border:1px solid var(--border);color:var(--text-m);white-space:nowrap;flex-shrink:0;}
+.dua-chevron{color:var(--text-f);transition:transform .25s;flex-shrink:0;}
+.dua-card.open .dua-chevron{transform:rotate(90deg);}
+
+/* ── EXPANDED BODY ───────────────────────────────────────── */
+.dua-body{display:none;padding:0 20px 22px;}
+.dua-card.open .dua-body{display:block;}
+
+/* Source line */
+.dua-source-line{display:flex;align-items:center;gap:8px;padding:10px 0 14px;border-top:1px solid var(--border);margin-bottom:4px;flex-wrap:wrap;}
+.dua-source-chip{font-size:10.5px;padding:2px 10px;border-radius:12px;background:rgba(212,168,83,0.08);border:1px solid var(--border);color:var(--gold);font-weight:500;}
+.dua-occasion-chip{font-size:10.5px;color:var(--text-m);font-style:italic;}
+
+/* Arabic */
+.dua-arabic{font-family:'Amiri',serif;font-size:30px;line-height:2;direction:rtl;text-align:center;color:var(--text-h);margin-bottom:16px;padding:4px 0;}
+body.light .dua-arabic{color:#3D1E04;}
+
+/* Ornamental divider */
+.dua-ornament{text-align:center;font-size:16px;color:var(--ornament);letter-spacing:8px;margin-bottom:16px;}
+
+/* Transliteration box */
+.dua-translit-box{background:var(--bg-box);border:1px solid var(--border);border-left:3px solid var(--gold-dim);border-radius:12px;padding:13px 18px;font-size:13px;color:var(--text-m);font-style:italic;line-height:1.85;text-align:center;margin-bottom:13px;}
+
+/* Heart separator */
+.dua-heart-sep{text-align:center;color:var(--gold-dim);font-size:11px;letter-spacing:5px;margin-bottom:13px;}
+
+/* Translation box */
+.dua-translation-box{background:var(--bg-box);border:1px solid var(--border);border-left:3px solid rgba(212,168,83,0.15);border-radius:12px;padding:13px 18px;font-size:13.5px;color:var(--text-s);line-height:1.8;text-align:center;font-family:'Playfair Display',serif;margin-bottom:18px;}
+body.light .dua-translation-box{color:var(--text-p);}
+
+/* Origin & Benefits sections */
+.dua-section{border-radius:12px;padding:13px 16px;margin-bottom:12px;font-size:12.5px;line-height:1.75;}
+.dua-section-title{font-weight:600;font-size:11px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:7px;display:flex;align-items:center;gap:6px;}
+.dua-section-body{color:var(--text-s);line-height:1.8;}
+body.light .dua-section-body{color:var(--text-p);}
+
+.dua-origin{background:var(--origin-bg);border:1px solid var(--border);}
+.dua-origin .dua-section-title{color:var(--gold);}
+
+.dua-benefits{background:var(--benefits-bg);border:1px solid var(--benefits-border);}
+.dua-benefits .dua-section-title{color:var(--noorai-color);}
+
+/* Action buttons */
+.dua-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;}
+.dua-btn{display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:9px;border:1px solid var(--border);background:rgba(212,168,83,0.04);color:var(--text-m);font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s;}
+.dua-btn:hover{background:rgba(212,168,83,0.10);border-color:var(--border-s);color:var(--gold);}
+.dua-btn.noorai{border-color:var(--noorai-border);background:var(--noorai-bg);color:var(--noorai-color);}
+.dua-btn.noorai:hover{background:rgba(80,160,100,0.12);}
+
+/* Empty / loading states */
+.state-msg{padding:60px 20px;text-align:center;color:var(--text-m);font-size:13px;}
+
+/* FAB */
+.fab{position:fixed;bottom:28px;right:28px;z-index:100;width:52px;height:52px;background:linear-gradient(135deg,#9B6E3A,#D4A853);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(155,110,58,0.4);transition:transform .2s;}
+.fab:hover{transform:scale(1.08);}
+
+/* Toast */
+#qw-toast{position:fixed;bottom:36px;left:50%;transform:translateX(-50%);background:rgba(20,12,4,0.93);color:#F0DFA8;padding:10px 22px;border-radius:24px;font-size:13px;border:1px solid rgba(212,168,83,0.3);z-index:9999;pointer-events:none;opacity:0;transition:opacity .3s;}
+body.light #qw-toast{background:rgba(45,26,8,0.93);}
+
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:4px;}
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
 @media(max-width:768px){
   nav{padding:0 16px;height:56px;}
   .nav-links{display:none;}
-  .nav-points{font-size:11px;padding:5px 10px;}
   .page{padding-top:56px;}
   .page-header{padding:20px 16px 12px;}
   .page-header-ar{font-size:26px;}
-  .page-header-en{font-size:15px;}
   .search-wrap{padding:0 16px 14px;}
-  .duas-layout{
-    grid-template-columns:1fr;
-    padding:0 16px 60px;
-  }
-  .cat-sidebar{
-    position:static;
-    height:auto;
-    border-radius:12px;
-    padding:8px 0;
-    margin-bottom:16px;
-  }
-  .cat-title{display:none;}
-  /* Horizontal scroll pill row on mobile */
-  #catList{
-    display:flex;
-    flex-wrap:nowrap;
-    overflow-x:auto;
-    gap:6px;
-    padding:6px 12px;
-    scrollbar-width:none;
-  }
+  .duas-layout{grid-template-columns:1fr;padding:0 16px 70px;}
+  .cat-sidebar{position:static;height:auto;border-radius:12px;padding:6px 0;margin-bottom:14px;}
+  .cat-sidebar-title{display:none;}
+  #catList{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:4px 12px;scrollbar-width:none;}
   #catList::-webkit-scrollbar{display:none;}
-  .cat-item{
-    flex-shrink:0;
-    border-radius:20px;
-    border:1px solid rgba(212,168,83,0.2);
-    padding:6px 14px;
-    border-left:none;
-  }
-  .cat-item.active{border-color:rgba(212,168,83,0.5);background:rgba(155,110,58,0.18);}
-  .cat-item-ar{font-size:12px;}
-  .cat-item-en{display:none;}
+  .cat-item{flex-shrink:0;border-radius:20px;border:1px solid var(--border);padding:6px 12px;border-left:none;}
+  .cat-item.active{border-color:var(--gold);border-left:none;}
+  .cat-item-ar{display:none;}
   .duas-content{padding-left:0;}
-  .cat-header{padding:14px 16px;margin-bottom:14px;}
-  .cat-header-ar{font-size:20px;}
-  .dua-card-header{padding:12px 14px;}
-  .dua-body{padding:0 14px 14px;}
-  .dua-arabic{font-size:18px;padding:12px;}
-  .dua-actions{flex-wrap:wrap;gap:6px;}
+  .cat-header{padding:12px 16px;margin-bottom:12px;}
+  .dua-header{padding:11px 14px;}
+  .dua-body{padding:0 14px 18px;}
+  .dua-arabic{font-size:24px;}
+  .dua-actions{gap:6px;}
   .fab{bottom:16px;right:16px;width:46px;height:46px;}
 }
 </style>
 </head>
 <body>
 <div class="qw-bg"></div>
+
 <nav>
   <a href="index.html" class="nav-logo">
     <div class="nav-logo-icon">☽</div>
@@ -143,6 +238,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
   </div>
   <div class="nav-right">
     <div class="nav-points">⭐ 240 نور</div>
+    <button class="nav-btn" onclick="toggleTheme()" id="themeBtn">
+      <svg id="themeIcon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <span id="themeLabel">Light</span>
+    </button>
   </div>
 </nav>
 
@@ -150,17 +249,19 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
   <div class="page-header">
     <div class="page-header-ar">الأدعية والأذكار</div>
     <h1 class="page-header-en">Duas & Adhkar</h1>
-    <p class="page-header-desc">200+ authentic duas from Quran & Sunnah — Arabic, transliteration & English translation</p>
+    <p class="page-header-desc">Authentic duas from Quran & Sunnah — with origin stories, virtues, and transliteration</p>
   </div>
+
   <div class="search-wrap">
     <div class="search-bar">
-      <span>🔍</span>
-      <input type="text" placeholder="Search duas... البحث في الأدعية" oninput="searchDuas(this.value)">
+      <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search duas by title, meaning, or occasion…" oninput="searchDuas(this.value)" id="searchInput">
     </div>
   </div>
+
   <div class="duas-layout">
     <div class="cat-sidebar">
-      <div class="cat-title">الأقسام — Categories</div>
+      <div class="cat-sidebar-title">Categories</div>
       <div id="catList"></div>
     </div>
     <div class="duas-content">
@@ -170,111 +271,246 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
   </div>
 </div>
 
-<a href="chat.html" class="fab"><svg width="22" height="22" fill="none" stroke="#1A0F00" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
+<a href="chat.html" class="fab" title="Ask NoorAI">
+  <svg width="22" height="22" fill="none" stroke="#1A0F00" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</a>
+
+<div id="qw-toast"></div>
 
 <script>
-function showComingSoon(e) {
-  e.preventDefault();
-  let t = document.getElementById('qs-toast');
-  if (!t) {
-    t = document.createElement('div');
-    t.id = 'qs-toast';
-    t.style.cssText = 'position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:rgba(20,12,4,0.92);color:#F0DFA8;padding:12px 22px;border-radius:24px;font-size:13px;font-family:Plus Jakarta Sans,sans-serif;border:1px solid rgba(212,168,83,0.3);z-index:9999;pointer-events:none;transition:opacity .3s;';
-    document.body.appendChild(t);
-  }
-  t.textContent = 'Coming soon — In shaa Allah';
-  t.style.opacity = '1';
-  clearTimeout(t._to);
-  t._to = setTimeout(() => { t.style.opacity = '0'; }, 3000);
-}
-
 const API = '/api';
 let categories = [];
 let currentCat = '';
 let currentDuas = [];
-let openDuas = new Set();
+let openDuaId = null;
+let searchTimeout = null;
 
+// ── SVG helpers ──────────────────────────────────────
+const SVG_COPY = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+const SVG_SHARE = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>`;
+const SVG_NOOR = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`;
+const SVG_CHEV = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>`;
+
+// ── Toast ────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('qw-toast');
+  t.textContent = msg; t.style.opacity = '1';
+  clearTimeout(t._t);
+  t._t = setTimeout(() => { t.style.opacity = '0'; }, 2800);
+}
+
+// ── Theme ────────────────────────────────────────────
+function toggleTheme() {
+  const light = document.body.classList.toggle('light');
+  localStorage.setItem('qw_theme', light ? 'light' : 'dark');
+  updateThemeBtn(light);
+}
+function updateThemeBtn(light) {
+  const icon = document.getElementById('themeIcon');
+  const label = document.getElementById('themeLabel');
+  if (light) {
+    icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+    label.textContent = 'Dark';
+  } else {
+    icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    label.textContent = 'Light';
+  }
+}
+(function applyTheme() {
+  const light = localStorage.getItem('qw_theme') === 'light';
+  if (light) document.body.classList.add('light');
+  updateThemeBtn(light);
+})();
+
+// ── Coming soon toast ─────────────────────────────────
+function showComingSoon(e) {
+  e.preventDefault();
+  showToast('Coming soon — In shaa Allah');
+}
+
+// ── Render categories ─────────────────────────────────
 function renderCategories() {
   document.getElementById('catList').innerHTML = categories.map(c => `
-    <div class="cat-item ${c.category===currentCat?'active':''}" onclick="selectCat('${c.category}')">
-      <div class="cat-item-names">
-        <span class="cat-item-ar">${c.category_name_ar||c.category_name}</span>
+    <div class="cat-item ${c.category === currentCat ? 'active' : ''}" onclick="selectCat('${c.category}')">
+      <div>
         <span class="cat-item-en">${c.category_name}</span>
+        <span class="cat-item-ar">${c.category_name_ar || ''}</span>
       </div>
+      <span class="cat-count">${c.count || ''}</span>
     </div>`).join('');
 }
 
+// ── Select category ───────────────────────────────────
 async function selectCat(id) {
   currentCat = id;
-  openDuas.clear();
+  openDuaId = null;
+  document.getElementById('searchInput').value = '';
   renderCategories();
-  const res  = await fetch(`${API}/duas.php?action=list&category=${encodeURIComponent(id)}`);
-  const data = await res.json();
-  currentDuas = data.duas || [];
-  renderDuas();
-}
-
-function renderDuas() {
-  const cat = categories.find(c => c.category === currentCat);
-  document.getElementById('catHeader').innerHTML = cat
-    ? `<div class="cat-header-en">${cat.category_name}</div><div class="cat-header-desc">${currentDuas.length} duas</div>`
-    : '';
-  document.getElementById('duasList').innerHTML = currentDuas.map((d, i) => `
-    <div class="dua-card">
-      <div class="dua-card-header" onclick="toggleDua('${d.id}')">
-        <div class="dua-no">${i+1}</div>
-        <div class="dua-title-wrap">
-          <div class="dua-name-en">${d.sub_category||d.category_name}</div>
-          <div class="dua-name-ar">${d.arabic.substring(0,40)}…</div>
-        </div>
-        <span class="dua-expand-btn ${openDuas.has(d.id)?'open':''}">⌄</span>
-      </div>
-      <div class="dua-body ${openDuas.has(d.id)?'open':''}">
-        <div class="dua-arabic">${d.arabic}</div>
-        <div class="dua-translit">${d.transliteration}</div>
-        <div class="dua-translation">"${d.english}"</div>
-        ${d.source ? `<div><span class="dua-source">📜 ${d.source}${d.source_ref?' '+d.source_ref:''}</span></div>` : ''}
-        ${d.occasion ? `<div class="dua-occasion">🕐 When to recite: ${d.occasion}</div>` : ''}
-        <div class="dua-actions">
-          <button class="dua-btn" onclick="copyDua('${d.id}')">📋 Copy</button>
-          <button class="dua-btn">🔖 Save</button>
-          <button class="dua-btn" onclick="location.href='chat.html?q=Explain+${encodeURIComponent(d.sub_category||'this dua')}+'">✨ Ask NoorAI</button>
-        </div>
-      </div>
-    </div>`).join('');
-}
-
-function toggleDua(id) {
-  if (openDuas.has(id)) openDuas.delete(id);
-  else { openDuas.clear(); openDuas.add(id); }
-  renderDuas();
-}
-
-function copyDua(id) {
-  const d = currentDuas.find(x => x.id === id);
-  if (d) navigator.clipboard?.writeText(`${d.arabic}\n${d.transliteration}\n"${d.english}"\n— ${d.source||''}`);
-}
-
-async function searchDuas(q) {
-  if (!q || q.length < 2) { if (currentCat) selectCat(currentCat); return; }
-  const res  = await fetch(`${API}/search.php?q=${encodeURIComponent(q)}`);
-  const data = await res.json();
-  currentDuas = (data.results?.duas || []).map(r => ({...r, id: r.ref, sub_category: r.title}));
-  renderDuas();
-}
-
-async function init() {
-  const res  = await fetch(`${API}/duas.php?action=categories`);
-  const data = await res.json();
-  categories = data.categories || [];
-  if (categories.length) {
-    await selectCat(categories[0].category);
+  document.getElementById('duasList').innerHTML = '<div class="state-msg">Loading…</div>';
+  try {
+    const res  = await fetch(`${API}/duas.php?action=list&category=${encodeURIComponent(id)}`);
+    const data = await res.json();
+    currentDuas = data.duas || [];
+    renderDuas();
+  } catch(e) {
+    document.getElementById('duasList').innerHTML = '<div class="state-msg">Could not load duas. Please check your connection.</div>';
   }
 }
 
-init().catch(() => {
-  document.getElementById('duasList').innerHTML = '<p style="color:#8B7A58;padding:40px;text-align:center;">Database not yet connected — please import data first.</p>';
-});
+// ── Render a single dua card ──────────────────────────
+function renderDuaCard(d, i) {
+  const isOpen = openDuaId === String(d.id);
+  const title  = d.title || d.sub_category || 'Dua';
+  return `
+  <div class="dua-card ${isOpen ? 'open' : ''}" id="dua-${d.id}">
+    <div class="dua-header" onclick="toggleDua('${d.id}')">
+      <div class="dua-num">${i + 1}</div>
+      <div class="dua-title-col">
+        <div class="dua-title-en">${escHtml(title)}</div>
+        ${d.title_ar ? `<div class="dua-title-ar">${escHtml(d.title_ar)}</div>` : ''}
+      </div>
+      <span class="dua-badge">${escHtml(d.category_name || '')}</span>
+      <span class="dua-chevron">${SVG_CHEV}</span>
+    </div>
+    ${isOpen ? `
+    <div class="dua-body">
+      <div class="dua-source-line">
+        ${d.source ? `<span class="dua-source-chip">${escHtml(d.source)}${d.source_ref ? ' · ' + escHtml(d.source_ref) : ''}</span>` : ''}
+        ${d.occasion ? `<span class="dua-occasion-chip">When: ${escHtml(d.occasion)}</span>` : ''}
+      </div>
+      <div class="dua-arabic">${d.arabic}</div>
+      <div class="dua-ornament">— ✦ —</div>
+      <div class="dua-translit-box">${escHtml(d.transliteration || '')}</div>
+      <div class="dua-heart-sep">· · ♥ · ·</div>
+      <div class="dua-translation-box">${escHtml(d.english || '')}</div>
+      ${d.origin ? `
+      <div class="dua-section dua-origin">
+        <div class="dua-section-title">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Origin & Story
+        </div>
+        <div class="dua-section-body">${escHtml(d.origin)}</div>
+      </div>` : ''}
+      ${d.benefits ? `
+      <div class="dua-section dua-benefits">
+        <div class="dua-section-title">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Benefits & Virtues
+        </div>
+        <div class="dua-section-body">${escHtml(d.benefits)}</div>
+      </div>` : ''}
+      <div class="dua-actions">
+        <button class="dua-btn" onclick="copyDua('${d.id}',event)">${SVG_COPY} Copy Arabic</button>
+        <button class="dua-btn" onclick="shareDua('${d.id}',event)">${SVG_SHARE} Share</button>
+        <button class="dua-btn noorai" onclick="askNoorAI('${escHtml(title)}',event)">${SVG_NOOR} Ask NoorAI</button>
+      </div>
+    </div>` : ''}
+  </div>`;
+}
+
+// ── Render all duas ───────────────────────────────────
+function renderDuas() {
+  const cat = categories.find(c => c.category === currentCat);
+  document.getElementById('catHeader').innerHTML = cat
+    ? `<div class="cat-header-ar">${cat.category_name_ar || cat.category_name}</div>
+       <div class="cat-header-en">${cat.category_name}</div>
+       <div class="cat-header-desc">${currentDuas.length} duas</div>`
+    : `<div class="cat-header-en">Search Results</div><div class="cat-header-desc">${currentDuas.length} duas found</div>`;
+  document.getElementById('duasList').innerHTML = currentDuas.length
+    ? currentDuas.map((d, i) => renderDuaCard(d, i)).join('')
+    : '<div class="state-msg">No duas found.</div>';
+}
+
+// ── Toggle expand ─────────────────────────────────────
+function toggleDua(id) {
+  openDuaId = openDuaId === id ? null : id;
+  renderDuas();
+  if (openDuaId) {
+    const el = document.getElementById(`dua-${id}`);
+    if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
+  }
+}
+
+// ── Copy Arabic ───────────────────────────────────────
+function copyDua(id, e) {
+  e.stopPropagation();
+  const d = currentDuas.find(x => String(x.id) === String(id));
+  if (!d) return;
+  const text = `${d.arabic}\n\n${d.transliteration}\n\n"${d.english}"\n— ${d.source || ''}${d.source_ref ? ' ' + d.source_ref : ''}`;
+  navigator.clipboard?.writeText(text).then(() => showToast('Arabic copied'));
+}
+
+// ── Share ─────────────────────────────────────────────
+function shareDua(id, e) {
+  e.stopPropagation();
+  const d = currentDuas.find(x => String(x.id) === String(id));
+  if (!d) return;
+  const text = `${d.title || 'Dua'}\n\n${d.arabic}\n\n${d.transliteration}\n\n"${d.english}"\n\n— ${d.source || ''} ${d.source_ref || ''}\n\nvia QuranWise.in`;
+  if (navigator.share) {
+    navigator.share({ title: d.title || 'Dua', text }).catch(() => {});
+  } else {
+    navigator.clipboard?.writeText(text).then(() => showToast('Copied to share'));
+  }
+}
+
+// ── Ask NoorAI ─────────────────────────────────────────
+function askNoorAI(title, e) {
+  e.stopPropagation();
+  window.location.href = `chat.html?q=${encodeURIComponent('Tell me about the dua: ' + title)}`;
+}
+
+// ── Search ────────────────────────────────────────────
+function searchDuas(q) {
+  clearTimeout(searchTimeout);
+  if (!q || q.trim().length < 2) {
+    if (currentCat) selectCat(currentCat);
+    return;
+  }
+  searchTimeout = setTimeout(async () => {
+    try {
+      const res  = await fetch(`${API}/duas.php?action=search&q=${encodeURIComponent(q.trim())}`);
+      const data = await res.json();
+      currentDuas = data.duas || [];
+      currentCat  = '';
+      renderCategories();
+      renderDuas();
+    } catch(e) {}
+  }, 320);
+}
+
+// ── HTML escape ───────────────────────────────────────
+function escHtml(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── Init ──────────────────────────────────────────────
+async function init() {
+  try {
+    const res  = await fetch(`${API}/duas.php?action=categories`);
+    const data = await res.json();
+    categories = data.categories || [];
+    if (categories.length) {
+      const catParam = new URLSearchParams(location.search).get('cat') || '';
+      let target = categories[0];
+      if (catParam) {
+        target = categories.find(c => c.category === catParam)
+               || categories.find(c => c.category.includes(catParam))
+               || categories.find(c => c.category_name.toLowerCase().includes(catParam.toLowerCase()))
+               || categories[0];
+      }
+      await selectCat(target.category);
+    } else {
+      document.getElementById('duasList').innerHTML = '<div class="state-msg">No categories found. Please import the seed data first.</div>';
+    }
+  } catch(e) {
+    document.getElementById('duasList').innerHTML = '<div class="state-msg">Database not connected — import backend/seeds/duas.sql first.</div>';
+  }
+}
+init();
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
 </script>
 </body>
 </html>
