@@ -68,31 +68,52 @@ foreach ($duaKeywords as $kw) {
 $matchedDuas = [];
 if ($isDuaQuery) {
     try {
-        $duaSearch = file_get_contents(__DIR__ . '/duas.php?' . http_build_query([
-            'action' => 'by_query',
-            'q'      => $message
-        ]));
-        // duas.php is not callable via file_get_contents on shared hosting — use DB directly
-        $term = implode('* ', preg_split('/\s+/', trim($message))) . '*';
+        // Strip meta-words so "dua for travel" → "travel", "morning dua" → "morning"
+        $topic = preg_replace(
+            '/\b(dua|duas|du\'a|supplication|supplications|prayer|prayers|dhikr|wazifa|recite|recitation|for|a|an|the|of|some|about|me|us|my|give|teach|tell|what|is|how|when|should|i|to|do|make|say)\b/i',
+            ' ', $message
+        );
+        $topic = trim(preg_replace('/\s+/', ' ', $topic));
+        if (strlen($topic) < 2) $topic = $message;
+
+        $term = implode('* ', preg_split('/\s+/', $topic)) . '*';
+        $like  = '%' . $topic . '%';
+        $like2 = '%' . $message . '%'; // fallback to original message
+
         try {
             $stmt = db()->prepare(
                 "SELECT id, title, title_ar, category_name, arabic, transliteration,
                         english, source, source_ref, occasion, benefits
                  FROM duas
-                 WHERE MATCH(title, arabic, english, transliteration, tags, occasion)
+                 WHERE MATCH(title, arabic, english, transliteration, tags)
                  AGAINST(? IN BOOLEAN MODE)
                  LIMIT 3"
             );
             $stmt->execute([$term]);
             $matchedDuas = $stmt->fetchAll();
-        } catch (\Exception $e) {
-            $like = '%' . $message . '%';
+        } catch (\Exception $e) {}
+
+        // LIKE fallback on topic words
+        if (empty($matchedDuas)) {
+            $stmt = db()->prepare(
+                "SELECT id, title, title_ar, category_name, arabic, transliteration,
+                        english, source, source_ref, occasion, benefits
+                 FROM duas
+                 WHERE title LIKE ? OR tags LIKE ? OR occasion LIKE ? OR english LIKE ?
+                 LIMIT 3"
+            );
+            $stmt->execute([$like, $like, $like, $like]);
+            $matchedDuas = $stmt->fetchAll();
+        }
+
+        // Final fallback: original full message
+        if (empty($matchedDuas)) {
             $stmt = db()->prepare(
                 "SELECT id, title, title_ar, category_name, arabic, transliteration,
                         english, source, source_ref, occasion, benefits
                  FROM duas WHERE title LIKE ? OR english LIKE ? LIMIT 3"
             );
-            $stmt->execute([$like, $like]);
+            $stmt->execute([$like2, $like2]);
             $matchedDuas = $stmt->fetchAll();
         }
     } catch (\Exception $ignored) {}
@@ -101,14 +122,20 @@ if ($isDuaQuery) {
 // Inject matched duas as context into system prompt
 $fullSystem = $system;
 if (!empty($matchedDuas)) {
-    $duaContext = "\n\n━━━ RELEVANT DUAS FROM DATABASE ━━━\nThe user asked about duas. Here are matching duas from the QuranWise database — reference them naturally in your answer:\n";
+    $duaContext = "\n\n━━━ DUAS FROM QURANWISE DATABASE ━━━\n";
+    $duaContext .= "CRITICAL INSTRUCTION: The duas below are from our verified database. You MUST:\n";
+    $duaContext .= "1. Use ONLY these duas. Do NOT mention, invent, or suggest any other duas.\n";
+    $duaContext .= "2. Present the Arabic text, transliteration, and English EXACTLY as given — do not paraphrase them.\n";
+    $duaContext .= "3. You may explain context, benefits, or occasions in your own words.\n\n";
     foreach ($matchedDuas as $i => $d) {
-        $duaContext .= "\n" . ($i+1) . ". {$d['title']} ({$d['title_ar']})\n";
+        $duaContext .= ($i+1) . ". {$d['title']} ({$d['title_ar']})\n";
         $duaContext .= "   Arabic: {$d['arabic']}\n";
         $duaContext .= "   Transliteration: {$d['transliteration']}\n";
         $duaContext .= "   English: {$d['english']}\n";
-        $duaContext .= "   Source: {$d['source']} {$d['source_ref']}\n";
+        $duaContext .= "   Source: {$d['source']} — {$d['source_ref']}\n";
+        if (!empty($d['occasion'])) $duaContext .= "   When: {$d['occasion']}\n";
         if (!empty($d['benefits'])) $duaContext .= "   Benefits: {$d['benefits']}\n";
+        $duaContext .= "\n";
     }
     $fullSystem .= $duaContext;
 }
