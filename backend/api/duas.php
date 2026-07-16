@@ -6,16 +6,27 @@ $action = $_GET['action'] ?? 'categories';
 switch ($action) {
 
     case 'categories':
-        $rows = db()->query(
-            "SELECT DISTINCT category, category_name,
-             COALESCE(category_name_ar, category_name) AS category_name_ar,
-             COUNT(*) AS count
-             FROM duas GROUP BY category, category_name, category_name_ar
-             ORDER BY FIELD(category,
-               'morning-evening','quran-duas','protection','forgiveness',
-               'distress','prayer','food-drink','travel','knowledge','family'
-             ), category_name"
-        )->fetchAll();
+        try {
+            $rows = db()->query(
+                "SELECT DISTINCT category, category_name,
+                 COALESCE(category_name_ar, category_name) AS category_name_ar,
+                 COUNT(*) AS count
+                 FROM duas GROUP BY category, category_name, category_name_ar
+                 ORDER BY FIELD(category,
+                   'morning-evening','quran-duas','protection','forgiveness',
+                   'distress','prayer','food-drink','travel','knowledge','family'
+                 ), category_name"
+            )->fetchAll();
+        } catch (\Exception $e) {
+            // Fallback: category_name_ar column may not exist yet (pre-migration)
+            $rows = db()->query(
+                "SELECT DISTINCT category, category_name,
+                 category_name AS category_name_ar,
+                 COUNT(*) AS count
+                 FROM duas GROUP BY category, category_name
+                 ORDER BY category_name"
+            )->fetchAll();
+        }
         json_out(['categories' => $rows]);
         break;
 
@@ -47,8 +58,8 @@ switch ($action) {
     case 'search':
         $q = trim($_GET['q'] ?? '');
         if (strlen($q) < 2) { json_out(['duas' => []]); break; }
-        // Boolean fulltext search with wildcard fallback
         $term = implode('* ', preg_split('/\s+/', $q)) . '*';
+        $like = '%' . $q . '%';
         try {
             $stmt = db()->prepare(
                 "SELECT * FROM duas
@@ -58,16 +69,24 @@ switch ($action) {
             );
             $stmt->execute([$term]);
             $rows = $stmt->fetchAll();
+            // If fulltext returns nothing, try LIKE fallback
+            if (!$rows) {
+                $stmt = db()->prepare("SELECT * FROM duas WHERE title LIKE ? OR english LIKE ? OR transliteration LIKE ? LIMIT 20");
+                $stmt->execute([$like, $like, $like]);
+                $rows = $stmt->fetchAll();
+            }
         } catch (\Exception $e) {
-            // Fallback to LIKE if FULLTEXT fails
-            $like = '%' . $q . '%';
-            $stmt = db()->prepare(
-                "SELECT * FROM duas
-                 WHERE title LIKE ? OR english LIKE ? OR transliteration LIKE ?
-                 LIMIT 20"
-            );
-            $stmt->execute([$like, $like, $like]);
-            $rows = $stmt->fetchAll();
+            // FULLTEXT index missing — use LIKE
+            try {
+                $stmt = db()->prepare("SELECT * FROM duas WHERE title LIKE ? OR english LIKE ? OR transliteration LIKE ? LIMIT 20");
+                $stmt->execute([$like, $like, $like]);
+                $rows = $stmt->fetchAll();
+            } catch (\Exception $e2) {
+                // title column missing — search only on arabic/english
+                $stmt = db()->prepare("SELECT * FROM duas WHERE arabic LIKE ? OR english LIKE ? LIMIT 20");
+                $stmt->execute([$like, $like]);
+                $rows = $stmt->fetchAll();
+            }
         }
         json_out(['duas' => $rows]);
         break;
