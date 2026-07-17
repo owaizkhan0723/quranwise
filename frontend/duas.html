@@ -9,217 +9,494 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-/* ── THEME TOKENS ───────────────────────────────────────── */
-:root {
-  --bg-page:        #0D0906;
-  --bg-nav:         rgba(6,3,1,0.93);
-  --bg-card:        rgba(8,4,1,0.94);
-  --bg-card-hov:    rgba(155,110,58,0.14);
-  --bg-box:         rgba(180,130,50,0.07);
-  --bg-input:       rgba(8,4,1,0.92);
-  --bg-sidebar:     rgba(5,2,0,0.95);
-  --bg-overlay:     rgba(6,3,1,0.62);
-  --border:         rgba(212,168,83,0.13);
-  --border-s:       rgba(212,168,83,0.28);
-  --border-l:       rgba(212,168,83,0.40);
-  --text-h:         #F5D06A;
-  --text-p:         #E8D9BC;
-  --text-s:         #C4B48A;
-  --text-m:         #8B7A58;
-  --text-f:         #5A4A2A;
-  --gold:           #D4A853;
-  --gold-bright:    #F5D06A;
-  --gold-dim:       rgba(212,168,83,0.30);
-  --ornament:       rgba(212,168,83,0.35);
-  --origin-bg:      rgba(180,130,50,0.05);
-  --benefits-bg:    rgba(80,140,100,0.05);
-  --benefits-border:rgba(80,160,100,0.18);
-  --noorai-color:   #5DA878;
-  --noorai-border:  rgba(80,160,100,0.25);
-  --noorai-bg:      rgba(80,160,100,0.06);
+/* ── TOKENS ─────────────────────────────── */
+:root{
+  --bg-page:#0D0906;
+  --bg-nav:rgba(6,3,1,0.93);
+  --bg-card:rgba(14,8,2,0.96);
+  --bg-card-hov:rgba(155,110,58,0.10);
+  --bg-box:rgba(180,130,50,0.07);
+  --bg-input:rgba(10,6,2,0.95);
+  --border:rgba(212,168,83,0.12);
+  --border-s:rgba(212,168,83,0.26);
+  --border-l:rgba(212,168,83,0.42);
+  --text-h:#F5D06A;
+  --text-p:#E8D9BC;
+  --text-s:#C4B48A;
+  --text-m:#8B7A58;
+  --text-f:#5A4A2A;
+  --gold:#D4A853;
+  --gold-b:#F5D06A;
+  --gold-d:rgba(212,168,83,0.22);
+  --gold-tab:rgba(212,168,83,0.12);
+  --orn:rgba(212,168,83,0.28);
+  --shd:0 2px 20px rgba(0,0,0,0.5);
+  --shd-c:0 1px 8px rgba(0,0,0,0.35);
+  --origin-bg:rgba(180,130,50,0.05);
+  --ben-bg:rgba(80,140,100,0.05);
+  --ben-br:rgba(80,160,100,0.18);
+  --noor:#5DA878;
+  --noor-br:rgba(80,160,100,0.25);
+  --noor-bg:rgba(80,160,100,0.06);
+  --overlay:rgba(6,3,1,0.55);
 }
-body.light {
-  --bg-page:        #FAF4E8;
-  --bg-nav:         rgba(250,244,232,0.94);
-  --bg-card:        #FBF5E8;
-  --bg-card-hov:    #F5EDD8;
-  --bg-box:         #EDE0C8;
-  --bg-input:       #FBF5E8;
-  --bg-sidebar:     #F2E8D4;
-  --bg-overlay:     rgba(0,0,0,0);
-  --border:         rgba(160,110,40,0.15);
-  --border-s:       rgba(196,144,26,0.30);
-  --border-l:       rgba(196,144,26,0.50);
-  --text-h:         #6B3A1A;
-  --text-p:         #2D1A08;
-  --text-s:         #5A3A10;
-  --text-m:         #9B7040;
-  --text-f:         #B08040;
-  --gold:           #C4901A;
-  --gold-bright:    #8B5E1A;
-  --gold-dim:       rgba(196,144,26,0.28);
-  --ornament:       rgba(160,110,40,0.40);
-  --origin-bg:      rgba(196,144,26,0.06);
-  --benefits-bg:    rgba(60,130,80,0.05);
-  --benefits-border:rgba(60,130,80,0.20);
-  --noorai-color:   #3A7850;
-  --noorai-border:  rgba(60,130,80,0.28);
-  --noorai-bg:      rgba(60,130,80,0.06);
+body.light{
+  --bg-page:#F7F0E4;
+  --bg-nav:rgba(247,240,228,0.95);
+  --bg-card:#FDFAF3;
+  --bg-card-hov:#F0E8D4;
+  --bg-box:#EDE0C8;
+  --bg-input:#FDFAF3;
+  --border:rgba(160,110,40,0.14);
+  --border-s:rgba(196,144,26,0.28);
+  --border-l:rgba(196,144,26,0.50);
+  --text-h:#6B3A1A;
+  --text-p:#2D1A08;
+  --text-s:#5A3A10;
+  --text-m:#9B7040;
+  --text-f:#B08040;
+  --gold:#C4901A;
+  --gold-b:#8B5E1A;
+  --gold-d:rgba(196,144,26,0.22);
+  --gold-tab:rgba(196,144,26,0.10);
+  --orn:rgba(160,110,40,0.32);
+  --shd:0 2px 16px rgba(120,80,20,0.08);
+  --shd-c:0 1px 6px rgba(120,80,20,0.06);
+  --origin-bg:rgba(196,144,26,0.06);
+  --ben-bg:rgba(60,130,80,0.05);
+  --ben-br:rgba(60,130,80,0.20);
+  --noor:#3A7850;
+  --noor-br:rgba(60,130,80,0.28);
+  --noor-bg:rgba(60,130,80,0.06);
+  --overlay:rgba(0,0,0,0);
 }
 
-/* ── BASE ────────────────────────────────────────────────── */
+/* ── BASE ───────────────────────────────── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-page);min-height:100vh;color:var(--text-p);transition:background .25s,color .25s;}
 .qw-bg{position:fixed;inset:0;z-index:0;background:url('assets/backgrounds/bg_lanterns_crescent_full.jpg') no-repeat center top/cover;}
-.qw-bg::after{content:'';position:absolute;inset:0;background:var(--bg-overlay);transition:background .25s;}
+.qw-bg::after{content:'';position:absolute;inset:0;background:var(--overlay);transition:background .25s;}
 body.light .qw-bg{display:none;}
 
-/* ── NAV ─────────────────────────────────────────────────── */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;background:var(--bg-nav);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);transition:background .25s;}
+/* ── NAV ────────────────────────────────── */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;background:var(--bg-nav);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
 .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
 .nav-logo-icon{width:32px;height:32px;background:linear-gradient(135deg,#9B6E3A,#F5D06A);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;}
-.nav-logo-text{font-family:'Aref Ruqaa',serif;font-size:17px;color:var(--gold-bright);line-height:1;}
+.nav-logo-text{font-family:'Aref Ruqaa',serif;font-size:17px;color:var(--gold-b);line-height:1;}
 .nav-logo-sub{font-size:9px;color:var(--text-m);letter-spacing:.5px;text-transform:uppercase;}
 .nav-links{display:flex;align-items:center;gap:4px;}
 .nav-link{padding:7px 14px;border-radius:20px;font-size:13px;color:var(--text-s);text-decoration:none;transition:all .2s;font-weight:500;}
-.nav-link:hover,.nav-link.active{background:rgba(212,168,83,0.12);color:var(--gold-bright);}
+.nav-link:hover,.nav-link.active{background:rgba(212,168,83,0.12);color:var(--gold-b);}
 body.light .nav-link:hover,body.light .nav-link.active{background:rgba(196,144,26,0.12);color:var(--text-h);}
 .nav-right{display:flex;align-items:center;gap:10px;}
 .nav-points{display:flex;align-items:center;gap:5px;padding:6px 12px;background:rgba(212,168,83,0.1);border:1px solid var(--border-s);border-radius:20px;font-size:12px;color:var(--gold);font-weight:600;}
 .nav-btn{padding:6px 12px;border:1px solid var(--border);background:rgba(212,168,83,0.06);border-radius:20px;color:var(--text-m);font-size:12px;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .2s;}
 .nav-btn:hover{border-color:var(--border-s);color:var(--gold);}
 
-/* ── PAGE ────────────────────────────────────────────────── */
+/* ── PAGE WRAP ──────────────────────────── */
 .page{position:relative;z-index:1;padding-top:64px;min-height:100vh;}
-.page-header{padding:32px 40px 20px;text-align:center;}
-.page-header-ar{font-family:'Amiri',serif;font-size:34px;color:var(--gold-bright);line-height:1.4;margin-bottom:2px;}
-.page-header-en{font-family:'Playfair Display',serif;font-size:19px;color:var(--text-p);margin-bottom:6px;}
-.page-header-desc{font-size:12.5px;color:var(--text-m);max-width:480px;margin:0 auto;}
 
-/* ── SEARCH ──────────────────────────────────────────────── */
-.search-wrap{padding:0 40px 20px;max-width:900px;margin:0 auto;}
-.search-bar{display:flex;align-items:center;gap:10px;background:var(--bg-input);border:1px solid var(--border-s);border-radius:14px;padding:11px 18px;backdrop-filter:blur(8px);}
-.search-bar input{flex:1;background:none;border:none;outline:none;color:var(--text-p);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;}
-.search-bar input::placeholder{color:var(--text-f);}
-.search-icon{color:var(--text-m);flex-shrink:0;}
+/* ── HERO ───────────────────────────────── */
+.duas-hero{
+  position:relative;overflow:hidden;
+  padding:52px 40px 0;
+  border-bottom:1px solid var(--border);
+  background:rgba(0,0,0,0.12);
+}
+body.light .duas-hero{background:rgba(196,144,26,0.04);}
 
-/* ── LAYOUT ──────────────────────────────────────────────── */
-.duas-layout{display:grid;grid-template-columns:220px 1fr;gap:0;max-width:1200px;margin:0 auto;padding:0 24px 80px;}
-.cat-sidebar{background:var(--bg-sidebar);border:1px solid var(--border);border-radius:16px;padding:14px 0;height:fit-content;position:sticky;top:80px;backdrop-filter:blur(6px);}
-.cat-sidebar-title{padding:0 16px 10px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-m);border-bottom:1px solid var(--border);margin-bottom:4px;}
-.cat-item{display:flex;align-items:center;justify-content:space-between;padding:9px 16px;cursor:pointer;transition:background .15s;border-left:2px solid transparent;}
-.cat-item:hover{background:rgba(212,168,83,0.06);}
-.cat-item.active{background:rgba(155,110,58,0.12);border-left-color:var(--gold);}
-body.light .cat-item.active{background:rgba(196,144,26,0.10);border-left-color:var(--gold);}
-.cat-item-en{font-size:12px;color:var(--text-s);display:block;}
-.cat-item-ar{font-family:'Amiri',serif;font-size:12px;color:var(--text-m);display:block;}
-.cat-count{font-size:10px;color:var(--text-f);background:rgba(212,168,83,0.08);padding:2px 6px;border-radius:10px;flex-shrink:0;}
+.hero-geo{
+  position:absolute;right:-30px;top:-30px;
+  width:300px;height:300px;
+  pointer-events:none;opacity:0.055;
+}
+body.light .hero-geo{opacity:0.09;}
 
-/* ── DUAS CONTENT ────────────────────────────────────────── */
-.duas-content{padding-left:24px;}
-.cat-header{margin-bottom:18px;padding:18px 22px;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;backdrop-filter:blur(8px);}
-.cat-header-ar{font-family:'Amiri',serif;font-size:26px;color:var(--gold-bright);margin-bottom:3px;}
-.cat-header-en{font-family:'Playfair Display',serif;font-size:15px;color:var(--text-p);margin-bottom:4px;}
-.cat-header-desc{font-size:11.5px;color:var(--text-m);}
+.hero-body{
+  position:relative;max-width:660px;
+  margin:0 auto;text-align:center;
+  padding-bottom:0;
+}
+.hero-ar{
+  font-family:'Amiri',serif;
+  font-size:52px;
+  color:var(--gold-b);
+  line-height:1.25;
+  margin-bottom:8px;
+}
+body.light .hero-ar{color:var(--text-h);}
+.hero-en{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-weight:600;
+  color:var(--text-p);
+  margin-bottom:16px;
+}
+.hero-stats{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:6px 18px;
+  background:rgba(212,168,83,0.06);
+  border:1px solid var(--border);
+  border-radius:24px;
+  font-size:11.5px;color:var(--text-m);
+  margin-bottom:28px;
+}
+body.light .hero-stats{background:rgba(196,144,26,0.06);}
+.stat-dot{width:3px;height:3px;background:var(--gold-d);border-radius:50%;display:inline-block;}
 
-/* ── DUA CARD ────────────────────────────────────────────── */
-.dua-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;margin-bottom:10px;overflow:hidden;backdrop-filter:blur(6px);transition:border-color .2s;}
-.dua-card:hover{border-color:var(--border-s);}
-.dua-card.open{border-color:var(--border-s);}
+/* Search pinned to bottom of hero */
+.hero-search-wrap{
+  max-width:600px;margin:0 auto;
+  padding-bottom:28px;
+}
+.hero-search{
+  display:flex;align-items:center;gap:10px;
+  background:var(--bg-input);
+  border:1px solid var(--border-s);
+  border-radius:14px;
+  padding:13px 18px;
+  backdrop-filter:blur(12px);
+  box-shadow:var(--shd);
+  transition:border-color .2s;
+}
+.hero-search:focus-within{border-color:var(--gold);}
+.hero-search input{
+  flex:1;background:none;border:none;outline:none;
+  color:var(--text-p);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:14px;
+}
+.hero-search input::placeholder{color:var(--text-f);}
+.s-icon{color:var(--text-m);flex-shrink:0;}
 
-/* Card header (collapsed) */
-.dua-header{padding:13px 18px;display:flex;align-items:center;gap:12px;cursor:pointer;}
-.dua-num{width:28px;height:28px;min-width:28px;background:rgba(212,168,83,0.10);border:1px solid var(--border-s);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--gold);font-weight:700;}
-.dua-title-col{flex:1;min-width:0;}
-.dua-title-en{font-size:13.5px;font-weight:600;color:var(--text-p);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.dua-title-ar{font-family:'Amiri',serif;font-size:12.5px;color:var(--gold);margin-top:1px;}
-.dua-badge{font-size:10px;padding:2px 9px;border-radius:12px;background:rgba(212,168,83,0.08);border:1px solid var(--border);color:var(--text-m);white-space:nowrap;flex-shrink:0;}
-.dua-chevron{color:var(--text-f);transition:transform .25s;flex-shrink:0;}
-.dua-card.open .dua-chevron{transform:rotate(90deg);}
+/* ── CATEGORY TABS ──────────────────────── */
+.cat-tabs-wrap{
+  position:sticky;top:64px;z-index:40;
+  background:var(--bg-nav);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  padding:0 40px;
+}
+.cat-tabs{
+  display:flex;align-items:center;gap:6px;
+  overflow-x:auto;scrollbar-width:none;
+  padding:10px 0;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-x;
+}
+.cat-tabs::-webkit-scrollbar{display:none;}
+.cat-tab{
+  display:flex;align-items:center;gap:6px;
+  padding:7px 14px;
+  border-radius:20px;
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--text-m);
+  font-size:12.5px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:500;
+  cursor:pointer;
+  white-space:nowrap;flex-shrink:0;
+  transition:all .18s;
+  touch-action:manipulation;
+}
+.cat-tab svg{opacity:.7;flex-shrink:0;}
+.cat-tab:hover{background:var(--gold-tab);border-color:var(--border-s);color:var(--text-s);}
+.cat-tab:hover svg{opacity:1;}
+.cat-tab.active{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:#1A0F00;font-weight:600;
+}
+body.light .cat-tab.active{color:#0D0600;}
+.cat-tab.active svg{opacity:0.7;}
+.cat-tab-count{
+  font-size:10px;opacity:.65;font-weight:400;
+  background:rgba(0,0,0,0.12);
+  padding:1px 5px;border-radius:8px;
+}
+.cat-tab.active .cat-tab-count{background:rgba(0,0,0,0.18);}
 
-/* ── EXPANDED BODY ───────────────────────────────────────── */
-.dua-body{display:none;padding:0 20px 22px;}
-.dua-card.open .dua-body{display:block;}
+/* ── MAIN CONTENT ───────────────────────── */
+.duas-main{
+  max-width:840px;margin:0 auto;
+  padding:28px 24px 80px;
+}
 
-/* Source line */
-.dua-source-line{display:flex;align-items:center;gap:8px;padding:10px 0 14px;border-top:1px solid var(--border);margin-bottom:4px;flex-wrap:wrap;}
-.dua-source-chip{font-size:10.5px;padding:2px 10px;border-radius:12px;background:rgba(212,168,83,0.08);border:1px solid var(--border);color:var(--gold);font-weight:500;}
-.dua-occasion-chip{font-size:10.5px;color:var(--text-m);font-style:italic;}
+/* Section heading */
+.cat-section-head{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:20px;padding-bottom:16px;
+  border-bottom:1px solid var(--border);
+}
+.cat-head-icon{
+  width:36px;height:36px;
+  background:var(--gold-tab);
+  border:1px solid var(--border-s);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);flex-shrink:0;
+}
+.cat-head-text{flex:1;}
+.cat-head-ar{
+  font-family:'Amiri',serif;
+  font-size:22px;color:var(--gold-b);
+  line-height:1.2;
+}
+body.light .cat-head-ar{color:var(--text-h);}
+.cat-head-en{
+  font-size:13px;color:var(--text-m);
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+.cat-head-count{
+  font-size:11px;color:var(--text-m);
+  background:rgba(212,168,83,0.08);
+  border:1px solid var(--border);
+  padding:3px 12px;border-radius:14px;
+  white-space:nowrap;
+}
 
-/* Arabic */
-.dua-arabic{font-family:'Amiri',serif;font-size:30px;line-height:2;direction:rtl;text-align:center;color:var(--text-h);margin-bottom:16px;padding:4px 0;}
-body.light .dua-arabic{color:#3D1E04;}
+/* ── DUA CARD ───────────────────────────── */
+.dua-card{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  margin-bottom:12px;
+  overflow:hidden;
+  backdrop-filter:blur(8px);
+  box-shadow:var(--shd-c);
+  transition:border-color .2s,box-shadow .2s;
+}
+.dua-card:hover{
+  border-color:var(--border-s);
+  box-shadow:0 4px 24px rgba(0,0,0,0.28);
+}
+body.light .dua-card:hover{box-shadow:0 4px 20px rgba(120,80,20,0.10);}
+.dua-card.open{
+  border-color:var(--border-s);
+  box-shadow:0 6px 32px rgba(0,0,0,0.32);
+}
 
-/* Ornamental divider */
-.dua-ornament{text-align:center;font-size:16px;color:var(--ornament);letter-spacing:8px;margin-bottom:16px;}
+/* Collapsed header */
+.dua-collapsed{
+  padding:16px 18px 14px;
+  cursor:pointer;user-select:none;
+  touch-action:manipulation;
+}
+.dua-top-row{
+  display:flex;align-items:flex-start;gap:10px;
+  margin-bottom:10px;
+}
+.dua-num{
+  width:26px;height:26px;min-width:26px;
+  background:var(--gold-tab);
+  border:1px solid var(--border-s);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:var(--gold);
+  flex-shrink:0;margin-top:1px;
+}
+.dua-titles{flex:1;min-width:0;}
+.dua-t-en{
+  font-size:15px;font-weight:600;
+  color:var(--text-p);line-height:1.3;
+  margin-bottom:2px;
+}
+.dua-t-ar{
+  font-family:'Amiri',serif;
+  font-size:13px;color:var(--gold);
+  opacity:.75;direction:rtl;
+}
+.dua-badges{
+  display:flex;flex-direction:column;align-items:flex-end;
+  gap:4px;flex-shrink:0;
+}
+.badge-src{
+  font-size:10px;padding:2px 8px;border-radius:10px;
+  background:rgba(212,168,83,0.10);border:1px solid var(--border-s);
+  color:var(--gold);font-weight:600;letter-spacing:.2px;
+  white-space:nowrap;
+}
+.badge-cat{
+  font-size:10px;padding:2px 8px;border-radius:10px;
+  background:rgba(212,168,83,0.04);border:1px solid var(--border);
+  color:var(--text-m);white-space:nowrap;
+}
 
-/* Transliteration box */
-.dua-translit-label{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:5px;padding-left:4px;}
-.dua-translit-box{background:var(--bg-box);border:1px solid var(--border);border-left:3px solid var(--gold-dim);border-radius:12px;padding:13px 18px;font-size:13.5px;color:var(--text-p);font-style:italic;line-height:1.9;text-align:center;margin-bottom:5px;}
-.dua-translation-label{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:5px;padding-left:4px;}
+/* Arabic preview row */
+.dua-preview-ar{
+  font-family:'Amiri',serif;
+  font-size:21px;line-height:1.85;
+  direction:rtl;text-align:center;
+  color:var(--text-h);
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  padding:10px 6px 8px;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  margin-bottom:10px;
+}
+body.light .dua-preview-ar{color:#3D1E04;}
 
-/* Heart separator */
-.dua-heart-sep{text-align:center;color:var(--gold-dim);font-size:11px;letter-spacing:5px;margin-bottom:13px;}
+/* Occasion + expand row */
+.dua-foot-row{
+  display:flex;align-items:center;gap:8px;
+}
+.dua-occ{
+  flex:1;font-size:11.5px;color:var(--text-m);
+  font-style:italic;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.dua-expand-btn{
+  display:flex;align-items:center;gap:4px;
+  font-size:11px;color:var(--gold);font-weight:600;
+  flex-shrink:0;
+}
+.dua-chev{
+  transition:transform .28s ease;
+  color:var(--gold);
+}
+.dua-card.open .dua-chev{transform:rotate(90deg);}
 
-/* Translation box */
-.dua-translation-box{background:var(--bg-box);border:1px solid var(--border);border-left:3px solid rgba(212,168,83,0.15);border-radius:12px;padding:13px 18px;font-size:13.5px;color:var(--text-s);line-height:1.8;text-align:center;font-family:'Playfair Display',serif;margin-bottom:18px;}
-body.light .dua-translation-box{color:var(--text-p);}
+/* ── EXPANDED CONTENT ───────────────────── */
+.dua-body{
+  max-height:0;overflow:hidden;
+  transition:max-height .38s cubic-bezier(0.4,0,0.2,1);
+}
+.dua-card.open .dua-body{max-height:2400px;}
+.dua-body-inner{
+  padding:0 18px 22px;
+  border-top:1px solid var(--border);
+}
 
-/* Origin & Benefits sections */
-.dua-section{border-radius:12px;padding:13px 16px;margin-bottom:12px;font-size:12.5px;line-height:1.75;}
-.dua-section-title{font-weight:600;font-size:11px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:7px;display:flex;align-items:center;gap:6px;}
-.dua-section-body{color:var(--text-s);line-height:1.8;}
-body.light .dua-section-body{color:var(--text-p);}
+.dua-src-row{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 0 14px;flex-wrap:wrap;
+}
+.src-chip{
+  font-size:11px;padding:3px 11px;border-radius:12px;
+  background:rgba(212,168,83,0.10);border:1px solid var(--border-s);
+  color:var(--gold);font-weight:500;
+}
+.occ-chip{font-size:11px;color:var(--text-m);font-style:italic;}
 
-.dua-origin{background:var(--origin-bg);border:1px solid var(--border);}
-.dua-origin .dua-section-title{color:var(--gold);}
+.full-arabic{
+  font-family:'Amiri',serif;
+  font-size:30px;line-height:2.0;
+  direction:rtl;text-align:center;
+  color:var(--text-h);
+  margin-bottom:18px;padding:6px 0;
+}
+body.light .full-arabic{color:#3D1E04;}
 
-.dua-benefits{background:var(--benefits-bg);border:1px solid var(--benefits-border);}
-.dua-benefits .dua-section-title{color:var(--noorai-color);}
+.ornament{
+  text-align:center;font-size:14px;
+  color:var(--orn);letter-spacing:10px;
+  margin-bottom:18px;
+}
 
-/* Action buttons */
-.dua-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;}
-.dua-btn{display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:9px;border:1px solid var(--border);background:rgba(212,168,83,0.04);color:var(--text-m);font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s;}
+.label{
+  font-size:9.5px;font-weight:700;
+  letter-spacing:.10em;text-transform:uppercase;
+  color:var(--gold);opacity:.7;
+  margin-bottom:5px;padding-left:2px;
+}
+.translit-box{
+  background:var(--bg-box);
+  border:1px solid var(--border);
+  border-left:3px solid var(--gold-d);
+  border-radius:12px;
+  padding:13px 18px;
+  font-size:13.5px;color:var(--text-p);
+  font-style:italic;line-height:1.9;
+  text-align:center;margin-bottom:12px;
+}
+.heart-sep{
+  text-align:center;color:var(--gold-d);
+  font-size:10px;letter-spacing:6px;margin-bottom:12px;
+}
+.transl-box{
+  background:var(--bg-box);
+  border:1px solid var(--border);
+  border-left:3px solid rgba(212,168,83,0.12);
+  border-radius:12px;
+  padding:13px 18px;
+  font-size:13.5px;color:var(--text-s);
+  line-height:1.85;text-align:center;
+  font-family:'Playfair Display',serif;
+  margin-bottom:18px;
+}
+body.light .transl-box{color:var(--text-p);}
+
+.dua-section{border-radius:12px;padding:13px 15px;margin-bottom:10px;font-size:12.5px;line-height:1.75;}
+.sec-title{font-weight:600;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:7px;display:flex;align-items:center;gap:6px;}
+.sec-body{color:var(--text-s);line-height:1.82;}
+body.light .sec-body{color:var(--text-p);}
+.origin{background:var(--origin-bg);border:1px solid var(--border);}
+.origin .sec-title{color:var(--gold);}
+.benefits{background:var(--ben-bg);border:1px solid var(--ben-br);}
+.benefits .sec-title{color:var(--noor);}
+
+.dua-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+.dua-btn{
+  display:flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:9px;
+  border:1px solid var(--border);
+  background:rgba(212,168,83,0.04);
+  color:var(--text-m);font-size:12px;
+  font-family:inherit;cursor:pointer;
+  transition:all .15s;touch-action:manipulation;
+}
 .dua-btn:hover{background:rgba(212,168,83,0.10);border-color:var(--border-s);color:var(--gold);}
-.dua-btn.noorai{border-color:var(--noorai-border);background:var(--noorai-bg);color:var(--noorai-color);}
+.dua-btn.noorai{border-color:var(--noor-br);background:var(--noor-bg);color:var(--noor);}
 .dua-btn.noorai:hover{background:rgba(80,160,100,0.12);}
 
-/* Empty / loading states */
+/* ── LOADING / EMPTY ────────────────────── */
 .state-msg{padding:60px 20px;text-align:center;color:var(--text-m);font-size:13px;}
+.skel{border:1px solid var(--border);border-radius:16px;margin-bottom:12px;overflow:hidden;}
+.skel-body{padding:16px 18px;}
+.skel-line{height:12px;border-radius:6px;background:var(--border);margin-bottom:8px;animation:sk 1.4s ease-in-out infinite;}
+.skel-line.w60{width:60%;}
+.skel-line.w40{width:40%;}
+.skel-ar{height:40px;border-radius:8px;background:var(--border);margin:12px 0;animation:sk 1.4s ease-in-out infinite;}
+@keyframes sk{0%,100%{opacity:.4}50%{opacity:.9}}
 
 /* FAB */
 .fab{position:fixed;bottom:28px;right:28px;z-index:100;width:52px;height:52px;background:linear-gradient(135deg,#9B6E3A,#D4A853);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(155,110,58,0.4);transition:transform .2s;}
 .fab:hover{transform:scale(1.08);}
 
 /* Toast */
-#qw-toast{position:fixed;bottom:36px;left:50%;transform:translateX(-50%);background:rgba(20,12,4,0.93);color:#F0DFA8;padding:10px 22px;border-radius:24px;font-size:13px;border:1px solid rgba(212,168,83,0.3);z-index:9999;pointer-events:none;opacity:0;transition:opacity .3s;}
+#qw-toast{position:fixed;bottom:36px;left:50%;transform:translateX(-50%);background:rgba(20,12,4,0.93);color:#F0DFA8;padding:10px 22px;border-radius:24px;font-size:13px;border:1px solid rgba(212,168,83,0.3);z-index:9999;pointer-events:none;opacity:0;transition:opacity .3s;white-space:nowrap;}
 body.light #qw-toast{background:rgba(45,26,8,0.93);}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--gold-d);border-radius:4px;}
 
-::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:4px;}
-
-/* ── RESPONSIVE ──────────────────────────────────────────── */
+/* ── RESPONSIVE ─────────────────────────── */
 @media(max-width:768px){
   nav{padding:0 16px;height:56px;}
   .nav-links{display:none;}
   .page{padding-top:56px;}
-  .page-header{padding:20px 16px 12px;}
-  .page-header-ar{font-size:26px;}
-  .search-wrap{padding:0 16px 14px;}
-  .duas-layout{grid-template-columns:1fr;padding:0 16px 70px;}
-  .cat-sidebar{position:static;height:auto;border-radius:12px;padding:6px 0;margin-bottom:14px;}
-  .cat-sidebar-title{display:none;}
-  #catList{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:4px 12px;scrollbar-width:none;}
-  #catList::-webkit-scrollbar{display:none;}
-  .cat-item{flex-shrink:0;border-radius:20px;border:1px solid var(--border);padding:6px 12px;border-left:none;}
-  .cat-item.active{border-color:var(--gold);border-left:none;}
-  .cat-item-ar{display:none;}
-  .duas-content{padding-left:0;}
-  .cat-header{padding:12px 16px;margin-bottom:12px;}
-  .dua-header{padding:11px 14px;}
-  .dua-body{padding:0 14px 18px;}
-  .dua-arabic{font-size:24px;}
-  .dua-actions{gap:6px;}
+  .duas-hero{padding:28px 20px 0;}
+  .hero-ar{font-size:36px;}
+  .hero-en{font-size:18px;margin-bottom:12px;}
+  .hero-stats{font-size:10.5px;gap:7px;margin-bottom:22px;}
+  .hero-search-wrap{padding-bottom:22px;}
+  .cat-tabs-wrap{top:56px;padding:0 16px;}
+  .duas-main{padding:20px 14px 70px;}
+  .dua-collapsed{padding:13px 14px 11px;}
+  .dua-t-en{font-size:14px;}
+  .dua-preview-ar{font-size:19px;}
+  .dua-body-inner{padding:0 14px 18px;}
+  .full-arabic{font-size:25px;}
+  .cat-section-head{margin-bottom:14px;}
+  .hero-geo{width:190px;height:190px;right:-15px;top:-15px;}
   .fab{bottom:16px;right:16px;width:46px;height:46px;}
+}
+@media(max-width:400px){
+  .hero-ar{font-size:28px;}
+  .dua-preview-ar{font-size:17px;}
+  .full-arabic{font-size:21px;}
+  .dua-badges{display:none;}
 }
 </style>
 </head>
@@ -248,52 +525,101 @@ body.light #qw-toast{background:rgba(45,26,8,0.93);}
 </nav>
 
 <div class="page">
-  <div class="page-header">
-    <div class="page-header-ar">الأدعية والأذكار</div>
-    <h1 class="page-header-en">Duas & Adhkar</h1>
-    <p class="page-header-desc">Authentic duas from Quran & Sunnah — with origin stories, virtues, and transliteration</p>
+
+  <!-- HERO -->
+  <div class="duas-hero">
+    <svg class="hero-geo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(100,100)" stroke="#D4A853" fill="none" stroke-width="0.7">
+        <circle r="93"/><circle r="72"/><circle r="52"/>
+        <rect x="-54" y="-54" width="108" height="108"/>
+        <rect x="-54" y="-54" width="108" height="108" transform="rotate(45)"/>
+        <rect x="-34" y="-34" width="68" height="68"/>
+        <rect x="-34" y="-34" width="68" height="68" transform="rotate(45)"/>
+        <circle r="18"/><circle r="7" fill="#D4A853" opacity="0.5"/>
+        <line x1="0" y1="-93" x2="0" y2="93" opacity="0.35"/>
+        <line x1="-93" y1="0" x2="93" y2="0" opacity="0.35"/>
+        <line x1="-66" y1="-66" x2="66" y2="66" opacity="0.35"/>
+        <line x1="66" y1="-66" x2="-66" y2="66" opacity="0.35"/>
+        <circle cx="0" cy="-72" r="2.5" fill="#D4A853" opacity="0.7"/>
+        <circle cx="51" cy="-51" r="2.5" fill="#D4A853" opacity="0.7"/>
+        <circle cx="72" cy="0" r="2.5" fill="#D4A853" opacity="0.7"/>
+        <circle cx="51" cy="51" r="2.5" fill="#D4A853" opacity="0.7"/>
+        <circle cx="0" cy="72" r="2.5" fill="#D4A853" opacity="0.7"/>
+        <circle cx="-51" cy="51" r="2.5" fill="#D4A853" opacity="0.7"/>
+        <circle cx="-72" cy="0" r="2.5" fill="#D4A853" opacity="0.7"/>
+        <circle cx="-51" cy="-51" r="2.5" fill="#D4A853" opacity="0.7"/>
+      </g>
+    </svg>
+    <div class="hero-body">
+      <div class="hero-ar">الأدعية والأذكار</div>
+      <h1 class="hero-en">Duas & Adhkar</h1>
+      <div class="hero-stats">
+        <span>102+ Duas</span>
+        <span class="stat-dot"></span>
+        <span>12 Categories</span>
+        <span class="stat-dot"></span>
+        <span>Quran &amp; Sunnah</span>
+      </div>
+      <div class="hero-search-wrap">
+        <div class="hero-search">
+          <svg class="s-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" placeholder="Search duas by title, meaning, or occasion…" oninput="searchDuas(this.value)" autocomplete="off">
+        </div>
+      </div>
+    </div>
   </div>
 
-  <div class="search-wrap">
-    <div class="search-bar">
-      <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="text" placeholder="Search duas by title, meaning, or occasion…" oninput="searchDuas(this.value)" id="searchInput">
-    </div>
+  <!-- CATEGORY TABS -->
+  <div class="cat-tabs-wrap">
+    <div class="cat-tabs" id="catList"></div>
   </div>
 
-  <div class="duas-layout">
-    <div class="cat-sidebar">
-      <div class="cat-sidebar-title">Categories</div>
-      <div id="catList"></div>
-    </div>
-    <div class="duas-content">
-      <div class="cat-header" id="catHeader"></div>
-      <div id="duasList"></div>
-    </div>
+  <!-- CONTENT -->
+  <div class="duas-main">
+    <div id="catHeader"></div>
+    <div id="duasList"></div>
   </div>
 </div>
 
 <a href="chat.html" class="fab" title="Ask NoorAI">
   <svg width="22" height="22" fill="none" stroke="#1A0F00" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
 </a>
-
 <div id="qw-toast"></div>
 
 <script>
 const API = '/api';
 let categories = [];
-let currentCat = '';
+let currentCat  = '';
 let currentDuas = [];
-let openDuaId = null;
+let openDuaId   = null;
 let searchTimeout = null;
 
-// ── SVG helpers ──────────────────────────────────────
-const SVG_COPY = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
-const SVG_SHARE = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>`;
-const SVG_NOOR = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`;
-const SVG_CHEV = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>`;
+/* ── Category icons ──────────────────────────── */
+const CAT_ICONS = {
+  'morning-evening': `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>`,
+  'quran-duas':      `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+  'protection':      `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+  'forgiveness':     `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+  'distress':        `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18s1.5-2 3-2 3 2 4.5 2S13.5 16 15 16s3 2 4.5 2"/><path d="M3 12s1.5-2 3-2 3 2 4.5 2 3-2 4.5-2 3 2 4.5 2"/><path d="M3 6s1.5-2 3-2 3 2 4.5 2S13.5 4 15 4s3 2 4.5 2"/></svg>`,
+  'prayer':          `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`,
+  'food-drink':      `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>`,
+  'travel':          `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+  'knowledge':       `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+  'family':          `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  'health':          `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
+  'general':         `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+};
+const DEFAULT_ICON = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>`;
 
-// ── Toast ────────────────────────────────────────────
+/* ── SVG helpers ─────────────────────────────── */
+const SVG_COPY  = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+const SVG_SHARE = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>`;
+const SVG_NOOR  = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`;
+const SVG_CHEV  = `<svg class="dua-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>`;
+const SVG_BOOK  = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`;
+const SVG_STAR  = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+
+/* ── Toast ───────────────────────────────────── */
 function showToast(msg) {
   const t = document.getElementById('qw-toast');
   t.textContent = msg; t.style.opacity = '1';
@@ -301,7 +627,7 @@ function showToast(msg) {
   t._t = setTimeout(() => { t.style.opacity = '0'; }, 2800);
 }
 
-// ── Theme ────────────────────────────────────────────
+/* ── Theme ───────────────────────────────────── */
 function toggleTheme() {
   const light = document.body.classList.toggle('light');
   localStorage.setItem('qw_theme', light ? 'light' : 'dark');
@@ -309,46 +635,38 @@ function toggleTheme() {
 }
 function updateThemeBtn(light) {
   const icon = document.getElementById('themeIcon');
-  const label = document.getElementById('themeLabel');
+  const lbl  = document.getElementById('themeLabel');
   if (light) {
     icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
-    label.textContent = 'Dark';
+    lbl.textContent = 'Dark';
   } else {
     icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-    label.textContent = 'Light';
+    lbl.textContent = 'Light';
   }
 }
-(function applyTheme() {
+(function applyTheme(){
   const light = localStorage.getItem('qw_theme') === 'light';
   if (light) document.body.classList.add('light');
   updateThemeBtn(light);
 })();
 
-// ── Coming soon toast ─────────────────────────────────
-function showComingSoon(e) {
-  e.preventDefault();
-  showToast('Coming soon — In shaa Allah');
-}
-
-// ── Render categories ─────────────────────────────────
+/* ── Render category tabs ────────────────────── */
 function renderCategories() {
   document.getElementById('catList').innerHTML = categories.map(c => `
-    <div class="cat-item ${c.category === currentCat ? 'active' : ''}" onclick="selectCat('${c.category}')">
-      <div>
-        <span class="cat-item-en">${c.category_name}</span>
-        <span class="cat-item-ar">${c.category_name_ar || ''}</span>
-      </div>
-      <span class="cat-count">${c.count || ''}</span>
-    </div>`).join('');
+    <button class="cat-tab ${c.category === currentCat ? 'active' : ''}" onclick="selectCat('${c.category}')">
+      ${CAT_ICONS[c.category] || DEFAULT_ICON}
+      ${escHtml(c.category_name)}
+      <span class="cat-tab-count">${c.count || ''}</span>
+    </button>`).join('');
 }
 
-// ── Select category ───────────────────────────────────
+/* ── Select category ─────────────────────────── */
 async function selectCat(id) {
-  currentCat = id;
-  openDuaId = null;
+  currentCat  = id;
+  openDuaId   = null;
   document.getElementById('searchInput').value = '';
   renderCategories();
-  document.getElementById('duasList').innerHTML = '<div class="state-msg">Loading…</div>';
+  showSkeletons();
   try {
     const res  = await fetch(`${API}/duas.php?action=list&category=${encodeURIComponent(id)}`);
     const data = await res.json();
@@ -359,111 +677,162 @@ async function selectCat(id) {
   }
 }
 
-// ── Render a single dua card ──────────────────────────
+/* ── Skeleton loader ─────────────────────────── */
+function showSkeletons() {
+  document.getElementById('duasList').innerHTML = [1,2,3].map(() => `
+    <div class="skel">
+      <div class="skel-body">
+        <div class="skel-line w60"></div>
+        <div class="skel-line w40"></div>
+        <div class="skel-ar"></div>
+        <div class="skel-line w60"></div>
+      </div>
+    </div>`).join('');
+}
+
+/* ── Render collapsed card ───────────────────── */
 function renderDuaCard(d, i) {
-  const isOpen = openDuaId === String(d.id);
-  const title  = d.title || d.sub_category || 'Dua';
+  const title = d.title || d.sub_category || 'Dua';
   return `
-  <div class="dua-card ${isOpen ? 'open' : ''}" id="dua-${d.id}">
-    <div class="dua-header" onclick="toggleDua('${d.id}')">
-      <div class="dua-num">${i + 1}</div>
-      <div class="dua-title-col">
-        <div class="dua-title-en">${escHtml(title)}</div>
-        ${d.title_ar ? `<div class="dua-title-ar">${escHtml(d.title_ar)}</div>` : ''}
+  <div class="dua-card" id="dua-${d.id}">
+    <div class="dua-collapsed" onclick="toggleDua('${d.id}')">
+      <div class="dua-top-row">
+        <div class="dua-num">${i + 1}</div>
+        <div class="dua-titles">
+          <div class="dua-t-en">${escHtml(title)}</div>
+          ${d.title_ar ? `<div class="dua-t-ar">${escHtml(d.title_ar)}</div>` : ''}
+        </div>
+        <div class="dua-badges">
+          ${d.source ? `<span class="badge-src">${escHtml(d.source)}</span>` : ''}
+          ${d.category_name ? `<span class="badge-cat">${escHtml(d.category_name)}</span>` : ''}
+        </div>
       </div>
-      <span class="dua-badge">${escHtml(d.category_name || '')}</span>
-      <span class="dua-chevron">${SVG_CHEV}</span>
+      ${d.arabic ? `<div class="dua-preview-ar">${d.arabic}</div>` : ''}
+      <div class="dua-foot-row">
+        ${d.occasion ? `<span class="dua-occ">📍 ${escHtml(d.occasion)}</span>` : '<span class="dua-occ"></span>'}
+        <span class="dua-expand-btn">Read more ${SVG_CHEV}</span>
+      </div>
     </div>
-    ${isOpen ? `
-    <div class="dua-body">
-      <div class="dua-source-line">
-        ${d.source ? `<span class="dua-source-chip">${escHtml(d.source)}${d.source_ref ? ' · ' + escHtml(d.source_ref) : ''}</span>` : ''}
-        ${d.occasion ? `<span class="dua-occasion-chip">When: ${escHtml(d.occasion)}</span>` : ''}
-      </div>
-      <div class="dua-arabic">${d.arabic}</div>
-      <div class="dua-ornament">— ✦ —</div>
-      <div class="dua-translit-label">Transliteration</div>
-      <div class="dua-translit-box">${d.transliteration ? escHtml(d.transliteration) : '<em style="opacity:.5;font-size:12px;">Transliteration will appear after importing the updated duas — see backend/seeds/duas.sql</em>'}</div>
-      <div class="dua-heart-sep">· · ♥ · ·</div>
-      <div class="dua-translation-label">Translation</div>
-      <div class="dua-translation-box">${escHtml(d.english || '')}</div>
-      ${d.origin ? `
-      <div class="dua-section dua-origin">
-        <div class="dua-section-title">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          Origin & Story
-        </div>
-        <div class="dua-section-body">${escHtml(d.origin)}</div>
-      </div>` : ''}
-      ${d.benefits ? `
-      <div class="dua-section dua-benefits">
-        <div class="dua-section-title">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          Benefits & Virtues
-        </div>
-        <div class="dua-section-body">${escHtml(d.benefits)}</div>
-      </div>` : ''}
-      <div class="dua-actions">
-        <button class="dua-btn" onclick="copyDua('${d.id}',event)">${SVG_COPY} Copy Arabic</button>
-        <button class="dua-btn" onclick="shareDua('${d.id}',event)">${SVG_SHARE} Share</button>
-        <button class="dua-btn noorai" onclick="askNoorAI('${escHtml(title)}',event)">${SVG_NOOR} Ask NoorAI</button>
-      </div>
-    </div>` : ''}
+    <div class="dua-body" id="body-${d.id}"></div>
   </div>`;
 }
 
-// ── Render all duas ───────────────────────────────────
+/* ── Render expanded body (lazy) ─────────────── */
+function renderDuaExpanded(d) {
+  const title = d.title || d.sub_category || 'Dua';
+  return `
+  <div class="dua-body-inner">
+    <div class="dua-src-row">
+      ${d.source ? `<span class="src-chip">${escHtml(d.source)}${d.source_ref ? ' · ' + escHtml(d.source_ref) : ''}</span>` : ''}
+      ${d.occasion ? `<span class="occ-chip">When: ${escHtml(d.occasion)}</span>` : ''}
+    </div>
+    <div class="full-arabic">${d.arabic || ''}</div>
+    <div class="ornament">— ✦ —</div>
+    <div class="label">Transliteration</div>
+    <div class="translit-box">${d.transliteration ? escHtml(d.transliteration) : '<em style="opacity:.45;font-size:12px;">Import backend/seeds/duas.sql to see transliteration</em>'}</div>
+    <div class="heart-sep">· · ♥ · ·</div>
+    <div class="label">Translation</div>
+    <div class="transl-box">${escHtml(d.english || '')}</div>
+    ${d.origin ? `
+    <div class="dua-section origin">
+      <div class="sec-title">${SVG_BOOK} Origin &amp; Story</div>
+      <div class="sec-body">${escHtml(d.origin)}</div>
+    </div>` : ''}
+    ${d.benefits ? `
+    <div class="dua-section benefits">
+      <div class="sec-title">${SVG_STAR} Benefits &amp; Virtues</div>
+      <div class="sec-body">${escHtml(d.benefits)}</div>
+    </div>` : ''}
+    <div class="dua-actions">
+      <button class="dua-btn" onclick="copyDua('${d.id}',event)">${SVG_COPY} Copy Arabic</button>
+      <button class="dua-btn" onclick="shareDua('${d.id}',event)">${SVG_SHARE} Share</button>
+      <button class="dua-btn noorai" onclick="askNoorAI('${escHtml(title)}',event)">${SVG_NOOR} Ask NoorAI</button>
+    </div>
+  </div>`;
+}
+
+/* ── Toggle expand (smooth, lazy) ────────────── */
+function toggleDua(id) {
+  const card = document.getElementById(`dua-${id}`);
+  if (!card) return;
+  const wasOpen = card.classList.contains('open');
+
+  // Close previous
+  if (openDuaId && openDuaId !== String(id)) {
+    const prev = document.getElementById(`dua-${openDuaId}`);
+    if (prev) prev.classList.remove('open');
+  }
+
+  if (wasOpen) {
+    card.classList.remove('open');
+    openDuaId = null;
+  } else {
+    // Lazy-inject expanded HTML
+    const bodyEl = document.getElementById(`body-${id}`);
+    if (bodyEl && !bodyEl.dataset.loaded) {
+      const d = currentDuas.find(x => String(x.id) === String(id));
+      if (d) { bodyEl.innerHTML = renderDuaExpanded(d); bodyEl.dataset.loaded = '1'; }
+    }
+    card.classList.add('open');
+    openDuaId = String(id);
+    setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
+  }
+}
+
+/* ── Render section header + cards ───────────── */
 function renderDuas() {
   const cat = categories.find(c => c.category === currentCat);
+  const icon = cat ? (CAT_ICONS[cat.category] || DEFAULT_ICON) : DEFAULT_ICON;
   document.getElementById('catHeader').innerHTML = cat
-    ? `<div class="cat-header-ar">${cat.category_name_ar || cat.category_name}</div>
-       <div class="cat-header-en">${cat.category_name}</div>
-       <div class="cat-header-desc">${currentDuas.length} duas</div>`
-    : `<div class="cat-header-en">Search Results</div><div class="cat-header-desc">${currentDuas.length} duas found</div>`;
+    ? `<div class="cat-section-head">
+        <div class="cat-head-icon">${icon}</div>
+        <div class="cat-head-text">
+          <div class="cat-head-ar">${cat.category_name_ar || cat.category_name}</div>
+          <div class="cat-head-en">${cat.category_name}</div>
+        </div>
+        <span class="cat-head-count">${currentDuas.length} duas</span>
+       </div>`
+    : `<div class="cat-section-head">
+        <div class="cat-head-text">
+          <div class="cat-head-en" style="font-size:16px;font-weight:600;color:var(--text-p)">Search Results</div>
+        </div>
+        <span class="cat-head-count">${currentDuas.length} found</span>
+       </div>`;
+
   document.getElementById('duasList').innerHTML = currentDuas.length
     ? currentDuas.map((d, i) => renderDuaCard(d, i)).join('')
     : '<div class="state-msg">No duas found.</div>';
 }
 
-// ── Toggle expand ─────────────────────────────────────
-function toggleDua(id) {
-  openDuaId = openDuaId === id ? null : id;
-  renderDuas();
-  if (openDuaId) {
-    const el = document.getElementById(`dua-${id}`);
-    if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
-  }
-}
-
-// ── Copy Arabic ───────────────────────────────────────
+/* ── Copy Arabic ─────────────────────────────── */
 function copyDua(id, e) {
   e.stopPropagation();
   const d = currentDuas.find(x => String(x.id) === String(id));
   if (!d) return;
-  const text = `${d.arabic}\n\n${d.transliteration}\n\n"${d.english}"\n— ${d.source || ''}${d.source_ref ? ' ' + d.source_ref : ''}`;
-  navigator.clipboard?.writeText(text).then(() => showToast('Arabic copied'));
+  const text = `${d.arabic}\n\n${d.transliteration || ''}\n\n"${d.english}"\n— ${d.source || ''}${d.source_ref ? ' ' + d.source_ref : ''}`;
+  navigator.clipboard?.writeText(text).then(() => showToast('Arabic copied ✓'));
 }
 
-// ── Share ─────────────────────────────────────────────
+/* ── Share ───────────────────────────────────── */
 function shareDua(id, e) {
   e.stopPropagation();
   const d = currentDuas.find(x => String(x.id) === String(id));
   if (!d) return;
-  const text = `${d.title || 'Dua'}\n\n${d.arabic}\n\n${d.transliteration}\n\n"${d.english}"\n\n— ${d.source || ''} ${d.source_ref || ''}\n\nvia QuranWise.in`;
+  const text = `${d.title || 'Dua'}\n\n${d.arabic}\n\n${d.transliteration || ''}\n\n"${d.english}"\n— ${d.source || ''} ${d.source_ref || ''}\n\nvia QuranWise.in`;
   if (navigator.share) {
     navigator.share({ title: d.title || 'Dua', text }).catch(() => {});
   } else {
-    navigator.clipboard?.writeText(text).then(() => showToast('Copied to share'));
+    navigator.clipboard?.writeText(text).then(() => showToast('Copied to share ✓'));
   }
 }
 
-// ── Ask NoorAI ─────────────────────────────────────────
+/* ── Ask NoorAI ──────────────────────────────── */
 function askNoorAI(title, e) {
   e.stopPropagation();
   window.location.href = `chat.html?q=${encodeURIComponent('Tell me about the dua: ' + title)}`;
 }
 
-// ── Search ────────────────────────────────────────────
+/* ── Search ──────────────────────────────────── */
 function searchDuas(q) {
   clearTimeout(searchTimeout);
   if (!q || q.trim().length < 2) {
@@ -471,6 +840,7 @@ function searchDuas(q) {
     return;
   }
   searchTimeout = setTimeout(async () => {
+    showSkeletons();
     try {
       const res  = await fetch(`${API}/duas.php?action=search&q=${encodeURIComponent(q.trim())}`);
       const data = await res.json();
@@ -482,13 +852,14 @@ function searchDuas(q) {
   }, 320);
 }
 
-// ── HTML escape ───────────────────────────────────────
+/* ── HTML escape ─────────────────────────────── */
 function escHtml(s) {
   return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-// ── Init ──────────────────────────────────────────────
+/* ── Init ────────────────────────────────────── */
 async function init() {
+  showSkeletons();
   try {
     const res  = await fetch(`${API}/duas.php?action=categories`);
     const data = await res.json();
@@ -504,7 +875,8 @@ async function init() {
       }
       await selectCat(target.category);
     } else {
-      document.getElementById('duasList').innerHTML = '<div class="state-msg">No categories found. Please import the seed data first.</div>';
+      document.getElementById('catList').innerHTML = '';
+      document.getElementById('duasList').innerHTML = '<div class="state-msg">No duas yet — import backend/seeds/duas.sql via phpMyAdmin first.</div>';
     }
   } catch(e) {
     document.getElementById('duasList').innerHTML = '<div class="state-msg">Database not connected — import backend/seeds/duas.sql first.</div>';
