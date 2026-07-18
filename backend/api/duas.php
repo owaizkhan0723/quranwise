@@ -7,6 +7,7 @@ switch ($action) {
 
     case 'categories':
         try {
+            $popular_count = db()->query("SELECT COUNT(*) FROM duas WHERE is_popular = 1")->fetchColumn();
             $rows = db()->query(
                 "SELECT DISTINCT category, category_name,
                  COALESCE(category_name_ar, category_name) AS category_name_ar,
@@ -18,8 +19,14 @@ switch ($action) {
                    'health','general','sleep','wudu','home','marriage','rizq'
                  ), category_name"
             )->fetchAll();
+            // Prepend virtual "popular" category
+            array_unshift($rows, [
+                'category'        => 'popular',
+                'category_name'   => 'Most Popular',
+                'category_name_ar'=> 'الأكثر شيوعاً',
+                'count'           => (int)$popular_count,
+            ]);
         } catch (\Exception $e) {
-            // Fallback: category_name_ar column may not exist yet (pre-migration)
             $rows = db()->query(
                 "SELECT DISTINCT category, category_name,
                  category_name AS category_name_ar,
@@ -33,7 +40,9 @@ switch ($action) {
 
     case 'list':
         $cat = $_GET['category'] ?? '';
-        if ($cat) {
+        if ($cat === 'popular') {
+            $stmt = db()->query("SELECT * FROM duas WHERE is_popular = 1 ORDER BY id");
+        } elseif ($cat) {
             $stmt = db()->prepare("SELECT * FROM duas WHERE category = ? ORDER BY id");
             $stmt->execute([$cat]);
         } else {

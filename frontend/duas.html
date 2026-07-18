@@ -321,6 +321,14 @@ body.light .dua-card:hover{box-shadow:0 4px 20px rgba(120,80,20,0.10);}
   background:rgba(212,168,83,0.04);border:1px solid var(--border);
   color:var(--text-m);white-space:nowrap;
 }
+.badge-popular{
+  display:inline-flex;align-items:center;gap:3px;
+  font-size:9px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+  padding:2px 7px;border-radius:10px;white-space:nowrap;
+  background:linear-gradient(135deg,rgba(212,168,83,0.18),rgba(245,208,106,0.10));
+  border:1px solid var(--gold);color:var(--gold-bright);
+}
+.badge-popular svg{flex-shrink:0;}
 
 /* Arabic preview row */
 .dua-preview-ar{
@@ -596,6 +604,7 @@ let searchTimeout = null;
 
 /* ── Category icons ──────────────────────────── */
 const CAT_ICONS = {
+  'popular':         `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
   'morning-evening': `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>`,
   'quran-duas':      `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
   'protection':      `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
@@ -708,6 +717,7 @@ function renderDuaCard(d, i) {
           ${d.title_ar ? `<div class="dua-t-ar">${escHtml(d.title_ar)}</div>` : ''}
         </div>
         <div class="dua-badges">
+          ${d.is_popular == 1 ? `<span class="badge-popular"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Popular</span>` : ''}
           ${d.source ? `<span class="badge-src">${escHtml(d.source)}</span>` : ''}
           ${d.category_name ? `<span class="badge-cat">${escHtml(d.category_name)}</span>` : ''}
         </div>
