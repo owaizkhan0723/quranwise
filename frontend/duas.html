@@ -847,7 +847,7 @@ function shareDua(id, e) {
   if (navigator.share) {
     navigator.share({ title: d.title || 'Dua', text }).catch(() => {});
   } else {
-    navigator.clipboard?.writeText(text).then(() => showToast('Copied to share ✓'));
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
   }
 }
 

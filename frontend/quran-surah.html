@@ -708,9 +708,7 @@ function shareAyah(no) {
   if (navigator.share) {
     navigator.share({title: `Quran ${surahNo}:${no}`, text, url}).catch(() => {});
   } else {
-    navigator.clipboard?.writeText(url)
-      .then(() => showToast('Link copied to clipboard'))
-      .catch(() => showToast('Copy the URL from your address bar'));
+    window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n\n' + url), '_blank');
   }
 }
 

@@ -1345,6 +1345,10 @@ function addAIMessage(text, duas) {
             <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             Copy
           </button>
+          <button class="ai-action-btn" onclick="shareWA(this)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.884 2C6.395 2 1.947 6.448 1.947 11.937c0 1.936.56 3.74 1.527 5.27L2 22l4.91-1.436A9.912 9.912 0 0011.884 21.874c5.489 0 9.937-4.448 9.937-9.937C21.821 6.448 17.373 2 11.884 2zm0 18.127a8.187 8.187 0 01-4.163-1.136l-.299-.178-3.099.905.938-3.02-.195-.31a8.165 8.165 0 01-1.265-4.392c0-4.523 3.675-8.199 8.199-8.199 4.523 0 8.198 3.676 8.198 8.2 0 4.522-3.675 8.13-8.314 8.13z"/></svg>
+            Share
+          </button>
         </div>
       </div>
     </div>`;
@@ -1357,6 +1361,16 @@ function copyMsg(btn) {
   navigator.clipboard.writeText(text);
   btn.textContent = 'Copied!';
   setTimeout(() => btn.innerHTML = `<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy`, 2000);
+}
+
+function shareWA(btn) {
+  const text = btn.closest('.ai-content').querySelector('.ai-bubble').innerText;
+  const shareText = text.slice(0, 600) + (text.length > 600 ? '…' : '') + '\n\n— NoorAI on QuranWise.in';
+  if (navigator.share) {
+    navigator.share({ title: 'NoorAI Answer', text: shareText }).catch(() => {});
+  } else {
+    window.open('https://wa.me/?text=' + encodeURIComponent(shareText), '_blank');
+  }
 }
 
 function addUserMessage(msg) {
