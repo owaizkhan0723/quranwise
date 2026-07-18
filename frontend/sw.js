@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'qw-shell-v1';
-const API_CACHE   = 'qw-api-v1';
+const SHELL_CACHE = 'qw-shell-v2';
+const API_CACHE   = 'qw-api-v2';
 
 const SHELL = ['/quran.html', '/quran-surah.html', '/index.html', '/duas.html', '/chat.html'];
 
