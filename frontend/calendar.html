@@ -290,25 +290,30 @@ body.light .loc-btn{background:rgba(196,144,26,0.12);border-color:rgba(212,168,8
   <div class="cal-content" id="ct-prayer">
     <div style="max-width:600px;">
       <div class="loc-selector" style="margin-bottom:20px;">
-        <select class="loc-select">
-          <option>India</option><option>UAE</option><option>Saudi Arabia</option>
+        <select class="loc-select" id="ptCountrySelect" onchange="updatePtCities()">
+          <option value="India">India</option>
+          <option value="United Arab Emirates">UAE</option>
+          <option value="Saudi Arabia">Saudi Arabia</option>
+          <option value="United Kingdom">United Kingdom</option>
+          <option value="United States">United States</option>
+          <option value="Pakistan">Pakistan</option>
+          <option value="Bangladesh">Bangladesh</option>
+          <option value="Malaysia">Malaysia</option>
+          <option value="Indonesia">Indonesia</option>
+          <option value="Turkey">Turkey</option>
         </select>
-        <select class="loc-select">
+        <select class="loc-select" id="ptCitySelect">
           <option>New Delhi</option><option>Mumbai</option><option>Hyderabad</option>
+          <option>Chennai</option><option>Kolkata</option><option>Bengaluru</option>
         </select>
-        <button class="loc-btn">Update</button>
+        <button class="loc-btn" onclick="fetchPrayerTimes()">Update</button>
       </div>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        ${['Fajr|الفجر|04:18|Dawn prayer','Sunrise|الشروق|05:44|Sun rises — prayer forbidden','Dhuhr|الظهر|12:22|Midday prayer','Asr|العصر|15:48|Afternoon prayer','Maghrib|المغرب|19:08|Sunset prayer','Isha|العشاء|20:32|Night prayer'].map(p=>{
-          const [en,ar,time,desc]=p.split('|');
-          return `<div style="display:flex;align-items:center;gap:16px;padding:16px 20px;background:rgba(20,12,4,0.65);border:1px solid rgba(212,168,83,0.12);border-radius:13px;backdrop-filter:blur(6px);">
-            <div style="min-width:80px;font-family:'Amiri',serif;font-size:18px;color:#F5D06A;">${ar}</div>
-            <div style="flex:1;"><div style="font-size:14px;font-weight:600;color:#E8D9BC;">${en}</div><div style="font-size:11px;color:#8B7A58;">${desc}</div></div>
-            <div style="font-family:'Playfair Display',serif;font-size:22px;color:#F5D06A;font-weight:700;">${time}</div>
-          </div>`;
-        }).join('')}
+      <div id="prayerTimesDisplay" style="display:flex;flex-direction:column;gap:10px;">
+        <div style="text-align:center;padding:32px;color:#8B7A58;font-size:13px;">Loading prayer times…</div>
       </div>
-      <div style="margin-top:12px;font-size:11px;color:#5A4A2A;text-align:center;">Times are approximate. Verify with local masjid. Calculation method: University of Islamic Sciences, Karachi.</div>
+      <div id="ptDisclaimer" style="margin-top:12px;font-size:11px;color:#5A4A2A;text-align:center;display:none;">
+        Times are calculated using the University of Islamic Sciences, Karachi method. Verify with your local masjid.
+      </div>
     </div>
   </div>
 </div>
@@ -419,6 +424,64 @@ document.getElementById('greg-day').textContent = now.toLocaleDateString('en-GB'
 renderCalendar();
 renderEvents();
 renderRamadan();
+
+// ── Prayer Times (Aladhan API) ─────────────────────────────
+const PT_CITIES = {
+  'India':['New Delhi','Mumbai','Hyderabad','Chennai','Kolkata','Bengaluru','Lucknow','Jaipur'],
+  'United Arab Emirates':['Dubai','Abu Dhabi','Sharjah'],
+  'Saudi Arabia':['Makkah','Madinah','Riyadh','Jeddah'],
+  'United Kingdom':['London','Birmingham','Manchester','Bradford'],
+  'United States':['New York','Chicago','Los Angeles','Houston'],
+  'Pakistan':['Karachi','Lahore','Islamabad','Peshawar'],
+  'Bangladesh':['Dhaka','Chittagong','Sylhet'],
+  'Malaysia':['Kuala Lumpur','Penang','Johor Bahru'],
+  'Indonesia':['Jakarta','Surabaya','Bandung'],
+  'Turkey':['Istanbul','Ankara','Izmir']
+};
+const PT_META = [
+  {key:'Fajr',ar:'الفجر',desc:'Dawn — beginning of fasting'},
+  {key:'Sunrise',ar:'الشروق',desc:'Sunrise — prayer forbidden'},
+  {key:'Dhuhr',ar:'الظهر',desc:'Midday prayer'},
+  {key:'Asr',ar:'العصر',desc:'Afternoon prayer'},
+  {key:'Maghrib',ar:'المغرب',desc:'Sunset — break fast here'},
+  {key:'Isha',ar:'العشاء',desc:'Night prayer'}
+];
+function updatePtCities() {
+  const c = document.getElementById('ptCountrySelect').value;
+  const sel = document.getElementById('ptCitySelect');
+  sel.innerHTML = (PT_CITIES[c]||[]).map(x=>`<option>${x}</option>`).join('');
+}
+async function fetchPrayerTimes() {
+  const city = document.getElementById('ptCitySelect').value;
+  const country = document.getElementById('ptCountrySelect').value;
+  const display = document.getElementById('prayerTimesDisplay');
+  const disclaimer = document.getElementById('ptDisclaimer');
+  display.innerHTML = '<div style="text-align:center;padding:32px;color:#8B7A58;font-size:13px;">Fetching times for ' + city + '…</div>';
+  disclaimer.style.display = 'none';
+  try {
+    const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=1`);
+    const data = await res.json();
+    if (data.code !== 200) throw new Error('API error');
+    const t = data.data.timings;
+    const isLight = document.body.classList.contains('light');
+    const cardBg = isLight ? '#F2E8D4' : 'rgba(20,12,4,0.65)';
+    const cardBorder = isLight ? 'rgba(160,110,40,0.20)' : 'rgba(212,168,83,0.12)';
+    const arColor = isLight ? '#6B3A1A' : '#F5D06A';
+    const enColor = isLight ? '#2D1A08' : '#E8D9BC';
+    const descColor = isLight ? '#9B7040' : '#8B7A58';
+    const timeColor = isLight ? '#6B3A1A' : '#F5D06A';
+    display.innerHTML = PT_META.map(m => `
+      <div style="display:flex;align-items:center;gap:16px;padding:16px 20px;background:${cardBg};border:1px solid ${cardBorder};border-radius:13px;backdrop-filter:blur(6px);">
+        <div style="min-width:80px;font-family:'Amiri',serif;font-size:18px;color:${arColor};">${m.ar}</div>
+        <div style="flex:1;"><div style="font-size:14px;font-weight:600;color:${enColor};">${m.key}</div><div style="font-size:11px;color:${descColor};">${m.desc}</div></div>
+        <div style="font-family:'Playfair Display',serif;font-size:22px;color:${timeColor};font-weight:700;">${t[m.key]||'—'}</div>
+      </div>`).join('');
+    disclaimer.style.display = 'block';
+  } catch(e) {
+    display.innerHTML = '<div style="text-align:center;padding:24px;color:#8B7A58;font-size:13px;">Could not load times. Check your connection and try again.</div>';
+  }
+}
+fetchPrayerTimes();
 </script>
 <script>
 function toggleTheme(){const l=document.body.classList.toggle('light');localStorage.setItem('qw_theme',l?'light':'dark');document.getElementById('themeBtn').textContent=l?'🌙':'☀';}

@@ -66,6 +66,33 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
 .ask-btn{width:100%;padding:12px;background:linear-gradient(135deg,rgba(155,110,58,0.25),rgba(212,168,83,0.1));border:1px solid rgba(212,168,83,0.25);border-radius:10px;color:#F5D06A;font-size:13px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;}
 .ask-btn:hover{background:linear-gradient(135deg,rgba(155,110,58,0.4),rgba(212,168,83,0.2));}
 ::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:rgba(212,168,83,0.2);border-radius:4px;}
+.nav-btn{padding:7px 14px;border-radius:20px;font-size:12px;border:1px solid rgba(212,168,83,0.2);background:rgba(20,12,4,0.5);color:#C4B48A;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;}
+.nav-btn:hover{background:rgba(155,110,58,0.15);color:#F5D06A;}
+/* Light mode */
+body.light{background:#FAF4E8;}
+body.light .qw-bg{display:none;}
+body.light nav{background:rgba(250,244,232,0.94);border-bottom-color:rgba(160,110,40,0.18);}
+body.light .nav-logo-text{color:#6B3A1A;}body.light .nav-logo-sub{color:#9B7040;}
+body.light .nav-center{color:#9B7040;}body.light .nav-center a{color:#7A5020;}body.light .nav-center a:hover{color:#6B3A1A;}
+body.light .nav-points{background:rgba(196,144,26,0.10);border-color:rgba(196,144,26,0.25);color:#8B5E1A;}
+body.light .nav-btn{background:rgba(196,144,26,0.08);border-color:rgba(160,110,40,0.20);color:#7A5020;}
+body.light .person-era-tag{background:rgba(196,144,26,0.12);border-color:rgba(212,168,83,0.30);color:#8B5E1A;}
+body.light .person-ar-name{color:#6B3A1A;}body.light .person-en-name{color:#2D1A08;}body.light .person-title{color:#9B7040;}
+body.light .person-meta-chip{background:#F2E8D4;border-color:rgba(160,110,40,0.20);color:#5A3A10;}
+body.light .person-summary{color:#5A3A10;}
+body.light .section-card{background:#F2E8D4;border-color:rgba(160,110,40,0.20);}
+body.light .section-title{color:#6B3A1A;border-bottom-color:rgba(160,110,40,0.15);}
+body.light .section-text{color:#5A3A10;}
+body.light .lesson-no{background:rgba(196,144,26,0.12);border-color:rgba(212,168,83,0.25);color:#8B5E1A;}
+body.light .lesson-text{color:#5A3A10;}
+body.light .quran-quote{background:rgba(212,168,83,0.08);border-right-color:rgba(212,168,83,0.4);}
+body.light .quran-arabic{color:#3D1E08;}body.light .quran-ref{color:#9B7040;}body.light .quran-trans{color:#7A5020;}
+body.light .sidebar-card{background:#F2E8D4;border-color:rgba(160,110,40,0.20);}
+body.light .sidebar-title{color:#9B6E3A;border-bottom-color:rgba(160,110,40,0.12);}
+body.light .fact-item{border-bottom-color:rgba(160,110,40,0.08);}
+body.light .fact-label{color:#9B7040;}body.light .fact-value{color:#5A3A10;}
+body.light .rp-en{color:#5A3A10;}body.light .rp-ar{color:#9B7040;}
+body.light .rp-avatar{background:rgba(196,144,26,0.10);border-color:rgba(212,168,83,0.25);color:#9B6E3A;}
 </style>
 </head>
 <body>
@@ -76,7 +103,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
     <div><div class="nav-logo-text">QuranWise</div><div class="nav-logo-sub">نور المعرفة</div></div>
   </a>
   <div class="nav-center"><a href="journey.html">السيرة</a> / <span style="color:#F5D06A" id="navName">Ibrahim (AS)</span></div>
-  <div class="nav-right"><div class="nav-points">⭐ 240 نور</div></div>
+  <div class="nav-right">
+    <button class="nav-btn" id="themeBtn" onclick="toggleTheme()">☀</button>
+    <div class="nav-points">⭐ 240 نور</div>
+  </div>
 </nav>
 
 <div class="page">
@@ -176,5 +206,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
 </div>
 
 <a href="chat.html" class="fab"><svg width="22" height="22" fill="none" stroke="#1A0F00" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
+<script>
+function toggleTheme(){const l=document.body.classList.toggle('light');localStorage.setItem('qw_theme',l?'light':'dark');document.getElementById('themeBtn').textContent=l?'🌙':'☀';}
+(function(){const t=localStorage.getItem('qw_theme')||'light';if(t==='light'){document.body.classList.add('light');document.getElementById('themeBtn').textContent='🌙';}})();
+</script>
 </body>
 </html>
