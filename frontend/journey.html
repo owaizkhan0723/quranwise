@@ -79,6 +79,31 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
 .person-role{font-size:11px;color:#8B7A58;margin-bottom:8px;}
 .person-desc{font-size:12px;color:#6B5A3A;line-height:1.5;}
 ::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:rgba(212,168,83,0.2);border-radius:4px;}
+.nav-btn{padding:7px 14px;border-radius:20px;font-size:12px;border:1px solid rgba(212,168,83,0.2);background:rgba(20,12,4,0.5);color:#C4B48A;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;}
+.nav-btn:hover{background:rgba(155,110,58,0.15);color:#F5D06A;}
+/* Light mode */
+body.light{background:#FAF4E8;}
+body.light .qw-bg{display:none;}
+body.light nav{background:rgba(250,244,232,0.94);border-bottom-color:rgba(160,110,40,0.18);}
+body.light .nav-logo-text{color:#6B3A1A;}body.light .nav-logo-sub{color:#9B7040;}
+body.light .nav-link{color:#5A3A10;}
+body.light .nav-link:hover,body.light .nav-link.active{background:rgba(196,144,26,0.12);color:#6B3A1A;}
+body.light .nav-points{background:rgba(196,144,26,0.10);border-color:rgba(196,144,26,0.25);color:#8B5E1A;}
+body.light .nav-btn{background:rgba(196,144,26,0.08);border-color:rgba(160,110,40,0.20);color:#7A5020;}
+body.light .page-header-ar{color:#6B3A1A;}body.light .page-header-en{color:#2D1A08;}body.light .page-header-desc{color:#9B7040;}
+body.light .era-tab{color:#9B7040;}
+body.light .era-tab:hover{color:#8B5E1A;}
+body.light .era-tab.active{color:#6B3A1A;border-bottom-color:#D4A853;}
+body.light .era-intro{background:#F2E8D4;border-color:rgba(160,110,40,0.20);}
+body.light .era-intro-title-ar{color:#6B3A1A;}body.light .era-intro-title-en{color:#2D1A08;}body.light .era-intro-period{color:#9B7040;}body.light .era-intro-desc{color:#5A3A10;}
+body.light .timeline-card{background:#F2E8D4;border-color:rgba(160,110,40,0.20);}
+body.light .timeline-item::before{border-color:#FAF4E8;}
+body.light .timeline-year{color:#9B7040;}body.light .timeline-event{color:#2D1A08;}body.light .timeline-event-ar{color:#9B6E3A;}body.light .timeline-desc{color:#5A3A10;}
+body.light .timeline-quran{background:rgba(212,168,83,0.10);color:#9B6E3A;}
+body.light .section-title{color:#6B3A1A;border-bottom-color:rgba(160,110,40,0.15);}
+body.light .person-card{background:#F2E8D4;border-color:rgba(160,110,40,0.20);}
+body.light .person-card:hover{background:rgba(196,144,26,0.15);border-color:rgba(196,144,26,0.35);}
+body.light .person-ar{color:#6B3A1A;}body.light .person-en{color:#2D1A08;}body.light .person-role{color:#9B7040;}body.light .person-desc{color:#5A3A10;}
 </style>
 </head>
 <body>
@@ -95,7 +120,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
     <a href="learn.html" class="nav-link">✨ تعلّم</a>
     <a href="calendar.html" class="nav-link">🌙 التقويم</a>
   </div>
-  <div class="nav-right"><div class="nav-points">⭐ 240 نور</div></div>
+  <div class="nav-right">
+    <button class="nav-btn" id="themeBtn" onclick="toggleTheme()">☀</button>
+    <div class="nav-points">⭐ 240 نور</div>
+  </div>
 </nav>
 
 <div class="page">
@@ -272,6 +300,10 @@ function renderEraContent() {
 
 renderTabs();
 renderEraContent();
+</script>
+<script>
+function toggleTheme(){const l=document.body.classList.toggle('light');localStorage.setItem('qw_theme',l?'light':'dark');document.getElementById('themeBtn').textContent=l?'🌙':'☀';}
+(function(){const t=localStorage.getItem('qw_theme')||'light';if(t==='light'){document.body.classList.add('light');document.getElementById('themeBtn').textContent='🌙';}})();
 </script>
 </body>
 </html>

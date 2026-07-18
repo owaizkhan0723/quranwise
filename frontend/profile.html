@@ -116,6 +116,39 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
 .tab-panel{display:none;padding:0 40px 80px;max-width:1000px;margin:0 auto;}
 .tab-panel.active{display:block;}
 ::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:rgba(212,168,83,0.2);border-radius:4px;}
+/* Light mode */
+body.light{background:#FAF4E8;}
+body.light .qw-bg{display:none;}
+body.light nav{background:rgba(250,244,232,0.94);border-bottom-color:rgba(160,110,40,0.18);}
+body.light .nav-logo-text{color:#6B3A1A;}body.light .nav-logo-sub{color:#9B7040;}
+body.light .nav-link{color:#5A3A10;}
+body.light .nav-link:hover,body.light .nav-link.active{background:rgba(196,144,26,0.12);color:#6B3A1A;}
+body.light .nav-btn{background:rgba(196,144,26,0.08);border-color:rgba(160,110,40,0.20);color:#7A5020;}
+body.light .profile-name{color:#6B3A1A;}body.light .profile-subtitle{color:#9B6E3A;}body.light .profile-member{color:#9B7040;}
+body.light .profile-chip{background:#F2E8D4;border-color:rgba(160,110,40,0.20);color:#5A3A10;}
+body.light .stat-card{background:#F2E8D4;border-color:rgba(160,110,40,0.20);}
+body.light .stat-number{color:#6B3A1A;}body.light .stat-ar{color:#9B6E3A;}body.light .stat-label{color:#9B7040;}
+body.light .section-card{background:#F2E8D4;border-color:rgba(160,110,40,0.20);}
+body.light .section-title{color:#6B3A1A;}
+body.light .level-name{color:#2D1A08;}body.light .level-points{color:#9B7040;}
+body.light .progress-bar{background:rgba(160,110,40,0.12);}
+body.light .level-item{border-color:rgba(160,110,40,0.10);}
+body.light .level-item.achieved{background:rgba(196,144,26,0.08);border-color:rgba(212,168,83,0.25);}
+body.light .level-item-name{color:#2D1A08;}body.light .level-item-req{color:#9B7040;}
+body.light .badge-card{background:#F2E8D4;border-color:rgba(160,110,40,0.15);}
+body.light .badge-card.earned{background:rgba(196,144,26,0.10);border-color:rgba(212,168,83,0.30);}
+body.light .badge-name{color:#5A3A10;}body.light .badge-card.earned .badge-name{color:#6B3A1A;}body.light .badge-desc{color:#9B7040;}
+body.light .profile-tab{background:#F2E8D4;border-color:rgba(160,110,40,0.20);color:#7A5020;}
+body.light .profile-tab.active{background:rgba(196,144,26,0.18);border-color:rgba(212,168,83,0.45);color:#3D1E08;}
+body.light .bookmark-item{background:#F2E8D4;border-color:rgba(160,110,40,0.15);}
+body.light .bookmark-item:hover{border-color:rgba(160,110,40,0.30);}
+body.light .bookmark-title{color:#2D1A08;}body.light .bookmark-sub{color:#9B7040;}body.light .bookmark-ar{color:#9B6E3A;}
+body.light .setting-row{border-bottom-color:rgba(160,110,40,0.08);}
+body.light .setting-label{color:#2D1A08;}body.light .setting-sub{color:#9B7040;}
+body.light .setting-control select,body.light .setting-control input{background:#F2E8D4;border-color:rgba(160,110,40,0.25);color:#5A3A10;}
+body.light .toggle-switch{background:rgba(196,144,26,0.15);border-color:rgba(160,110,40,0.20);}
+body.light .toggle-switch.on{background:rgba(155,110,58,0.5);}
+body.light .toggle-switch::after{background:#9B7040;}body.light .toggle-switch.on::after{background:#F5D06A;}
 </style>
 </head>
 <body>
@@ -133,6 +166,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
     <a href="calendar.html" class="nav-link">🌙 التقويم</a>
   </div>
   <div class="nav-right">
+    <button class="nav-btn" id="themeBtn" onclick="toggleTheme()">☀</button>
     <button class="nav-btn">🔑 Login to Sync</button>
   </div>
 </nav>
@@ -317,6 +351,10 @@ function showTab(id, btn) {
 // Load from localStorage
 const pts = localStorage.getItem('qw_points') || 240;
 const streak = localStorage.getItem('qw_streak') || 7;
+</script>
+<script>
+function toggleTheme(){const l=document.body.classList.toggle('light');localStorage.setItem('qw_theme',l?'light':'dark');document.getElementById('themeBtn').textContent=l?'🌙':'☀';}
+(function(){const t=localStorage.getItem('qw_theme')||'light';if(t==='light'){document.body.classList.add('light');document.getElementById('themeBtn').textContent='🌙';}})();
 </script>
 </body>
 </html>

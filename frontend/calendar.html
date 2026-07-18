@@ -110,6 +110,47 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
 .tt-dhuhr{color:#C4B48A;}
 .tt-iftar{color:#F5D06A;font-weight:600;}
 ::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:rgba(212,168,83,0.2);border-radius:4px;}
+.nav-btn{padding:7px 14px;border-radius:20px;font-size:12px;border:1px solid rgba(212,168,83,0.2);background:rgba(20,12,4,0.5);color:#C4B48A;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;}
+.nav-btn:hover{background:rgba(155,110,58,0.15);color:#F5D06A;}
+/* Light mode */
+body.light{background:#FAF4E8;}
+body.light .qw-bg{display:none;}
+body.light nav{background:rgba(250,244,232,0.94);border-bottom-color:rgba(160,110,40,0.18);}
+body.light .nav-logo-text{color:#6B3A1A;}body.light .nav-logo-sub{color:#9B7040;}
+body.light .nav-link{color:#5A3A10;}
+body.light .nav-link:hover,body.light .nav-link.active{background:rgba(196,144,26,0.12);color:#6B3A1A;}
+body.light .nav-points{background:rgba(196,144,26,0.10);border-color:rgba(196,144,26,0.25);color:#8B5E1A;}
+body.light .nav-btn{background:rgba(196,144,26,0.08);border-color:rgba(160,110,40,0.20);color:#7A5020;}
+body.light .page-header-ar{color:#6B3A1A;}body.light .page-header-en{color:#2D1A08;}body.light .page-header-desc{color:#9B7040;}
+body.light .cal-tab{background:#F2E8D4;border-color:rgba(160,110,40,0.20);color:#7A5020;}
+body.light .cal-tab.active{background:rgba(196,144,26,0.18);border-color:rgba(212,168,83,0.45);color:#3D1E08;}
+body.light .date-block{background:#F2E8D4;border-color:rgba(160,110,40,0.20);}
+body.light .date-block-label{color:#9B7040;}body.light .date-block-main{color:#6B3A1A;}body.light .date-block-sub{color:#5A3A10;}
+body.light .date-divider{color:rgba(160,110,40,0.3);}
+body.light .cal-grid-wrap{background:#F2E8D4;border-color:rgba(160,110,40,0.20);}
+body.light .cal-grid-header{border-bottom-color:rgba(160,110,40,0.12);}
+body.light .cal-grid-title-ar{color:#6B3A1A;}body.light .cal-grid-title-en{color:#9B7040;}
+body.light .cal-nav-btn{background:rgba(196,144,26,0.08);border-color:rgba(160,110,40,0.20);color:#7A5020;}
+body.light .cal-nav-btn:hover{background:rgba(196,144,26,0.18);color:#3D1E08;}
+body.light .cal-weekday{color:#9B7040;}
+body.light .cal-day-greg{color:#9B7040;}body.light .cal-day-hijri{color:#3D1E08;}
+body.light .cal-day:hover{background:rgba(196,144,26,0.08);}
+body.light .cal-day.today{background:rgba(196,144,26,0.18);border-color:rgba(212,168,83,0.4);}
+body.light .events-title{color:#6B3A1A;}
+body.light .event-card{background:#F2E8D4;border-color:rgba(160,110,40,0.20);}
+body.light .event-hijri-date{color:#6B3A1A;}body.light .event-month{color:#9B7040;}
+body.light .event-divider{background:rgba(160,110,40,0.15);}
+body.light .event-name-ar{color:#6B3A1A;}body.light .event-name-en{color:#2D1A08;}body.light .event-desc{color:#5A3A10;}
+body.light .event-tag{background:rgba(196,144,26,0.10);border-color:rgba(212,168,83,0.25);color:#8B5E1A;}
+body.light .r-hero-card{background:#F2E8D4;border-color:rgba(160,110,40,0.20);}
+body.light .r-hero-label{color:#9B7040;}body.light .r-hero-ar{color:#9B6E3A;}body.light .r-hero-time{color:#6B3A1A;}body.light .r-hero-sub{color:#9B7040;}
+body.light .timetable-wrap{background:#F2E8D4;border-color:rgba(160,110,40,0.15);}
+body.light .timetable-head{border-bottom-color:rgba(160,110,40,0.15);color:#9B7040;}
+body.light .timetable-row{border-bottom-color:rgba(160,110,40,0.08);color:#5A3A10;}
+body.light .timetable-row.today-row{background:rgba(196,144,26,0.10);}
+body.light .tt-day{color:#9B7040;}body.light .tt-sehri{color:#8B5E1A;}body.light .tt-fajr{color:#7A4A14;}body.light .tt-iftar{color:#6B3A1A;}
+body.light .loc-select{background:#F2E8D4;border-color:rgba(160,110,40,0.25);color:#5A3A10;}
+body.light .loc-btn{background:rgba(196,144,26,0.12);border-color:rgba(212,168,83,0.30);color:#6B3A1A;}
 </style>
 </head>
 <body>
@@ -126,7 +167,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
     <a href="learn.html" class="nav-link">✨ تعلّم</a>
     <a href="calendar.html" class="nav-link active">🌙 التقويم</a>
   </div>
-  <div class="nav-right"><div class="nav-points">⭐ 240 نور</div></div>
+  <div class="nav-right">
+    <button class="nav-btn" id="themeBtn" onclick="toggleTheme()">☀</button>
+    <div class="nav-points">⭐ 240 نور</div>
+  </div>
 </nav>
 
 <div class="page">
@@ -375,6 +419,10 @@ document.getElementById('greg-day').textContent = now.toLocaleDateString('en-GB'
 renderCalendar();
 renderEvents();
 renderRamadan();
+</script>
+<script>
+function toggleTheme(){const l=document.body.classList.toggle('light');localStorage.setItem('qw_theme',l?'light':'dark');document.getElementById('themeBtn').textContent=l?'🌙':'☀';}
+(function(){const t=localStorage.getItem('qw_theme')||'light';if(t==='light'){document.body.classList.add('light');document.getElementById('themeBtn').textContent='🌙';}})();
 </script>
 </body>
 </html>

@@ -746,7 +746,8 @@ function updateThemeBtn(light) {
   }
 }
 (function applyTheme() {
-  if (localStorage.getItem('qw_theme') === 'light') {
+  const theme = localStorage.getItem('qw_theme') || 'light';
+  if (theme === 'light') {
     document.body.classList.add('light');
     updateThemeBtn(true);
   }

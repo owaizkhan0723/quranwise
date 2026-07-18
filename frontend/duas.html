@@ -669,7 +669,7 @@ function updateThemeBtn(light) {
   }
 }
 (function applyTheme(){
-  const light = localStorage.getItem('qw_theme') === 'light';
+  const light = (localStorage.getItem('qw_theme') || 'light') === 'light';
   if (light) document.body.classList.add('light');
   updateThemeBtn(light);
 })();
