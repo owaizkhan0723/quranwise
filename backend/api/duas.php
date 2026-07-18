@@ -14,7 +14,8 @@ switch ($action) {
                  FROM duas GROUP BY category, category_name, category_name_ar
                  ORDER BY FIELD(category,
                    'morning-evening','quran-duas','protection','forgiveness',
-                   'distress','prayer','food-drink','travel','knowledge','family'
+                   'distress','prayer','food-drink','travel','knowledge','family',
+                   'health','general','sleep','wudu','home','marriage','rizq'
                  ), category_name"
             )->fetchAll();
         } catch (\Exception $e) {
