@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>QuranWise.in — Islam, understood. Not just translated.</title>
+<meta name="description" content="QuranWise is a free Islamic learning platform. Explore the Quran, 179+ duas, Islamic history, and ask NoorAI — your AI-powered Islamic knowledge companion. For Muslims and curious learners.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quranwise.in/">
+<meta property="og:title" content="QuranWise.in — Islam, understood. Not just translated.">
+<meta property="og:description" content="Free Islamic learning — Quran, Duas, Seerah, and NoorAI. Your Islamic knowledge companion, powered by AI.">
+<meta property="og:image" content="https://quranwise.in/assets/backgrounds/bg_lanterns_crescent_full.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QuranWise.in — Islam, understood. Not just translated.">
+<meta name="twitter:description" content="Free Islamic learning — Quran, Duas, Seerah, and NoorAI. Your Islamic knowledge companion, powered by AI.">
+<meta name="twitter:image" content="https://quranwise.in/assets/backgrounds/bg_lanterns_crescent_full.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 <style>
@@ -274,9 +284,8 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
         <a href="duas.html">Duas</a>
         <a href="journey.html">Journey</a>
         <a href="learn.html">Learn</a>
-        <a href="calendar.html" data-coming>Calendar</a>
-        <a href="#" data-coming>Tools</a>
-        <a href="#" class="qw-cta" data-coming>Sign in</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="profile.html" class="qw-cta">Profile</a>
       </nav>
       <button class="qw-hamburger" onclick="openDrawer()" aria-label="Open menu"><i class="ti ti-menu-2"></i></button>
     </header>
@@ -320,10 +329,9 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
     <a class="qw-drawer-link" href="duas.html"><i class="ti ti-heart"></i> Duas</a>
     <a class="qw-drawer-link" href="journey.html" onclick="closeDrawer()"><i class="ti ti-map"></i> Journey</a>
     <a class="qw-drawer-link" href="learn.html"><i class="ti ti-school"></i> Learn</a>
-    <button class="qw-drawer-link" onclick="showToast('Coming soon — In shaa Allah'); closeDrawer()"><i class="ti ti-calendar"></i> Calendar <span class="dl-badge">Soon</span></button>
-    <button class="qw-drawer-link" onclick="showToast('Coming soon — In shaa Allah'); closeDrawer()"><i class="ti ti-tool"></i> Tools <span class="dl-badge">Soon</span></button>
+    <a class="qw-drawer-link" href="calendar.html" onclick="closeDrawer()"><i class="ti ti-calendar"></i> Calendar</a>
     <div class="qw-drawer-divider"></div>
-    <button class="qw-drawer-link" onclick="showToast('Coming soon — In shaa Allah'); closeDrawer()"><i class="ti ti-user"></i> Sign in <span class="dl-badge">Soon</span></button>
+    <a class="qw-drawer-link" href="profile.html" onclick="closeDrawer()"><i class="ti ti-user"></i> My Profile</a>
   </div>
   <button class="qw-drawer-cta" onclick="goChat(''); closeDrawer()">Ask NoorAI — ابدأ المحادثة</button>
 </nav>
