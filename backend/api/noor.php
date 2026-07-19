@@ -6,8 +6,11 @@ db()->exec("CREATE TABLE IF NOT EXISTS noor_of_day (
     date DATE PRIMARY KEY,
     arabic TEXT NOT NULL,
     english TEXT NOT NULL,
-    reference VARCHAR(120) NOT NULL
+    reference VARCHAR(120) NOT NULL,
+    transliteration TEXT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+// Add transliteration column to existing tables (safe on re-run)
+try { db()->exec("ALTER TABLE noor_of_day ADD COLUMN transliteration TEXT"); } catch (Exception $e) {}
 
 // Return today's Noor — cache in DB, refresh daily
 $today = date('Y-m-d');
@@ -91,7 +94,7 @@ if (!$noor) {
 
     $placeholders = implode(',', array_fill(0, count($curated_keys), '?'));
     $stmt = db()->prepare(
-        "SELECT a.*, s.name_arabic, s.name_english
+        "SELECT a.id, a.surah_id, a.ayah_number, a.arabic, a.english, a.transliteration, s.name_arabic, s.name_english
          FROM ayahs a
          JOIN surahs s ON s.id = a.surah_id
          WHERE (a.surah_id * 1000 + a.ayah_number) IN ($placeholders)
@@ -109,13 +112,14 @@ if (!$noor) {
     }
 
     $reference = $ayah['name_english'] . ' ' . $ayah['surah_id'] . ':' . $ayah['ayah_number'];
+    $translit  = $ayah['transliteration'] ?? '';
     db()->prepare(
-        "INSERT INTO noor_of_day (date, arabic, english, reference)
-         VALUES (?,?,?,?)
-         ON DUPLICATE KEY UPDATE arabic=VALUES(arabic), english=VALUES(english), reference=VALUES(reference)"
-    )->execute([$today, $ayah['arabic'], $ayah['english'], $reference]);
+        "INSERT INTO noor_of_day (date, arabic, english, reference, transliteration)
+         VALUES (?,?,?,?,?)
+         ON DUPLICATE KEY UPDATE arabic=VALUES(arabic), english=VALUES(english), reference=VALUES(reference), transliteration=VALUES(transliteration)"
+    )->execute([$today, $ayah['arabic'], $ayah['english'], $reference, $translit]);
 
-    $noor = ['date' => $today, 'arabic' => $ayah['arabic'], 'english' => $ayah['english'], 'reference' => $reference];
+    $noor = ['date' => $today, 'arabic' => $ayah['arabic'], 'english' => $ayah['english'], 'reference' => $reference, 'transliteration' => $translit];
 }
 
 json_out(['noor' => $noor]);
