@@ -185,11 +185,18 @@ body.light .hero-stats{background:rgba(196,144,26,0.06);}
   backdrop-filter:blur(14px);
   border-bottom:1px solid var(--border);
   padding:0 40px;
+  overflow:hidden;
+}
+.cat-tabs-wrap::after{
+  content:'';
+  position:absolute;right:0;top:0;bottom:0;width:60px;
+  background:linear-gradient(to right,transparent,var(--bg-nav));
+  pointer-events:none;z-index:1;
 }
 .cat-tabs{
   display:flex;align-items:center;gap:6px;
   overflow-x:auto;scrollbar-width:none;
-  padding:10px 0;
+  padding:10px 60px 10px 0;
   -webkit-overflow-scrolling:touch;
   touch-action:pan-x;
 }
