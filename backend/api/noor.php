@@ -18,6 +18,12 @@ $stmt  = db()->prepare("SELECT * FROM noor_of_day WHERE date = ?");
 $stmt->execute([$today]);
 $noor  = $stmt->fetch();
 
+// If cached row predates the transliteration column, delete and regenerate
+if ($noor && ($noor['transliteration'] === null || $noor['transliteration'] === '')) {
+    db()->prepare("DELETE FROM noor_of_day WHERE date = ?")->execute([$today]);
+    $noor = null;
+}
+
 if (!$noor) {
     // Curated list: inspirational, universally uplifting ayahs suitable for daily reflection
     // Format: surah_id * 1000 + ayah_number

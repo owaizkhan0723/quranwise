@@ -357,7 +357,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
     <!-- Content shown after API loads -->
     <div id="noorContent" style="display:none">
       <div class="ar" id="noorArabic">ٱدْعُونِىٓ أَسْتَجِبْ لَكُمْ</div>
-      <div class="translit" id="noorTranslit">Ud'ūnī astajib lakum</div>
+      <div class="translit" id="noorTranslit" style="display:none"></div>
       <h3 id="noorEnglish">"Call upon Me, I will respond to you."</h3>
       <div class="ref" id="noorRef">Surah Ghafir 40:60</div>
     </div>
@@ -596,7 +596,9 @@ function saveNoor(){
       const n = data.noor;
       noorData = { arabic: n.arabic, english: n.english, reference: n.reference, transliteration: n.transliteration || '' };
       document.getElementById('noorArabic').textContent  = n.arabic;
-      if (n.transliteration) document.getElementById('noorTranslit').textContent = n.transliteration;
+      const translitEl = document.getElementById('noorTranslit');
+      if (n.transliteration) { translitEl.textContent = n.transliteration; translitEl.style.display = ''; }
+      else { translitEl.style.display = 'none'; }
       document.getElementById('noorEnglish').textContent = '"' + n.english + '"';
       document.getElementById('noorRef').textContent     = n.reference;
       const btn = document.getElementById('noorTellMore');
