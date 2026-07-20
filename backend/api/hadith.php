@@ -24,8 +24,8 @@ switch ($action) {
         $total->execute([$id]);
         $count = (int)$total->fetchColumn();
 
-        $stmt = db()->prepare("SELECT * FROM hadiths WHERE book_id = ? ORDER BY CAST(hadith_number AS UNSIGNED) LIMIT ? OFFSET ?");
-        $stmt->execute([$id, $per, $off]);
+        $stmt = db()->prepare("SELECT * FROM hadiths WHERE book_id = ? ORDER BY CAST(hadith_number AS UNSIGNED) LIMIT {$per} OFFSET {$off}");
+        $stmt->execute([$id]);
         json_out([
             'book'     => $book,
             'hadiths'  => $stmt->fetchAll(),
