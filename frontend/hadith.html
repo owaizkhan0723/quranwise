@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hadith Library — QuranWise | Bukhari, Muslim, Abu Dawud & More</title>
+<meta name="description" content="Browse 39,000+ authentic hadiths from Sahih Bukhari, Sahih Muslim, Abu Dawud, Tirmidhi, Nasa'i, Ibn Majah and more. Search, read and understand the Sunnah.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quranwise.in/hadith.html">
+<meta property="og:title" content="Hadith Library — QuranWise.in">
+<meta property="og:description" content="39,000+ authentic hadiths from Bukhari, Muslim & more. Search the Sunnah of Prophet Muhammad ﷺ.">
+<meta property="og:image" content="https://quranwise.in/assets/backgrounds/bg_lanterns_crescent_full.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#D4A853">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="QuranWise">
+<link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Playfair+Display:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root{--gold:#9B6E3A;--gold-b:#F5D06A;--gold-s:#D4A853;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#0D0906;min-height:100vh;color:#C4B48A;}
+.qw-bg{position:fixed;inset:0;z-index:0;background:url('assets/backgrounds/bg_lanterns_crescent_full.jpg') no-repeat center top/cover;}
+.qw-bg::after{content:'';position:absolute;inset:0;background:rgba(8,5,2,0.60);}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,6,2,0.80);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,168,83,0.15);}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-icon{width:32px;height:32px;background:linear-gradient(135deg,#9B6E3A,#F5D06A);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.nav-logo-text{font-family:'Aref Ruqaa',serif;font-size:17px;color:#F5D06A;line-height:1;}
+.nav-logo-sub{font-size:9px;color:#B8A882;letter-spacing:.5px;text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:4px;}
+.nav-link{padding:7px 14px;border-radius:20px;font-size:13px;color:#C4B48A;text-decoration:none;transition:all .2s;font-weight:500;}
+.nav-link:hover,.nav-link.active{background:rgba(212,168,83,0.12);color:#F5D06A;}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.nav-btn{padding:7px 14px;border-radius:20px;font-size:12px;border:1px solid rgba(212,168,83,0.2);background:rgba(20,12,4,0.5);color:#C4B48A;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;}
+.nav-btn:hover{background:rgba(155,110,58,0.15);color:#F5D06A;}
+
+/* ── PAGE ── */
+.page{position:relative;z-index:1;padding-top:64px;min-height:100vh;}
+
+/* ── HEADER ── */
+.page-header{padding:32px 40px 20px;text-align:center;}
+.page-header-ar{font-family:'Amiri',serif;font-size:34px;color:#F5D06A;margin-bottom:4px;}
+.page-header-en{font-family:'Playfair Display',serif;font-size:20px;color:#E8D9BC;margin-bottom:6px;}
+.page-header-desc{font-size:13px;color:#8B7A58;max-width:540px;margin:0 auto;}
+
+/* ── SEARCH BAR ── */
+.search-wrap{max-width:640px;margin:20px auto 0;padding:0 40px;position:relative;}
+.search-input{width:100%;padding:13px 48px 13px 46px;background:rgba(20,12,4,0.75);border:1px solid rgba(212,168,83,0.25);border-radius:14px;color:#E8D9BC;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;outline:none;backdrop-filter:blur(8px);transition:border-color .2s;}
+.search-input:focus{border-color:rgba(212,168,83,0.5);}
+.search-input::placeholder{color:#5A4A2A;}
+.search-icon{position:absolute;left:58px;top:50%;transform:translateY(-50%);color:#9B6E3A;font-size:18px;pointer-events:none;}
+.search-clear{position:absolute;right:54px;top:50%;transform:translateY(-50%);color:#5A4A2A;font-size:16px;cursor:pointer;display:none;background:none;border:none;padding:4px;}
+.search-input:not(:placeholder-shown)~.search-clear{display:block;}
+
+/* ── BREADCRUMB ── */
+.breadcrumb{display:flex;align-items:center;gap:6px;padding:16px 40px 0;max-width:1100px;margin:0 auto;font-size:12px;color:#5A4A2A;}
+.breadcrumb a{color:#8B7A58;text-decoration:none;cursor:pointer;}
+.breadcrumb a:hover{color:#D4A853;}
+.breadcrumb i{font-size:10px;}
+
+/* ── BOOKS GRID ── */
+.books-section{padding:24px 40px 80px;max-width:1100px;margin:0 auto;}
+.books-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;}
+.book-card{background:rgba(20,12,4,0.65);border:1px solid rgba(212,168,83,0.15);border-radius:16px;padding:22px 20px;backdrop-filter:blur(6px);cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.book-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(212,168,83,0.3),transparent);opacity:0;transition:opacity .2s;}
+.book-card:hover{border-color:rgba(212,168,83,0.4);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.3);}
+.book-card:hover::before{opacity:1;}
+.book-tier{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;padding:3px 10px;border-radius:8px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px;}
+.tier-sahih{background:rgba(45,122,66,0.15);color:#4CAF7D;border:1px solid rgba(45,122,66,0.25);}
+.tier-sunan{background:rgba(45,90,138,0.15);color:#6B9FD4;border:1px solid rgba(45,90,138,0.25);}
+.tier-muwatta{background:rgba(138,100,45,0.15);color:#D4A853;border:1px solid rgba(138,100,45,0.25);}
+.tier-arbain{background:rgba(100,45,138,0.15);color:#B07DD4;border:1px solid rgba(100,45,138,0.25);}
+.book-ar{font-family:'Amiri',serif;font-size:22px;color:#F5D06A;direction:rtl;text-align:right;margin-bottom:4px;line-height:1.4;}
+.book-en{font-size:14px;font-weight:600;color:#E8D9BC;margin-bottom:8px;}
+.book-meta{display:flex;align-items:center;justify-content:space-between;}
+.book-count{font-size:12px;color:#8B7A58;}
+.book-arrow{color:#5A4A2A;font-size:14px;transition:color .2s;}
+.book-card:hover .book-arrow{color:#D4A853;}
+
+/* ── HADITH LIST ── */
+.hadiths-section{padding:16px 40px 80px;max-width:1100px;margin:0 auto;}
+.book-title-bar{display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+.book-title-ar{font-family:'Amiri',serif;font-size:28px;color:#F5D06A;}
+.book-title-en{font-family:'Playfair Display',serif;font-size:18px;color:#E8D9BC;font-weight:600;}
+.book-total{font-size:12px;color:#8B7A58;margin-left:auto;flex-shrink:0;}
+
+.hadith-list{display:flex;flex-direction:column;gap:10px;}
+.hadith-item{background:rgba(20,12,4,0.65);border:1px solid rgba(212,168,83,0.12);border-radius:14px;backdrop-filter:blur(6px);overflow:hidden;transition:border-color .2s;}
+.hadith-item:hover{border-color:rgba(212,168,83,0.3);}
+.hadith-header{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;}
+.hadith-num{width:36px;height:36px;min-width:36px;background:rgba(212,168,83,0.08);border:1px solid rgba(212,168,83,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#D4A853;font-weight:700;font-family:'Aref Ruqaa',serif;}
+.hadith-preview{flex:1;min-width:0;}
+.hadith-preview-en{font-size:13px;color:#C4B48A;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hadith-grade{font-size:10px;font-weight:600;padding:2px 8px;border-radius:6px;flex-shrink:0;text-transform:capitalize;}
+.grade-sahih{background:rgba(45,122,66,0.15);color:#4CAF7D;border:1px solid rgba(45,122,66,0.2);}
+.grade-hasan{background:rgba(45,90,138,0.15);color:#6B9FD4;border:1px solid rgba(45,90,138,0.2);}
+.grade-daif{background:rgba(138,80,20,0.15);color:#D4884A;border:1px solid rgba(138,80,20,0.2);}
+.grade-other{background:rgba(80,80,80,0.15);color:#8B7A58;border:1px solid rgba(80,80,80,0.2);}
+.hadith-chevron{color:#5A4A2A;font-size:14px;transition:transform .2s;flex-shrink:0;}
+.hadith-item.open .hadith-chevron{transform:rotate(180deg);}
+
+.hadith-body{display:none;padding:0 18px 16px;border-top:1px solid rgba(212,168,83,0.08);}
+.hadith-item.open .hadith-body{display:block;}
+.hadith-arabic{font-family:'Amiri',serif;font-size:20px;color:#F5D06A;direction:rtl;text-align:right;line-height:1.9;margin:14px 0 12px;padding:12px 16px;background:rgba(212,168,83,0.04);border-radius:10px;border-right:2px solid rgba(212,168,83,0.25);}
+.hadith-english{font-size:14px;color:#C4B48A;line-height:1.8;margin-bottom:12px;}
+.hadith-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.h-btn{padding:7px 14px;border-radius:10px;font-size:12px;border:1px solid rgba(212,168,83,0.2);background:rgba(20,12,4,0.5);color:#C4B48A;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .15s;display:inline-flex;align-items:center;gap:5px;}
+.h-btn:hover{background:rgba(155,110,58,0.2);color:#F5D06A;border-color:rgba(212,168,83,0.4);}
+
+/* ── PAGINATION ── */
+.pagination{display:flex;align-items:center;justify-content:center;gap:8px;padding:28px 0 12px;}
+.pg-btn{padding:9px 18px;border-radius:12px;font-size:13px;border:1px solid rgba(212,168,83,0.2);background:rgba(20,12,4,0.5);color:#C4B48A;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:5px;}
+.pg-btn:hover:not(:disabled){background:rgba(155,110,58,0.2);color:#F5D06A;}
+.pg-btn:disabled{opacity:0.35;cursor:default;}
+.pg-info{font-size:13px;color:#8B7A58;padding:0 10px;}
+.pg-num{display:flex;gap:4px;}
+.pg-n{width:34px;height:34px;border-radius:8px;border:1px solid rgba(212,168,83,0.15);background:rgba(20,12,4,0.5);color:#8B7A58;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;}
+.pg-n:hover{border-color:rgba(212,168,83,0.3);color:#D4A853;}
+.pg-n.cur{background:rgba(155,110,58,0.2);border-color:rgba(212,168,83,0.4);color:#F5D06A;font-weight:600;}
+
+/* ── SEARCH RESULTS ── */
+.search-section{padding:16px 40px 80px;max-width:1100px;margin:0 auto;}
+.search-results-meta{font-size:13px;color:#8B7A58;margin-bottom:16px;}
+.search-results-meta strong{color:#D4A853;}
+.search-result{background:rgba(20,12,4,0.65);border:1px solid rgba(212,168,83,0.12);border-radius:14px;padding:18px 20px;backdrop-filter:blur(6px);margin-bottom:10px;cursor:pointer;transition:border-color .2s;}
+.search-result:hover{border-color:rgba(212,168,83,0.3);}
+.sr-meta{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.sr-book{font-size:11px;color:#8B7A58;background:rgba(212,168,83,0.06);padding:2px 10px;border-radius:8px;border:1px solid rgba(212,168,83,0.1);}
+.sr-num{font-size:11px;color:#5A4A2A;}
+.sr-en{font-size:13.5px;color:#C4B48A;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+
+/* ── SKELETON ── */
+@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+.skel{height:14px;border-radius:6px;background:linear-gradient(90deg,rgba(212,168,83,0.05) 25%,rgba(212,168,83,0.1) 50%,rgba(212,168,83,0.05) 75%);background-size:400px;animation:shimmer 1.4s infinite;margin-bottom:8px;}
+
+/* ── EMPTY / ERROR ── */
+.empty-state{text-align:center;padding:60px 20px;}
+.empty-state i{font-size:48px;color:#3A2A14;display:block;margin-bottom:12px;}
+.empty-state p{font-size:14px;color:#5A4A2A;}
+
+/* ── FAB ── */
+.fab{position:fixed;bottom:28px;right:28px;z-index:100;width:52px;height:52px;background:linear-gradient(135deg,#9B6E3A,#D4A853);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(155,110,58,0.4);transition:transform .2s;}
+.fab:hover{transform:scale(1.08);}
+
+/* ── TOAST ── */
+.qw-toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:rgba(14,8,2,0.95);border:1px solid rgba(212,168,83,0.3);color:#D4A853;font-size:13px;padding:10px 20px;border-radius:20px;z-index:600;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none;font-family:'Plus Jakarta Sans',sans-serif;}
+.qw-toast.show{opacity:1;}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  nav{padding:0 16px;}
+  .nav-links{display:none;}
+  .page-header{padding:20px 16px 12px;}
+  .page-header-ar{font-size:26px;}
+  .page-header-en{font-size:16px;}
+  .search-wrap{padding:0 16px;}
+  .breadcrumb{padding:12px 16px 0;}
+  .books-section,.hadiths-section,.search-section{padding-left:16px;padding-right:16px;}
+  .books-grid{grid-template-columns:1fr 1fr;gap:10px;}
+  .book-card{padding:16px 14px;}
+  .book-ar{font-size:18px;}
+  .book-en{font-size:12px;}
+  .hadith-header{padding:12px 14px;gap:8px;}
+  .hadith-body{padding:0 14px 14px;}
+  .hadith-arabic{font-size:18px;}
+  .hadith-english{font-size:13px;}
+  .pg-num{display:none;}
+  .fab{bottom:20px;right:16px;}
+  .book-title-bar{flex-wrap:wrap;gap:6px;}
+  .book-total{margin-left:0;}
+}
+@media(max-width:420px){
+  .books-grid{grid-template-columns:1fr;}
+}
+
+/* Light mode */
+body.light{background:#FAF4E8;}
+body.light .qw-bg{display:none;}
+body.light nav{background:rgba(250,244,232,0.94);border-bottom-color:rgba(160,110,40,0.18);}
+body.light .nav-logo-text{color:#6B3A1A;}body.light .nav-link{color:#5A3A10;}
+body.light .nav-link:hover,body.light .nav-link.active{background:rgba(196,144,26,0.12);color:#6B3A1A;}
+body.light .nav-btn{background:rgba(196,144,26,0.08);border-color:rgba(160,110,40,0.20);color:#7A5020;}
+body.light .page-header-ar{color:#6B3A1A;}body.light .page-header-en{color:#2D1A08;}body.light .page-header-desc{color:#9B7040;}
+body.light .search-input{background:rgba(240,228,210,0.9);border-color:rgba(160,110,40,0.25);color:#2D1A08;}
+body.light .book-card{background:#F2E8D4;border-color:rgba(160,110,40,0.20);}
+body.light .book-ar{color:#6B3A1A;}body.light .book-en{color:#2D1A08;}body.light .book-count{color:#9B7040;}
+body.light .hadith-item{background:#F2E8D4;border-color:rgba(160,110,40,0.18);}
+body.light .hadith-arabic{color:#6B3A1A;background:rgba(160,110,40,0.06);}
+body.light .hadith-english{color:#3D2008;}
+body.light .h-btn{background:rgba(196,144,26,0.08);border-color:rgba(160,110,40,0.2);color:#7A5020;}
+body.light .pg-btn,.pg-n{background:rgba(196,144,26,0.08);border-color:rgba(160,110,40,0.2);color:#7A5020;}
+body.light .search-result{background:#F2E8D4;border-color:rgba(160,110,40,0.18);}
+body.light .sr-en{color:#3D2008;}
+body.light .breadcrumb a{color:#9B7040;}
+</style>
+</head>
+<body>
+<div class="qw-bg"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">☽</div>
+    <div><div class="nav-logo-text">QuranWise</div><div class="nav-logo-sub">نور المعرفة</div></div>
+  </a>
+  <div class="nav-links">
+    <a href="quran.html" class="nav-link">Quran</a>
+    <a href="hadith.html" class="nav-link active">Hadith</a>
+    <a href="duas.html" class="nav-link">Duas</a>
+    <a href="learn.html" class="nav-link">Learn</a>
+    <a href="prayers.html" class="nav-link">Prayers</a>
+    <a href="dhikr.html" class="nav-link">Dhikr</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-btn" id="themeBtn" onclick="toggleTheme()">☀</button>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-ar">كُتُب الحَدِيث</div>
+    <h1 class="page-header-en">Hadith Library</h1>
+    <p class="page-header-desc">39,000+ authentic hadiths from the major collections — search, browse, and understand the Sunnah of Prophet Muhammad ﷺ</p>
+  </div>
+
+  <div class="search-wrap">
+    <i class="ti ti-search search-icon"></i>
+    <input class="search-input" id="searchInput" type="text" placeholder="Search hadiths... e.g. intention, prayer, kindness">
+    <button class="search-clear" id="searchClear" onclick="clearSearch()"><i class="ti ti-x"></i></button>
+  </div>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb" id="breadcrumb" style="display:none">
+    <a onclick="showBooks()">Hadith Library</a>
+    <i class="ti ti-chevron-right"></i>
+    <span id="breadcrumbBook">—</span>
+  </div>
+
+  <!-- ── BOOKS VIEW ── -->
+  <div id="booksView" class="books-section">
+    <div class="books-grid" id="booksGrid">
+      <!-- skeleton -->
+      <div class="book-card" style="pointer-events:none"><div class="skel" style="width:60%;height:10px;margin-bottom:12px"></div><div class="skel" style="height:28px;width:80%;margin-bottom:8px"></div><div class="skel" style="height:16px;width:60%"></div></div>
+      <div class="book-card" style="pointer-events:none"><div class="skel" style="width:60%;height:10px;margin-bottom:12px"></div><div class="skel" style="height:28px;width:80%;margin-bottom:8px"></div><div class="skel" style="height:16px;width:60%"></div></div>
+      <div class="book-card" style="pointer-events:none"><div class="skel" style="width:60%;height:10px;margin-bottom:12px"></div><div class="skel" style="height:28px;width:80%;margin-bottom:8px"></div><div class="skel" style="height:16px;width:60%"></div></div>
+    </div>
+  </div>
+
+  <!-- ── HADITHS VIEW ── -->
+  <div id="hadithsView" class="hadiths-section" style="display:none">
+    <div class="book-title-bar">
+      <div>
+        <div class="book-ar" id="bookTitleAr"></div>
+        <div class="book-title-en" id="bookTitleEn"></div>
+      </div>
+      <div class="book-total" id="bookTotal"></div>
+    </div>
+    <div class="hadith-list" id="hadithList"></div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+
+  <!-- ── SEARCH RESULTS VIEW ── -->
+  <div id="searchView" class="search-section" style="display:none">
+    <div class="search-results-meta" id="searchMeta"></div>
+    <div id="searchResults"></div>
+  </div>
+</div>
+
+<div class="qw-toast" id="toast"></div>
+<a href="chat.html" class="fab" title="Ask NoorAI"><svg width="22" height="22" fill="none" stroke="#1A0F00" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
+
+<script>
+// ── Meta map ──────────────────────────────────────────────────────────────────
+const BOOK_META = {
+  bukhari:  {ar:'صحيح البخاري',  tier:'sahih',   label:'Sahih'},
+  muslim:   {ar:'صحيح مسلم',    tier:'sahih',   label:'Sahih'},
+  abudawud: {ar:'سنن أبي داود', tier:'sunan',   label:'Sunan'},
+  tirmidhi: {ar:'جامع الترمذي',  tier:'sunan',   label:'Sunan'},
+  nasai:    {ar:'سنن النسائي',  tier:'sunan',   label:'Sunan'},
+  ibnmajah: {ar:'سنن ابن ماجه', tier:'sunan',   label:'Sunan'},
+  malik:    {ar:'موطأ الإمام مالك',tier:'muwatta',label:'Muwatta'},
+  nawawi:   {ar:'الأربعون النووية',tier:'arbain', label:"Arba'een"},
+  qudsi:    {ar:'الحديث القدسي', tier:'arbain',  label:'Hadith Qudsi'},
+  dehlawi:  {ar:'الأربعون الدهلوية',tier:'arbain',label:"Arba'een"},
+};
+
+// ── State ─────────────────────────────────────────────────────────────────────
+let currentBook = null;
+let currentPage = 1;
+let totalPages  = 1;
+let searchDebounce = null;
+
+// ── Utility ───────────────────────────────────────────────────────────────────
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2500);
+}
+
+function gradeClass(g){
+  if(!g) return 'grade-other';
+  const l=g.toLowerCase();
+  if(l.includes('sahih')||l.includes('ṣaḥīḥ')) return 'grade-sahih';
+  if(l.includes('hasan')||l.includes('good'))   return 'grade-hasan';
+  if(l.includes('da\'if')||l.includes('weak'))  return 'grade-daif';
+  return 'grade-other';
+}
+
+function fmt(n){ return n.toLocaleString(); }
+
+// ── Views ─────────────────────────────────────────────────────────────────────
+function showEl(id){ document.getElementById(id).style.display=''; }
+function hideEl(id){ document.getElementById(id).style.display='none'; }
+
+function showBooks(){
+  showEl('booksView'); hideEl('hadithsView'); hideEl('searchView'); hideEl('breadcrumb');
+  document.getElementById('searchInput').value='';
+  currentBook=null;
+  history.pushState({},'','/hadith.html');
+  document.title='Hadith Library — QuranWise';
+}
+
+// ── Load Books ────────────────────────────────────────────────────────────────
+async function loadBooks(){
+  try {
+    const res = await fetch('/api/hadith.php?action=books');
+    const data = await res.json();
+    renderBooks(data.books);
+  } catch(e){ document.getElementById('booksGrid').innerHTML='<div class="empty-state"><i class="ti ti-wifi-off"></i><p>Could not load books. Check your connection.</p></div>'; }
+}
+
+function renderBooks(books){
+  const order=['bukhari','muslim','abudawud','tirmidhi','nasai','ibnmajah','malik','nawawi','qudsi','dehlawi'];
+  books.sort((a,b)=>{const ia=order.indexOf(a.id),ib=order.indexOf(b.id);return(ia===-1?99:ia)-(ib===-1?99:ib);});
+  document.getElementById('booksGrid').innerHTML = books.map(b=>{
+    const m=BOOK_META[b.id]||{ar:'',tier:'sunan',label:'Hadith'};
+    return `
+      <div class="book-card" onclick="loadBook('${b.id}','${b.name}',1)">
+        <div class="book-tier tier-${m.tier}">${m.label}</div>
+        <div class="book-ar">${m.ar||b.name}</div>
+        <div class="book-en">${b.name}</div>
+        <div class="book-meta">
+          <span class="book-count">${fmt(b.total_hadiths)} hadiths</span>
+          <i class="ti ti-arrow-right book-arrow"></i>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ── Load Book (paginated) ─────────────────────────────────────────────────────
+async function loadBook(id, name, page){
+  currentBook={id, name};
+  currentPage=page;
+  hideEl('booksView'); hideEl('searchView');
+  showEl('hadithsView'); showEl('breadcrumb');
+
+  const m=BOOK_META[id]||{ar:name};
+  document.getElementById('bookTitleAr').textContent = m.ar||name;
+  document.getElementById('bookTitleEn').textContent = name;
+  document.getElementById('breadcrumbBook').textContent = name;
+  document.getElementById('bookTotal').textContent='';
+  document.getElementById('hadithList').innerHTML = skeletonList();
+  document.getElementById('pagination').innerHTML='';
+  document.title=`${name} — Hadith Library — QuranWise`;
+  history.pushState({},'',`/hadith.html?book=${id}&page=${page}`);
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  try {
+    const res  = await fetch(`/api/hadith.php?action=book&id=${id}&page=${page}`);
+    const data = await res.json();
+    totalPages = data.pages;
+    document.getElementById('bookTotal').textContent=`${fmt(data.total)} hadiths · Page ${page} of ${data.pages}`;
+    renderHadithList(data.hadiths, id, name);
+    renderPagination(page, data.pages, id, name);
+  } catch(e){
+    document.getElementById('hadithList').innerHTML='<div class="empty-state"><i class="ti ti-wifi-off"></i><p>Could not load hadiths.</p></div>';
+  }
+}
+
+function skeletonList(){
+  return Array(5).fill(0).map(()=>`
+    <div class="hadith-item">
+      <div class="hadith-header" style="pointer-events:none">
+        <div class="hadith-num" style="background:rgba(212,168,83,0.05)"></div>
+        <div style="flex:1"><div class="skel" style="width:90%"></div><div class="skel" style="width:60%"></div></div>
+      </div>
+    </div>`).join('');
+}
+
+function renderHadithList(hadiths, bookId, bookName){
+  document.getElementById('hadithList').innerHTML = hadiths.map(h=>`
+    <div class="hadith-item" id="h-${h.hadith_number}">
+      <div class="hadith-header" onclick="toggleHadith(this)">
+        <div class="hadith-num">${h.hadith_number}</div>
+        <div class="hadith-preview">
+          <div class="hadith-preview-en">${escHtml(h.english)}</div>
+        </div>
+        ${h.grade?`<span class="hadith-grade ${gradeClass(h.grade)}">${escHtml(h.grade)}</span>`:''}
+        <i class="ti ti-chevron-down hadith-chevron"></i>
+      </div>
+      <div class="hadith-body">
+        ${h.arabic?`<div class="hadith-arabic">${escHtml(h.arabic)}</div>`:''}
+        <div class="hadith-english">${escHtml(h.english)}</div>
+        <div class="hadith-actions">
+          <button class="h-btn" onclick="askNoor('${escAttr(bookName)} Hadith No. ${h.hadith_number}')"><i class="ti ti-message-circle"></i> Ask NoorAI</button>
+          <button class="h-btn" onclick="copyHadith('${escAttr(h.english)}','${escAttr(bookName)} No. ${h.hadith_number}')"><i class="ti ti-copy"></i> Copy</button>
+          <button class="h-btn" onclick="shareHadith('${escAttr(h.english)}','${escAttr(bookName)} No. ${h.hadith_number}')"><i class="ti ti-share"></i> Share</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function toggleHadith(header){
+  const item=header.parentElement;
+  item.classList.toggle('open');
+}
+
+function renderPagination(cur, total, bookId, bookName){
+  if(total<=1){ document.getElementById('pagination').innerHTML=''; return; }
+  const prev=cur>1;
+  const next=cur<total;
+
+  // Show window of pages around current
+  let pages=[];
+  const w=2;
+  for(let i=Math.max(1,cur-w);i<=Math.min(total,cur+w);i++) pages.push(i);
+  if(pages[0]>1){ pages.unshift('…'); pages.unshift(1); }
+  if(pages[pages.length-1]<total){ pages.push('…'); pages.push(total); }
+
+  const nums=pages.map(p=>{
+    if(p==='…') return `<span style="color:#5A4A2A;padding:0 4px">…</span>`;
+    return `<button class="pg-n${p===cur?' cur':''}" onclick="loadBook('${bookId}','${bookName}',${p})">${p}</button>`;
+  }).join('');
+
+  document.getElementById('pagination').innerHTML=`
+    <button class="pg-btn" onclick="loadBook('${bookId}','${bookName}',${cur-1})" ${prev?'':'disabled'}><i class="ti ti-arrow-left"></i> Prev</button>
+    <div class="pg-num">${nums}</div>
+    <span class="pg-info">${cur} / ${total}</span>
+    <button class="pg-btn" onclick="loadBook('${bookId}','${bookName}',${cur+1})" ${next?'':'disabled'}>Next <i class="ti ti-arrow-right"></i></button>
+  `;
+}
+
+// ── Search ────────────────────────────────────────────────────────────────────
+document.getElementById('searchInput').addEventListener('input', function(){
+  clearTimeout(searchDebounce);
+  const q=this.value.trim();
+  if(!q){ showBooks(); return; }
+  searchDebounce=setTimeout(()=>runSearch(q), 420);
+});
+
+function clearSearch(){
+  document.getElementById('searchInput').value='';
+  showBooks();
+}
+
+async function runSearch(q){
+  hideEl('booksView'); hideEl('hadithsView'); showEl('searchView'); hideEl('breadcrumb');
+  history.pushState({},'',`/hadith.html?q=${encodeURIComponent(q)}`);
+  document.title=`"${q}" — Hadith Search — QuranWise`;
+  document.getElementById('searchMeta').innerHTML='Searching…';
+  document.getElementById('searchResults').innerHTML= Array(4).fill(`<div class="search-result"><div class="skel" style="width:30%;height:10px;margin-bottom:8px"></div><div class="skel"></div><div class="skel" style="width:80%"></div></div>`).join('');
+
+  try {
+    const res  = await fetch(`/api/hadith.php?action=search&q=${encodeURIComponent(q)}`);
+    const data = await res.json();
+    const results=data.results||[];
+    document.getElementById('searchMeta').innerHTML=`Found <strong>${results.length}</strong> result${results.length!==1?'s':''} for "<strong>${escHtml(q)}</strong>"`;
+    if(!results.length){
+      document.getElementById('searchResults').innerHTML='<div class="empty-state"><i class="ti ti-search-off"></i><p>No hadiths found. Try different keywords.</p></div>';
+      return;
+    }
+    document.getElementById('searchResults').innerHTML=results.map(r=>`
+      <div class="search-result" onclick="loadBookAtHadith('${r.book_id}','${escAttr(r.book_name)}',${r.hadith_number})">
+        <div class="sr-meta">
+          <span class="sr-book">${escHtml(r.book_name)}</span>
+          <span class="sr-num">No. ${r.hadith_number}</span>
+          ${r.grade?`<span class="hadith-grade ${gradeClass(r.grade)}">${escHtml(r.grade)}</span>`:''}
+        </div>
+        <div class="sr-en">${escHtml(r.english)}</div>
+      </div>`).join('');
+  } catch(e){
+    document.getElementById('searchResults').innerHTML='<div class="empty-state"><i class="ti ti-wifi-off"></i><p>Search failed. Check your connection.</p></div>';
+  }
+}
+
+async function loadBookAtHadith(bookId, bookName, hadithNum){
+  // Find which page the hadith is on (server returns 20 per page)
+  // Approximation: we don't know the exact ordering position, so load page 1 and scroll
+  await loadBook(bookId, bookName, 1);
+  // Try to expand the clicked hadith if on current page
+  setTimeout(()=>{
+    const el=document.getElementById('h-'+hadithNum);
+    if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('open'); }
+  }, 600);
+}
+
+// ── Hadith actions ────────────────────────────────────────────────────────────
+function askNoor(ref){ location.href=`chat.html?q=Tell+me+more+about+${encodeURIComponent(ref)}`; }
+
+function copyHadith(english, ref){
+  const text=`"${english}"\n— ${ref}\n\nvia QuranWise.in`;
+  navigator.clipboard.writeText(text).then(()=>showToast('Copied to clipboard ✓')).catch(()=>showToast('Copy failed'));
+}
+
+function shareHadith(english, ref){
+  const text=`"${english}"\n— ${ref}\n\nvia QuranWise.in`;
+  if(navigator.share){ navigator.share({title:'Hadith — QuranWise', text}); }
+  else copyHadith(english, ref);
+}
+
+// ── Escape helpers ────────────────────────────────────────────────────────────
+function escHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function escAttr(s){ return String(s||'').replace(/'/g,"\\'").replace(/"/g,'&quot;'); }
+
+// ── Theme ─────────────────────────────────────────────────────────────────────
+function toggleTheme(){
+  const l=document.body.classList.toggle('light');
+  localStorage.setItem('qw_theme',l?'light':'dark');
+  document.getElementById('themeBtn').textContent=l?'🌙':'☀';
+}
+(function(){
+  const t=localStorage.getItem('qw_theme')||'light';
+  if(t==='light'){document.body.classList.add('light');document.getElementById('themeBtn').textContent='🌙';}
+})();
+
+// ── Init: read URL params ─────────────────────────────────────────────────────
+(function init(){
+  const p=new URLSearchParams(location.search);
+  const bookId=p.get('book');
+  const page=parseInt(p.get('page'))||1;
+  const q=p.get('q');
+
+  if(q){
+    document.getElementById('searchInput').value=q;
+    loadBooks(); // load books in background for later
+    runSearch(q);
+  } else if(bookId){
+    // Need book name — load books first, then open
+    fetch('/api/hadith.php?action=books').then(r=>r.json()).then(data=>{
+      renderBooks(data.books);
+      const b=data.books.find(x=>x.id===bookId);
+      if(b) loadBook(bookId, b.name, page);
+      else loadBooks();
+    });
+  } else {
+    loadBooks();
+  }
+})();
+</script>
+<script src="/js/pwa.js"></script>
+</body>
+</html>
