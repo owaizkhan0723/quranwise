@@ -86,6 +86,20 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 40px;height:64px;di
 .name-en{font-size:12px;font-weight:600;color:#E8D9BC;margin-bottom:3px;}
 .name-meaning{font-size:11px;color:#8B7A58;font-style:italic;}
 
+/* Prophets */
+.prophets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;}
+.prophet-card{background:rgba(20,12,4,0.65);border:1px solid rgba(212,168,83,0.12);border-radius:14px;padding:18px 14px;text-align:center;backdrop-filter:blur(6px);cursor:pointer;transition:all .2s;}
+.prophet-card:hover{border-color:rgba(212,168,83,0.35);background:rgba(155,110,58,0.12);transform:translateY(-1px);}
+.prophet-no{font-size:10px;color:#5A4A2A;margin-bottom:5px;}
+.prophet-ar{font-family:'Amiri',serif;font-size:22px;color:#F5D06A;margin-bottom:3px;}
+.prophet-en{font-size:13px;font-weight:600;color:#E8D9BC;margin-bottom:3px;}
+.prophet-note{font-size:11px;color:#8B7A58;font-style:italic;line-height:1.4;}
+body.light .prophet-card{background:#F2E8D4;border-color:rgba(160,110,40,0.20);}
+body.light .prophet-card:hover{background:rgba(196,144,26,0.15);}
+body.light .prophet-ar{color:#6B3A1A;}
+body.light .prophet-en{color:#2D1A08;}
+body.light .prophet-note{color:#9B7040;}
+
 /* Salah */
 .salah-steps{display:flex;flex-direction:column;gap:12px;}
 .salah-step{background:rgba(20,12,4,0.65);border:1px solid rgba(212,168,83,0.12);border-radius:14px;padding:18px 20px;backdrop-filter:blur(6px);display:flex;gap:16px;align-items:flex-start;}
@@ -167,6 +181,7 @@ body.light .step-words{color:#9B6E3A;background:rgba(212,168,83,0.08);}
     <button class="topic-tab" onclick="showTab('iman',this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>6 Iman — أركان الإيمان</button>
     <button class="topic-tab" onclick="showTab('names',this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>99 Names — أسماء الله</button>
     <button id="tab-btn-salah" class="topic-tab" onclick="showTab('salah',this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v5M9.5 10l2.5-1.5 2.5 1.5M10 22v-5h4v5"/></svg>How to Pray — كيفية الصلاة</button>
+    <button class="topic-tab" onclick="showTab('prophets',this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Prophets — الأنبياء</button>
   </div>
 
   <div class="topic-content active" id="tab-pillars">
@@ -196,6 +211,36 @@ body.light .step-words{color:#9B6E3A;background:rgba(212,168,83,0.08);}
       <input type="text" placeholder="Search Allah's names... البحث في الأسماء الحسنى" oninput="filterNames(this.value)">
     </div>
     <div class="names-grid" id="namesGrid"></div>
+  </div>
+
+  <div class="topic-content" id="tab-prophets">
+    <div class="prophets-grid" id="prophetsGrid">
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Adam+AS'"><div class="prophet-no">1</div><div class="prophet-ar">آدَم</div><div class="prophet-en">Adam (AS)</div><div class="prophet-note">First human &amp; first Prophet</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Idris+AS'"><div class="prophet-no">2</div><div class="prophet-ar">إِدْرِيس</div><div class="prophet-en">Idris (AS)</div><div class="prophet-note">Raised to a high station</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Nuh+AS'"><div class="prophet-no">3</div><div class="prophet-ar">نُوح</div><div class="prophet-en">Nuh (AS)</div><div class="prophet-note">Built the ark, 950 years</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Hud+AS'"><div class="prophet-no">4</div><div class="prophet-ar">هُود</div><div class="prophet-en">Hud (AS)</div><div class="prophet-note">Sent to the people of ʿĀd</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Salih+AS'"><div class="prophet-no">5</div><div class="prophet-ar">صَالِح</div><div class="prophet-en">Salih (AS)</div><div class="prophet-note">Sent to Thamud, the she-camel</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Ibrahim+AS'"><div class="prophet-no">6</div><div class="prophet-ar">إِبْرَاهِيم</div><div class="prophet-en">Ibrahim (AS)</div><div class="prophet-note">Father of Prophets, built Kaʿba</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Lut+AS'"><div class="prophet-no">7</div><div class="prophet-ar">لُوط</div><div class="prophet-en">Lut (AS)</div><div class="prophet-note">Sent to the people of Sodom</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Ismail+AS'"><div class="prophet-no">8</div><div class="prophet-ar">إِسْمَاعِيل</div><div class="prophet-en">Ismail (AS)</div><div class="prophet-note">Son of Ibrahim, first-born</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Ishaq+AS'"><div class="prophet-no">9</div><div class="prophet-ar">إِسْحَاق</div><div class="prophet-en">Ishaq (AS)</div><div class="prophet-note">Son of Ibrahim &amp; Sarah</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Yaqub+AS'"><div class="prophet-no">10</div><div class="prophet-ar">يَعْقُوب</div><div class="prophet-en">Yaqub (AS)</div><div class="prophet-note">Israel — father of 12 tribes</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Yusuf+AS'"><div class="prophet-no">11</div><div class="prophet-ar">يُوسُف</div><div class="prophet-en">Yusuf (AS)</div><div class="prophet-note">Best of all stories, Quran 12</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Shuaib+AS'"><div class="prophet-no">12</div><div class="prophet-ar">شُعَيْب</div><div class="prophet-en">Shuaib (AS)</div><div class="prophet-note">Sent to the people of Madyan</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Ayyub+AS'"><div class="prophet-no">13</div><div class="prophet-ar">أَيُّوب</div><div class="prophet-en">Ayyub (AS)</div><div class="prophet-note">Patience through trial &amp; illness</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Dhul-Kifl+AS'"><div class="prophet-no">14</div><div class="prophet-ar">ذُو الْكِفْل</div><div class="prophet-en">Dhul-Kifl (AS)</div><div class="prophet-note">Patient &amp; righteous</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Musa+AS'"><div class="prophet-no">15</div><div class="prophet-ar">مُوسَى</div><div class="prophet-en">Musa (AS)</div><div class="prophet-note">Spoke with Allah, parted the sea</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Harun+AS'"><div class="prophet-no">16</div><div class="prophet-ar">هَارُون</div><div class="prophet-en">Harun (AS)</div><div class="prophet-note">Brother of Musa, eloquent speaker</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Dawud+AS'"><div class="prophet-no">17</div><div class="prophet-ar">دَاوُود</div><div class="prophet-en">Dawud (AS)</div><div class="prophet-note">King, given the Zabur (Psalms)</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Sulaiman+AS'"><div class="prophet-no">18</div><div class="prophet-ar">سُلَيْمَان</div><div class="prophet-en">Sulaiman (AS)</div><div class="prophet-note">King, commanded jinn &amp; wind</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Ilyas+AS'"><div class="prophet-no">19</div><div class="prophet-ar">إِلْيَاس</div><div class="prophet-en">Ilyas (AS)</div><div class="prophet-note">Sent to the Children of Israel</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Al-Yasa+AS'"><div class="prophet-no">20</div><div class="prophet-ar">الْيَسَع</div><div class="prophet-en">Al-Yasaʿ (AS)</div><div class="prophet-note">Successor to Ilyas</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Yunus+AS'"><div class="prophet-no">21</div><div class="prophet-ar">يُونُس</div><div class="prophet-en">Yunus (AS)</div><div class="prophet-note">Dhul-Nun — the whale story</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Zakariyya+AS'"><div class="prophet-no">22</div><div class="prophet-ar">زَكَرِيَّا</div><div class="prophet-en">Zakariyya (AS)</div><div class="prophet-note">Father of Yahya (John)</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Yahya+AS'"><div class="prophet-no">23</div><div class="prophet-ar">يَحْيَى</div><div class="prophet-en">Yahya (AS)</div><div class="prophet-note">John the Baptist</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Isa+AS'"><div class="prophet-no">24</div><div class="prophet-ar">عِيسَى</div><div class="prophet-en">Isa (AS)</div><div class="prophet-note">Born of Maryam, given the Injeel</div></div>
+      <div class="prophet-card" onclick="location.href='chat.html?q=Tell+me+about+Prophet+Muhammad+SAW'"><div class="prophet-no">25</div><div class="prophet-ar">مُحَمَّد ﷺ</div><div class="prophet-en">Muhammad ﷺ</div><div class="prophet-note">Final &amp; last Prophet to all mankind</div></div>
+    </div>
   </div>
 
   <div class="topic-content" id="tab-salah">
