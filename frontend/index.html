@@ -14,6 +14,13 @@
 <meta name="twitter:title" content="QuranWise.in — Islam, understood. Not just translated.">
 <meta name="twitter:description" content="Free Islamic learning — Quran, Duas, Seerah, and NoorAI. Your Islamic knowledge companion, powered by AI.">
 <meta name="twitter:image" content="https://quranwise.in/assets/backgrounds/bg_lanterns_crescent_full.jpg">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#D4A853">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="QuranWise">
+<link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 <style>
@@ -168,6 +175,17 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
 .skeleton-line.en{width:90%}
 .skeleton-line.ref{width:40%;height:11px}
 .noor-loaded{display:block}
+
+/* ── PWA INSTALL BANNER ── */
+#qw-install-banner{position:fixed;bottom:0;left:0;right:0;z-index:800;background:rgba(14,8,2,0.97);border-top:1px solid rgba(212,168,83,0.25);backdrop-filter:blur(12px);padding:14px 20px;display:flex;align-items:center;gap:12px;transform:translateY(100%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);font-family:'Plus Jakarta Sans',sans-serif}
+#qw-install-banner.visible{transform:translateY(0)}
+.qw-ib-icon{width:44px;height:44px;background:linear-gradient(135deg,#3D2B14,#6B4D2A);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.qw-ib-text{flex:1;min-width:0}
+.qw-ib-text strong{display:block;font-size:13px;color:#F5E6C8;font-weight:600;margin-bottom:2px}
+.qw-ib-text span{font-size:11px;color:#8B7A58}
+.qw-ib-add{background:#D4A853;color:#1A0F00;border:none;padding:9px 18px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.qw-ib-add:hover{background:#F5D06A}
+.qw-ib-x{background:none;border:none;color:#5A4A2A;font-size:20px;cursor:pointer;padding:4px 8px;line-height:1;flex-shrink:0}
 
 /* ── BACK TO TOP ── */
 .qw-back-top{position:fixed;bottom:30px;left:20px;z-index:19;width:44px;height:44px;background:rgba(61,43,20,0.9);border:1px solid rgba(212,168,83,0.3);border-radius:50%;color:#F5D06A;font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;transition:opacity 0.3s;backdrop-filter:blur(8px)}
@@ -356,6 +374,13 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
 
 <!-- Toast -->
 <div class="qw-toast" id="qwToast">Coming soon — In shaa Allah ✦</div>
+<!-- PWA Install Banner -->
+<div id="qw-install-banner">
+  <div class="qw-ib-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5D06A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>
+  <div class="qw-ib-text"><strong>Add QuranWise to Home Screen</strong><span>Prayer times, Dhikr & Quran — offline</span></div>
+  <button class="qw-ib-add" onclick="qwInstall()">Add</button>
+  <button class="qw-ib-x" onclick="qwDismissInstall()">✕</button>
+</div>
 <!-- Back to top -->
 <button class="qw-back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top"><i class="ti ti-arrow-up"></i></button>
 
@@ -682,5 +707,6 @@ function shareHadith(){
 })();
 </script>
 
+<script src="/js/pwa.js"></script>
 </body>
 </html>

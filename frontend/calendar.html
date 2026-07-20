@@ -14,6 +14,13 @@
 <meta name="twitter:title" content="Islamic Calendar — QuranWise.in">
 <meta name="twitter:description" content="Hijri dates, Ramadan timetable, and prayer times. Free on QuranWise.in.">
 <meta name="twitter:image" content="https://quranwise.in/assets/backgrounds/bg_lanterns_crescent_full.jpg">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#D4A853">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="QuranWise">
+<link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -487,5 +494,6 @@ fetchPrayerTimes();
 function toggleTheme(){const l=document.body.classList.toggle('light');localStorage.setItem('qw_theme',l?'light':'dark');document.getElementById('themeBtn').textContent=l?'🌙':'☀';}
 (function(){const t=localStorage.getItem('qw_theme')||'light';if(t==='light'){document.body.classList.add('light');document.getElementById('themeBtn').textContent='🌙';}})();
 </script>
+<script src="/js/pwa.js"></script>
 </body>
 </html>
