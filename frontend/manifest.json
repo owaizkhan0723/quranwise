@@ -16,9 +16,9 @@
     { "src": "/assets/icons/icon-maskable-512.png","sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
+    { "name": "Search",       "url": "/search.html",  "description": "Search Quran, Hadith & Duas" },
     { "name": "Quran",        "url": "/quran.html",   "description": "Read the Holy Quran" },
     { "name": "Prayer Times", "url": "/prayers.html", "description": "Today's prayer times & Qibla" },
-    { "name": "Dhikr",        "url": "/dhikr.html",   "description": "Dhikr counter" },
     { "name": "Ask NoorAI",   "url": "/chat.html",    "description": "Ask any question about Islam" }
   ]
 }
