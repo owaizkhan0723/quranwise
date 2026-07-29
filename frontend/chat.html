@@ -536,21 +536,22 @@ body {
   display: flex;
   align-items: flex-end;
   gap: 10px;
-  background: rgba(20,12,4,0.75);
-  border: 1px solid rgba(212,168,83,0.25);
+  background: #FBF6EE;
+  border: 1px solid rgba(212,168,83,0.35);
   border-radius: 16px;
   padding: 10px 12px 10px 16px;
   transition: border-color 0.2s;
 }
 .input-box:focus-within {
-  border-color: rgba(212,168,83,0.55);
+  border-color: rgba(212,168,83,0.7);
+  box-shadow: 0 0 0 3px rgba(212,168,83,0.08);
 }
 .chat-input {
   flex: 1;
   background: none;
   border: none;
   outline: none;
-  color: #E8D9BC;
+  color: #2A1F0E;
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 14px;
   resize: none;
@@ -558,7 +559,7 @@ body {
   line-height: 1.6;
   padding: 2px 0;
 }
-.chat-input::placeholder { color: #6B5A3A; }
+.chat-input::placeholder { color: #A89060; }
 .send-btn {
   width: 44px;
   height: 44px;
