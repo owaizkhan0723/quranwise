@@ -30,7 +30,8 @@ try {
         "SELECT 'hadith' as type,
                 CONCAT(b.name,' #',h.hadith_number) as ref,
                 h.english as text,
-                b.name as title
+                b.name as title,
+                h.book_id
          FROM hadiths h JOIN hadith_books b ON b.id = h.book_id
          WHERE MATCH(h.arabic, h.english) AGAINST(? IN BOOLEAN MODE)
          LIMIT 10"

@@ -762,7 +762,7 @@ function renderDuaExpanded(d) {
     <div class="full-arabic">${d.arabic || ''}</div>
     <div class="ornament">— ✦ —</div>
     <div class="label">Transliteration</div>
-    <div class="translit-box">${d.transliteration ? escHtml(d.transliteration) : '<em style="opacity:.45;font-size:12px;">Import backend/seeds/duas.sql to see transliteration</em>'}</div>
+    <div class="translit-box">${d.transliteration ? escHtml(d.transliteration) : '<em style="opacity:.45;font-size:12px;">Transliteration not available for this dua</em>'}</div>
     <div class="heart-sep">· · ♥ · ·</div>
     <div class="label">Translation</div>
     <div class="transl-box">${escHtml(d.english || '')}</div>
@@ -909,10 +909,10 @@ async function init() {
       await selectCat(target.category);
     } else {
       document.getElementById('catList').innerHTML = '';
-      document.getElementById('duasList').innerHTML = '<div class="state-msg">No duas yet — import backend/seeds/duas.sql via phpMyAdmin first.</div>';
+      document.getElementById('duasList').innerHTML = '<div class="state-msg">No duas found. Please try again later.</div>';
     }
   } catch(e) {
-    document.getElementById('duasList').innerHTML = '<div class="state-msg">Database not connected — import backend/seeds/duas.sql first.</div>';
+    document.getElementById('duasList').innerHTML = '<div class="state-msg">Could not load duas. Please check your connection and try again.</div>';
   }
 }
 init();

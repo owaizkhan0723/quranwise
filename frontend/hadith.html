@@ -195,7 +195,7 @@ body.light .hadith-item{background:#F2E8D4;border-color:rgba(160,110,40,0.18);}
 body.light .hadith-arabic{color:#6B3A1A;background:rgba(160,110,40,0.06);}
 body.light .hadith-english{color:#3D2008;}
 body.light .h-btn{background:rgba(196,144,26,0.08);border-color:rgba(160,110,40,0.2);color:#7A5020;}
-body.light .pg-btn,.pg-n{background:rgba(196,144,26,0.08);border-color:rgba(160,110,40,0.2);color:#7A5020;}
+body.light .pg-btn,body.light .pg-n{background:rgba(196,144,26,0.08);border-color:rgba(160,110,40,0.2);color:#7A5020;}
 body.light .search-result{background:#F2E8D4;border-color:rgba(160,110,40,0.18);}
 body.light .sr-en{color:#3D2008;}
 body.light .breadcrumb a{color:#9B7040;}
@@ -541,11 +541,18 @@ function toggleTheme(){
     loadBooks(); // load books in background for later
     runSearch(q);
   } else if(bookId){
-    // Need book name — load books first, then open
+    const hadithNum=p.get('hadith');
     fetch('/api/hadith.php?action=books').then(r=>r.json()).then(data=>{
       renderBooks(data.books);
       const b=data.books.find(x=>x.id===bookId);
-      if(b) loadBook(bookId, b.name, page);
+      if(b) loadBook(bookId, b.name, page).then(()=>{
+        if(hadithNum){
+          setTimeout(()=>{
+            const el=document.getElementById('h-'+hadithNum);
+            if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('open');}
+          }, 500);
+        }
+      });
       else loadBooks();
     });
   } else {

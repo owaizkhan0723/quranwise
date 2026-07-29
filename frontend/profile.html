@@ -355,9 +355,98 @@ function showTab(id, btn) {
   btn.classList.add('active');
   document.getElementById('tp-'+id).classList.add('active');
 }
-// Load from localStorage
-const pts = localStorage.getItem('qw_points') || 240;
-const streak = localStorage.getItem('qw_streak') || 7;
+
+// ── Read localStorage ──────────────────────────────────────────────────────
+const pts    = parseInt(localStorage.getItem('qw_points')) || 0;
+const streakRaw = localStorage.getItem('qw_streak');
+let streakDays = 0;
+try { streakDays = streakRaw ? (JSON.parse(streakRaw).count || parseInt(streakRaw) || 0) : 0; } catch(e){ streakDays = parseInt(streakRaw)||0; }
+const chatCount = parseInt(localStorage.getItem('qw_chat_count')) || 0;
+let bookmarks = [];
+try { bookmarks = JSON.parse(localStorage.getItem('qw_bookmarks') || '[]'); } catch(e){}
+
+// ── Update stat cards ──────────────────────────────────────────────────────
+const statNums = document.querySelectorAll('.stat-number');
+if(statNums[0]) statNums[0].textContent = pts.toLocaleString();
+if(statNums[1]) statNums[1].textContent = streakDays;
+if(statNums[2]) statNums[2].textContent = chatCount;
+if(statNums[3]) statNums[3].textContent = bookmarks.length;
+
+// ── Levels ─────────────────────────────────────────────────────────────────
+const LEVELS=[
+  {name:'Noor Beginner',req:0,icon:'🌱'},
+  {name:'Noor Learner',req:50,icon:'🕯️'},
+  {name:'Noor Seeker',req:100,icon:'⭐'},
+  {name:'Noor Guardian',req:500,icon:'🌟'},
+  {name:'Noor Scholar',req:1000,icon:'🏮'},
+  {name:'Noor of the Stars',req:5000,icon:'✨'},
+  {name:'Noor Master',req:10000,icon:'🕌'},
+  {name:'Noor of Allah',req:50000,icon:'☽'}
+];
+let curLvl=0;
+for(let i=0;i<LEVELS.length;i++){ if(pts>=LEVELS[i].req) curLvl=i; }
+const nextLvl = LEVELS[curLvl+1];
+const lvlPts  = nextLvl ? pts - LEVELS[curLvl].req : LEVELS[curLvl].req;
+const lvlMax  = nextLvl ? nextLvl.req - LEVELS[curLvl].req : LEVELS[curLvl].req;
+const pct     = nextLvl ? Math.min(100, Math.round(lvlPts/lvlMax*100)) : 100;
+
+// Update level badge, name, progress
+document.querySelector('.profile-level-badge').textContent = `Lv ${curLvl+1}`;
+document.querySelector('.level-name').textContent = `${LEVELS[curLvl].icon} ${LEVELS[curLvl].name} (Level ${curLvl+1})`;
+document.querySelector('.level-points').textContent = nextLvl ? `${pts} / ${nextLvl.req} points` : `${pts} points — Max Level!`;
+document.querySelector('.progress-fill').style.width = pct+'%';
+document.querySelector('.level-next').textContent = nextLvl ? `${nextLvl.req-pts} more points to reach Level ${curLvl+2} — ${nextLvl.name}` : 'You have reached the highest level — MashaAllah!';
+
+// Update level grid achieved states
+document.querySelectorAll('.level-item').forEach((el,i)=>{
+  if(pts >= LEVELS[i]?.req){ el.classList.add('achieved'); el.querySelector('.level-item-req').textContent=`${LEVELS[i].req} pts — ✅ Achieved`; }
+  else { el.classList.remove('achieved'); el.querySelector('.level-item-req').textContent=`${(LEVELS[i]?.req||'?').toLocaleString()} pts${LEVELS[i]?` — ${LEVELS[i].req-pts} to go`:''}`; }
+});
+
+// ── Badges (check localStorage conditions) ─────────────────────────────────
+const earnedBadges = new Set();
+if(chatCount>0)         earnedBadges.add('First Step');
+if(bookmarks.length>0)  earnedBadges.add('Quran Reader');
+if(streakDays>=7)       earnedBadges.add('7-Day Streak');
+if(bookmarks.filter(b=>b.startsWith('duas')).length>=5) earnedBadges.add('Dua Learner');
+if(pts>=1000)           earnedBadges.add('Noor Champion');
+if(streakDays>=30)      earnedBadges.add('Diamond Seeker');
+document.querySelectorAll('.badge-card').forEach(el=>{
+  const name=el.querySelector('.badge-name')?.textContent;
+  if(earnedBadges.has(name)) el.classList.add('earned'); else el.classList.remove('earned');
+});
+if(statNums[4]) statNums[4].textContent = earnedBadges.size;
+
+// ── Bookmarks tab ──────────────────────────────────────────────────────────
+(function renderBookmarks(){
+  const list = document.querySelector('.bookmark-list');
+  if(!list) return;
+  if(!bookmarks.length){
+    list.innerHTML='<div style="text-align:center;padding:32px;color:#8B7A58;font-size:13px;">No bookmarks yet — bookmark ayahs in the Quran reader to see them here.</div>';
+    return;
+  }
+  const SURAH_NAMES={1:'Al-Fatiha',2:'Al-Baqarah',3:'Ali Imran',4:'An-Nisa',5:'Al-Maidah',18:'Al-Kahf',36:'Ya-Sin',55:'Ar-Rahman',67:'Al-Mulk',112:'Al-Ikhlas'};
+  list.innerHTML = bookmarks.slice(-20).reverse().map(bm=>{
+    const [s,a]=bm.split(':');
+    const name = SURAH_NAMES[s]||`Surah ${s}`;
+    return `<a href="quran-surah.html?surah=${s}#ayah-${a}" class="bookmark-item">
+      <span class="bookmark-icon">📖</span>
+      <div class="bookmark-info"><div class="bookmark-title">${name} — Ayah ${a}</div><div class="bookmark-sub">Quran ${s}:${a} · Bookmarked</div></div>
+    </a>`;
+  }).join('');
+})();
+
+// ── Export My Data ─────────────────────────────────────────────────────────
+document.querySelectorAll('button').forEach(btn=>{
+  if(btn.textContent.trim()==='Export My Data'){
+    btn.onclick=()=>{
+      const data={points:pts,streak:streakDays,bookmarks,chatCount,exported:new Date().toISOString()};
+      const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(blob); a.download='quranwise-data.json'; a.click();
+    };
+  }
+});
 </script>
 <script>
 function toggleTheme(){const l=document.body.classList.toggle('light');localStorage.setItem('qw_theme',l?'light':'dark');document.getElementById('themeBtn').textContent=l?'🌙':'☀';}

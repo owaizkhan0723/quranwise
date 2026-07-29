@@ -1,11 +1,11 @@
-const CACHE_VER  = 'qw-v4';
+const CACHE_VER  = 'qw-v5';
 const SHELL_CACHE = CACHE_VER + '-shell';
 const API_CACHE   = CACHE_VER + '-api';
 
 const SHELL = [
   '/', '/index.html',
   '/quran.html', '/quran-surah.html',
-  '/duas.html', '/chat.html',
+  '/duas.html', '/chat.html', '/search.html', '/journey-detail.html', '/hadith.html',
   '/learn.html', '/journey.html',
   '/prayers.html', '/dhikr.html',
   '/calendar.html', '/profile.html',

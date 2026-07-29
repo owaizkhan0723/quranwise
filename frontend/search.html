@@ -276,7 +276,7 @@ function renderResults(data, q){
     </div>`;
     quranItems.forEach(r => {
       const [surahId, ayahNum] = (r.ref||'').split(':');
-      const href = `quran-surah.html?id=${surahId}#ayah-${ayahNum}`;
+      const href = `quran-surah.html?surah=${surahId}#ayah-${ayahNum}`;
       html += `<a class="result-card" href="${href}">
         <div class="card-meta">
           <span class="card-badge quran">QURAN</span>
@@ -295,13 +295,10 @@ function renderResults(data, q){
       <span class="section-hdr-count">${hadithItems.length} hadith${hadithItems.length>1?'s':''}</span>
     </div>`;
     hadithItems.forEach(r => {
-      // r.ref is "Sahih Bukhari #1"
+      // r.ref is "Book Name #N", r.book_id from API
       const parts = (r.ref||'').split('#');
-      const bookName = parts[0]?.trim();
-      const num      = parts[1]?.trim();
-      // Find book_id from ref title (rough mapping)
-      const bookSlug = bookName?.toLowerCase().replace(/sahih /,'').replace(/sunan /,'').replace(/ibn /,'ibn').trim().replace(/\s+/,'-') || '';
-      const href = num ? `hadith.html?book=${bookSlug}&page=1#h-${num}` : 'hadith.html';
+      const num   = parts[1]?.trim();
+      const href  = (r.book_id && num) ? `hadith.html?book=${r.book_id}&hadith=${num}` : 'hadith.html';
       html += `<a class="result-card" href="${href}">
         <div class="card-meta">
           <span class="card-badge hadith">HADITH</span>

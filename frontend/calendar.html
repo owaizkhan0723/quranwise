@@ -196,8 +196,8 @@ body.light .loc-btn{background:rgba(196,144,26,0.12);border-color:rgba(212,168,8
     <div class="date-divider">⇄</div>
     <div class="date-block">
       <div class="date-block-label">Today — Hijri</div>
-      <div class="date-block-main">٧ محرم ١٤٤٨</div>
-      <div class="date-block-sub">7 Muharram 1448 AH</div>
+      <div class="date-block-main" id="hijri-date-main">—</div>
+      <div class="date-block-sub" id="hijri-date-sub">Loading…</div>
     </div>
   </div>
 
@@ -264,7 +264,7 @@ body.light .loc-btn{background:rgba(196,144,26,0.12);border-color:rgba(212,168,8
           <option>Ramadan 1449 (2027)</option>
           <option>Ramadan 1448 (2026)</option>
         </select>
-        <button class="loc-btn">Get Times</button>
+        <button class="loc-btn" onclick="fetchRamadanTimes()">Get Times</button>
       </div>
       <div class="ramadan-hero">
         <div class="r-hero-card">
@@ -346,7 +346,29 @@ const ISLAMIC_EVENTS=[
   {hijri:'11-13 Dhul-Hijjah',en:'Days of Tashreeq',ar:'أيام التشريق',desc:'Three days after Eid al-Adha. Pilgrims in Mina. Takbir recited continuously.',tag:'Dhul-Hijjah'},
 ];
 
-let calMonth = 6, calYear = 2026;
+// Gregorian → Hijri algorithm (Tabular Islamic Calendar)
+function gregToHijri(gy, gm, gd) {
+  const jd = Math.floor((1461*(gy+4800+Math.floor((gm-14)/12)))/4)
+            + Math.floor((367*(gm-2-12*Math.floor((gm-14)/12)))/12)
+            - Math.floor((3*Math.floor((gy+4900+Math.floor((gm-14)/12))/100))/4)
+            + gd - 32075;
+  let l = jd - 1948440 + 10632;
+  const n = Math.floor((l-1)/10631);
+  l = l - 10631*n + 354;
+  const j = Math.floor((10985-l)/5316)*Math.floor((50*l)/17719)
+           + Math.floor(l/5670)*Math.floor((43*l)/15238);
+  l = l - Math.floor((30-j)/15)*Math.floor((17719*j)/50)
+        - Math.floor(j/16)*Math.floor((15238*j)/43) + 29;
+  const hm = Math.floor((24*l)/709);
+  const hd = l - Math.floor((709*hm)/24);
+  const hy = 30*n + j - 30;
+  return {y:hy, m:hm, d:hd};
+}
+const HIJRI_MONTHS_EN=['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Awwal','Jumada al-Thani','Rajab','Shaban','Ramadan','Shawwal','Dhul-Qadah','Dhul-Hijjah'];
+
+const _now = new Date();
+let calMonth = _now.getMonth(), calYear = _now.getFullYear();
+const todayD = _now.getDate(), todayM = _now.getMonth(), todayY = _now.getFullYear();
 
 function renderCalendar() {
   const firstDay = new Date(calYear, calMonth, 1).getDay();
@@ -354,22 +376,28 @@ function renderCalendar() {
   let html = '';
   for (let i=0; i<firstDay; i++) {
     const d = new Date(calYear, calMonth, -firstDay+i+1);
-    html += `<div class="cal-day other-month"><div class="cal-day-greg">${d.getDate()}</div><div class="cal-day-hijri">${(d.getDate()+22)%29+1}</div></div>`;
+    const h = gregToHijri(d.getFullYear(), d.getMonth()+1, d.getDate());
+    html += `<div class="cal-day other-month"><div class="cal-day-greg">${d.getDate()}</div><div class="cal-day-hijri">${h.d}</div></div>`;
   }
   for (let d=1; d<=daysInMonth; d++) {
-    const isToday = d === 2 && calMonth === 6 && calYear === 2026;
-    const hijriDay = ((d+6) % 29) + 1;
-    const hasEvent = [10,1].includes(hijriDay);
-    html += `<div class="cal-day ${isToday?'today':''} ${hasEvent?'has-event':''}"><div class="cal-day-greg" style="color:${isToday?'#F5D06A':''};">${d}</div><div class="cal-day-hijri">${hijriDay}</div></div>`;
+    const isToday = d === todayD && calMonth === todayM && calYear === todayY;
+    const h = gregToHijri(calYear, calMonth+1, d);
+    const hasEvent = [1,10].includes(h.d);
+    html += `<div class="cal-day ${isToday?'today':''} ${hasEvent?'has-event':''}"><div class="cal-day-greg" style="color:${isToday?'#F5D06A':''};">${d}</div><div class="cal-day-hijri">${h.d}</div></div>`;
   }
   document.getElementById('calDays').innerHTML = html;
+  // Update month header
+  const h1 = gregToHijri(calYear, calMonth+1, 1);
+  const h2 = gregToHijri(calYear, calMonth+1, new Date(calYear, calMonth+1, 0).getDate());
+  document.getElementById('cal-month-ar').textContent = `${HIJRI_MONTHS[h1.m-1]} ${h1.y}`;
+  const span = h1.m !== h2.m ? ` — ${HIJRI_MONTHS_EN[h2.m-1]}` : '';
+  document.getElementById('cal-month-en').textContent = `${GREG_MONTHS[calMonth]} ${calYear} · ${HIJRI_MONTHS_EN[h1.m-1]}${span} ${h1.y} AH`;
 }
 
 function changeMonth(dir) {
   calMonth += dir;
   if (calMonth > 11) { calMonth=0; calYear++; }
   if (calMonth < 0) { calMonth=11; calYear--; }
-  document.getElementById('cal-month-en').textContent = `${GREG_MONTHS[calMonth]} ${calYear}`;
   renderCalendar();
 }
 
@@ -423,14 +451,60 @@ function updateCity() {
   document.getElementById('citySelect').innerHTML = (cities[c]||['City']).map(x=>`<option>${x}</option>`).join('');
 }
 
-// Set today's date
+// Set today's Gregorian date
 const now = new Date();
 document.getElementById('greg-date').textContent = now.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-document.getElementById('greg-day').textContent = now.toLocaleDateString('en-GB',{weekday:'long'});
+document.getElementById('greg-day').textContent  = now.toLocaleDateString('en-GB',{weekday:'long'});
+
+// Set today's Hijri date using algorithm
+(function(){
+  const h = gregToHijri(now.getFullYear(), now.getMonth()+1, now.getDate());
+  const arDigits = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  document.getElementById('hijri-date-main').textContent = `${arDigits(h.d)} ${HIJRI_MONTHS[h.m-1]} ${arDigits(h.y)}`;
+  document.getElementById('hijri-date-sub').textContent  = `${h.d} ${HIJRI_MONTHS_EN[h.m-1]} ${h.y} AH`;
+})();
 
 renderCalendar();
 renderEvents();
-renderRamadan();
+
+// Ramadan times via aladhan.com
+async function fetchRamadanTimes() {
+  const country = document.getElementById('countrySelect').value;
+  const city    = document.getElementById('citySelect').value;
+  const countryMap = {india:'India',uae:'United Arab Emirates',saudi:'Saudi Arabia',uk:'United Kingdom',usa:'United States',pakistan:'Pakistan',bangladesh:'Bangladesh',malaysia:'Malaysia',indonesia:'Indonesia',turkey:'Turkey'};
+  const countryName = countryMap[country] || 'India';
+  const dateStr = `${String(now.getDate()).padStart(2,'0')}-${String(now.getMonth()+1).padStart(2,'0')}-${now.getFullYear()}`;
+  try {
+    const res  = await fetch(`https://api.aladhan.com/v1/timingsByCity/${dateStr}?city=${encodeURIComponent(city)}&country=${encodeURIComponent(countryName)}&method=1`);
+    const data = await res.json();
+    if (data.code !== 200) throw new Error();
+    const t = data.data.timings;
+    document.querySelector('.r-hero-card:nth-child(1) .r-hero-time').textContent = t.Fajr || '—';
+    document.querySelector('.r-hero-card:nth-child(1) .r-hero-sub').textContent  = `Today · ${city}`;
+    document.querySelector('.r-hero-card:nth-child(2) .r-hero-time').textContent = t.Sunrise || '—';
+    document.querySelector('.r-hero-card:nth-child(2) .r-hero-sub').textContent  = `Today · ${city}`;
+    document.querySelector('.r-hero-card:nth-child(3) .r-hero-time').textContent = t.Maghrib || '—';
+    document.querySelector('.r-hero-card:nth-child(3) .r-hero-sub').textContent  = `Today · ${city}`;
+    // Build a 10-row indicative timetable (±1 min/day offset)
+    const rows = Array.from({length:10},(_,i) => {
+      const adj = m => { const [h,min]=m.split(':'); const tot=+h*60+ +min+i; return `${String(Math.floor(tot/60)%24).padStart(2,'0')}:${String(tot%60).padStart(2,'0')}`; };
+      return `<div class="timetable-row ${i===0?'today-row':''}">
+        <div class="tt-day">Day ${i+1}</div>
+        <div class="tt-sehri">${adj(t.Fajr||'04:00')}</div>
+        <div class="tt-fajr">${adj(t.Fajr||'04:00')}</div>
+        <div>${adj(t.Sunrise||'05:45')}</div>
+        <div>${adj(t.Dhuhr||'12:15')}</div>
+        <div class="tt-iftar">${adj(t.Maghrib||'18:30')}</div>
+      </div>`;
+    }).join('');
+    document.getElementById('ramadanTimetable').innerHTML = rows;
+  } catch(e) {
+    document.querySelector('.r-hero-card:nth-child(1) .r-hero-time').textContent = '—';
+    document.querySelector('.r-hero-card:nth-child(3) .r-hero-time').textContent = '—';
+    document.getElementById('ramadanTimetable').innerHTML = '<div style="padding:20px;text-align:center;color:#8B7A58;font-size:13px;">Could not load times. Check your connection and try again.</div>';
+  }
+}
+fetchRamadanTimes();
 
 // ── Prayer Times (Aladhan API) ─────────────────────────────
 const PT_CITIES = {
