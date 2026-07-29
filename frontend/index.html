@@ -423,7 +423,8 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0E5}
       <div class="skeleton-line ref" style="margin-top:8px"></div>
     </div>
     <div id="hadithContent" style="display:none;flex:1;display:none;flex-direction:column">
-      <div class="ar" id="hadithArabic" style="font-family:'Amiri',serif;font-size:20px;color:#5C3D1E;direction:rtl;text-align:right;line-height:1.8;margin-bottom:8px"></div>
+      <div class="ar" id="hadithArabic" style="font-family:'Amiri',serif;font-size:20px;color:#5C3D1E;direction:rtl;text-align:right;line-height:1.8;margin-bottom:6px"></div>
+      <div id="hadithTranslit" style="font-size:12.5px;color:#8B7A58;font-style:italic;line-height:1.7;margin-bottom:8px;display:none"></div>
       <h3 id="hadithEnglish" style="font-size:14px;color:#2A1F0E;font-weight:400;line-height:1.7;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden"></h3>
       <div class="ref" id="hadithRef" style="font-size:13px;color:#8B7A58;margin-bottom:12px"></div>
     </div>
@@ -649,6 +650,41 @@ function saveNoor(){
   showToast('Saved to your bookmarks ✓');
 }
 
+// Arabic → Latin transliteration (works with fully vowelled Arabic)
+function transliterateArabic(str) {
+  const C = {
+    'ا':'','أ':'','إ':'','آ':'ā','ب':'b','ت':'t','ث':'th','ج':'j','ح':'ḥ','خ':'kh',
+    'د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sh','ص':'ṣ','ض':'ḍ','ط':'ṭ','ظ':'ẓ',
+    'ع':'ʿ','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h',
+    'و':'w','ي':'y','ى':'ā','ة':'h','ئ':'y','ؤ':'w','ء':'ʾ','ـ':''
+  };
+  const V = {'َ':'a','ِ':'i','ُ':'u','ً':'an','ٍ':'in','ٌ':'un','ْ':''};
+  const SHADDA='ّ', SUKUN='ْ', TATWEEL='ـ', ZWJ='‏', DAGGER='ٰ';
+  const chars=[...str]; let out=''; let i=0;
+  while(i<chars.length){
+    const c=chars[i];
+    if(c in C){
+      let base=C[c]; let j=i+1;
+      if(j<chars.length && chars[j]===SHADDA){base=base+base;j++;}
+      if(j<chars.length && chars[j] in V){
+        let v=V[chars[j]];
+        // long vowels: a+alif→ā, i+ya→ī, u+waw→ū
+        let k=j+1;
+        if(v==='a' && k<chars.length && (chars[k]==='ا'||chars[k]==='ى')){v='ā';k++;}
+        else if(v==='i' && k<chars.length && chars[k]==='ي'){v='ī';k++;}
+        else if(v==='u' && k<chars.length && chars[k]==='و'){v='ū';k++;}
+        out+=base+v; i=k;
+      } else { out+=base; i=j; }
+    } else if(c in V){ out+=V[c]; i++;
+    } else if(c===SHADDA||c===DAGGER||c===ZWJ||c===TATWEEL){ i++;
+    } else if(c===' '||c==='\n'||c==='\r'){ out+=c; i++;
+    } else if(c==='،'||c===','){ out+=', '; i++;
+    } else if(c==='.'){ out+='. '; i++;
+    } else { i++; }
+  }
+  return out.trim().replace(/  +/g,' ');
+}
+
 // Hadith of the Day
 let hadithData = {};
 function shareHadith(){
@@ -666,7 +702,9 @@ function shareHadith(){
       const h=data.hadith;
       hadithData={arabic:h.arabic,english:h.english,reference:`${h.book_name}, No. ${h.hadith_number}`};
       document.getElementById('hadithArabic').textContent=h.arabic||'';
-      document.getElementById('hadithEnglish').textContent='“'+h.english+'”';
+      const tEl=document.getElementById('hadithTranslit');
+      if(h.arabic){const tr=transliterateArabic(h.arabic);tEl.textContent=tr;tEl.style.display=tr?'':'none';}
+      document.getElementById('hadithEnglish').textContent='”'+h.english+'”';
       document.getElementById('hadithRef').textContent=`${h.book_name} — No. ${h.hadith_number}${h.grade?' · '+h.grade:''}`;
       const btn=document.getElementById('hadithTellMore');
       btn.setAttribute('onclick',`goChat('Tell me more about this hadith from ${h.book_name} No. ${h.hadith_number}')`);
